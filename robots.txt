@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://naoki-3015.github.io/tools/sitemap.xml
