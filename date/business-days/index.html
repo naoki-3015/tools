@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>営業日計算ツール｜○営業日後の日付・期間の営業日数・支払サイトを計算</title>
+<meta name="description" content="基準日から○営業日後の日付、期間内の営業日数、月末締め・翌月末払いなどの支払日を計算。土日・祝日（祝日法ベース）を自動で除き、会社独自の休業日も追加できます。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/business-days/">
+<meta property="og:title" content="営業日計算ツール｜○営業日後の日付を計算">
+<meta property="og:description" content="○営業日後の日付や期間内の営業日数、支払サイトの支払日を計算。土日・祝日を自動で除きます。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "営業日計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "営業日とは何ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "このツールでは、土日と国民の祝日（振替休日・国民の休日を含む）を除いた平日を営業日とします。会社独自の休業日は下の「独自の休業日」から追加できます。" } },
+    { "@type": "Question", "name": "「初日を1日目として数える」とは何ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "基準日が営業日の場合に、その日自体を1日目として数えるかどうかです。たとえば12月9日（水）から5営業日後は、初日を数えない場合は12月16日、初日を1日目と数える場合は12月15日になります。" } },
+    { "@type": "Question", "name": "12月31日や1月2日・3日は営業日ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "祝日法上の祝日ではないため、このツールでは営業日として数えます。年末年始の会社休業日は「独自の休業日」に追加して調整してください。" } },
+    { "@type": "Question", "name": "入力した日付はサーバーに送信されますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "送信されません。計算はすべてお使いのブラウザの中で行われます。独自の休業日はお使いのブラウザ内にだけ保存されます。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
+  <div class="tag">小さな便利ツールを、無料で。</div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 営業日計算</nav>
+  <h1>営業日計算ツール</h1>
+  <p class="lead">○営業日後の日付、期間内の営業日数、支払サイトの支払日を計算します。土日・祝日は自動で除きます。</p>
+
+  <section class="card">
+    <div class="switch" role="group" aria-label="計算モード">
+      <button type="button" id="mode-after" aria-pressed="true">○営業日後の日付</button>
+      <button type="button" id="mode-count" aria-pressed="false">期間の営業日数</button>
+      <button type="button" id="mode-pay" aria-pressed="false">支払サイト計算</button>
+    </div>
+  </section>
+
+  <section class="card" id="panel-after">
+    <label for="base">基準日</label>
+    <input type="date" id="base" value="2026-12-09">
+    <label for="n-days">営業日数</label>
+    <input type="number" id="n-days" value="5" min="0" max="365" step="1">
+    <div class="switch" role="group" aria-label="方向">
+      <button type="button" id="dir-after" aria-pressed="true">後（未来）</button>
+      <button type="button" id="dir-before" aria-pressed="false">前（過去）</button>
+    </div>
+    <div class="switch" role="group" aria-label="初日の数え方">
+      <button type="button" id="count-start-no" aria-pressed="true">初日は数えない</button>
+      <button type="button" id="count-start-yes" aria-pressed="false">初日を1日目として数える</button>
+    </div>
+  </section>
+
+  <section class="card" id="panel-count" style="display:none">
+    <label for="start">開始日</label>
+    <input type="date" id="start" value="2026-12-07">
+    <label for="end">終了日</label>
+    <input type="date" id="end" value="2026-12-11">
+    <p class="note">開始日・終了日の両方を含めて数えます。</p>
+  </section>
+
+  <section class="card" id="panel-pay" style="display:none">
+    <label for="trans">取引日（請求日）</label>
+    <input type="date" id="trans" value="2026-12-10">
+    <label for="closing">締め日</label>
+    <select id="closing">
+      <option value="0" selected>月末締め</option>
+      <option value="10">10日締め</option>
+      <option value="20">20日締め</option>
+      <option value="25">25日締め</option>
+    </select>
+    <label for="site">支払サイト</label>
+    <select id="site">
+      <option value="0">当月払い</option>
+      <option value="1" selected>翌月払い</option>
+      <option value="2">翌々月払い</option>
+      <option value="3">3か月後払い</option>
+    </select>
+    <label for="payday">支払日</label>
+    <select id="payday">
+      <option value="0" selected>月末</option>
+      <option value="5">5日</option>
+      <option value="10">10日</option>
+      <option value="15">15日</option>
+      <option value="20">20日</option>
+      <option value="25">25日</option>
+    </select>
+    <label for="adjust">支払日が土日・祝日の場合</label>
+    <select id="adjust">
+      <option value="none" selected>そのまま（調整しない）</option>
+      <option value="prev">直前の営業日にずらす</option>
+      <option value="next">直後の営業日にずらす</option>
+    </select>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div class="big"><span id="out-main">—</span></div>
+    <div id="out-sub" class="note"></div>
+    <table class="facts" id="out-facts"></table>
+    <div class="holiday-list" id="out-list"></div>
+    <button class="btn" type="button" id="copy">結果をコピー</button>
+    <span id="copy-msg" class="note"></span>
+  </section>
+
+  <section class="card">
+    <h2>独自の休業日（会社休業日・年末年始など）</h2>
+    <p class="note">ここで追加した日は営業日から除きます。保存はお使いのブラウザ内にだけ行われます。</p>
+    <label for="closed-add">休業日を追加</label>
+    <input type="date" id="closed-add">
+    <button class="btn" type="button" id="closed-add-btn">追加する</button>
+    <div id="closed-list" class="note"></div>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <ul class="tool-list">
+      <li><a href="../days/"><span class="t">日数計算ツール</span></a><span class="badge">公開中</span><div class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</div></li>
+      <li><span class="t">年齢計算ツール</span><span class="badge soon">近日公開</span><div class="d">生年月日から満年齢・数え年・干支・次の誕生日までの日数を表示します。</div></li>
+      <li><span class="t">西暦・和暦変換ツール</span><span class="badge soon">近日公開</span><div class="d">西暦と和暦を相互に変換します。改元日の境界も日単位で判定します。</div></li>
+      <li><span class="t">あと何日カウンター</span><span class="badge soon">近日公開</span><div class="d">目標日までの残り日数を数えます。URLで共有できます。</div></li>
+    </ul>
+  </section>
+
+  <section class="faq card">
+    <h2>よくある質問</h2>
+    <p><strong>営業日とは何ですか？</strong><br>土日と国民の祝日（振替休日・国民の休日を含む）を除いた平日です。会社独自の休業日は上の「独自の休業日」から追加できます。</p>
+    <p><strong>「初日を1日目として数える」とは何ですか？</strong><br>基準日が営業日の場合に、その日自体を1日目として数えるかどうかです。たとえば12月9日（水）から5営業日後は、初日を数えない場合は12月16日、初日を1日目と数える場合は12月15日になります。</p>
+    <p><strong>12月31日や1月2日・3日は営業日ですか？</strong><br>祝日法上の祝日ではないため、このツールでは営業日として数えます。年末年始の会社休業日は「独自の休業日」に追加して調整してください。</p>
+    <p><strong>入力した日付はサーバーに送信されますか？</strong><br>送信されません。計算はすべてお使いのブラウザの中で行われます。独自の休業日はお使いのブラウザ内にだけ保存されます。</p>
+  </section>
+  <p class="note">祝日の判定は2026年・2027年の内閣府「国民の祝日について」と照合済みです。2028年以降の春分・秋分の日は国立天文台の暦要項による正式発表（前年2月）で確定するため、計算値と異なる場合があります。</p>
+</main>
+<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<script src="../../assets/jp-holidays.js"></script>
+<script>
+(function () {
+  'use strict';
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  var CLOSED_KEY = 'nemu-biz-closed';
+
+  function parseDate(v) {
+    var p = v.split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function iso(d) {
+    function z(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  }
+  function fmt(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function fmtShort(d) {
+    return (d.getMonth() + 1) + '/' + d.getDate() + '（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function addDays(d, n) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  }
+  function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+
+  function loadClosed() {
+    try {
+      var raw = window.localStorage.getItem(CLOSED_KEY);
+      if (!raw) return {};
+      var arr = JSON.parse(raw);
+      var set = {};
+      arr.forEach(function (s) { set[s] = true; });
+      return set;
+    } catch (e) { return {}; }
+  }
+  function saveClosed(set) {
+    try {
+      window.localStorage.setItem(CLOSED_KEY, JSON.stringify(Object.keys(set).sort()));
+    } catch (e) { /* 保存できない環境ではメモリ内のみ */ }
+  }
+  var closedSet = loadClosed();
+
+  // 純粋計算（テスト可能）。closedSet は 'YYYY-MM-DD' をキーとするオブジェクト。
+  function isBusinessDay(d, closed) {
+    var dow = d.getDay();
+    if (dow === 0 || dow === 6) return false;
+    if (JPHolidays.isHoliday(d)) return false;
+    if (closed && closed[iso(d)]) return false;
+    return true;
+  }
+  function addBusinessDays(start, n, countStart, closed) {
+    var s = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    if (n === 0) return { date: s, skipped: [], countedStart: false };
+    var dir = n > 0 ? 1 : -1;
+    var remaining = Math.abs(n);
+    var skipped = [];
+    var countedStart = false;
+    var cursor = s;
+    if (countStart && isBusinessDay(cursor, closed)) {
+      remaining -= 1;
+      countedStart = true;
+    }
+    while (remaining > 0) {
+      cursor = addDays(cursor, dir);
+      if (isBusinessDay(cursor, closed)) {
+        remaining -= 1;
+      } else {
+        skipped.push(cursor);
+      }
+    }
+    return { date: cursor, skipped: skipped, countedStart: countedStart };
+  }
+  function countBusinessDaysInRange(start, end, closed) {
+    var s = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    var e = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+    var swapped = false;
+    if (s > e) { var t = s; s = e; e = t; swapped = true; }
+    var business = 0, weekends = 0, holidays = 0, closedCount = 0;
+    var holidayNames = [], closedNames = [];
+    var cursor = new Date(s.getTime());
+    while (cursor <= e) {
+      var dow = cursor.getDay();
+      if (dow === 0 || dow === 6) {
+        weekends++;
+      } else if (JPHolidays.isHoliday(cursor)) {
+        holidays++;
+        holidayNames.push(fmtShort(cursor) + ' ' + JPHolidays.holidayName(cursor));
+      } else if (closed && closed[iso(cursor)]) {
+        closedCount++;
+        closedNames.push(fmtShort(cursor));
+      } else {
+        business++;
+      }
+      cursor = addDays(cursor, 1);
+    }
+    var total = Math.round((e - s) / 86400000) + 1;
+    return {
+      swapped: swapped, total: total, business: business,
+      weekends: weekends, holidays: holidays, holidayNames: holidayNames,
+      closed: closedCount, closedNames: closedNames, start: s, end: e
+    };
+  }
+  function calcPaymentDate(trans, closingDay, siteMonths, payDay, adjust, closed) {
+    var y = trans.getFullYear(), m = trans.getMonth();
+    var closingDate = closingDay === 0 ? daysInMonth(y, m) : Math.min(closingDay, daysInMonth(y, m));
+    var closeY = y, closeM = m;
+    if (trans.getDate() > closingDate) {
+      closeM += 1;
+      if (closeM > 11) { closeM = 0; closeY += 1; }
+    }
+    var payY = closeY, payM = closeM + siteMonths;
+    while (payM > 11) { payM -= 12; payY += 1; }
+    var payDate = payDay === 0 ? daysInMonth(payY, payM) : Math.min(payDay, daysInMonth(payY, payM));
+    var pay = new Date(payY, payM, payDate);
+    var adjusted = 'none';
+    if (adjust === 'prev' || adjust === 'next') {
+      var guard = 0;
+      while (!isBusinessDay(pay, closed) && guard < 10) {
+        pay = addDays(pay, adjust === 'prev' ? -1 : 1);
+        guard++;
+        adjusted = adjust;
+      }
+    }
+    return {
+      closing: new Date(closeY, closeM, closingDay === 0 ? daysInMonth(closeY, closeM) : Math.min(closingDay, daysInMonth(closeY, closeM))),
+      pay: pay, adjusted: adjusted
+    };
+  }
+  window.isBusinessDay = isBusinessDay;
+  window.addBusinessDays = addBusinessDays;
+  window.countBusinessDaysInRange = countBusinessDaysInRange;
+  window.calcPaymentDate = calcPaymentDate;
+
+  var mode = 'after';
+  var direction = 1;
+  var countStart = false;
+
+  function $(id) { return document.getElementById(id); }
+  function setPressed(id, v) { $(id).setAttribute('aria-pressed', String(v)); }
+  function factRow(th, td) { return '<tr><th>' + th + '</th><td>' + td + '</td></tr>'; }
+
+  function renderClosedList() {
+    var keys = Object.keys(closedSet).sort();
+    if (!keys.length) {
+      $('closed-list').textContent = '追加された独自の休業日はありません。';
+      return;
+    }
+    $('closed-list').textContent = '独自の休業日：' + keys.map(function (k) {
+      return fmt(parseDate(k));
+    }).join('、') + '（各日の削除はブラウザのデータを消すことで行えます）';
+  }
+
+  function render() {
+    var facts = '', list = '', main = '', sub = '';
+    if (mode === 'after') {
+      if (!$('base').value) return;
+      var n = parseInt($('n-days').value, 10);
+      if (isNaN(n)) n = 0;
+      var r = addBusinessDays(parseDate($('base').value), direction * n, countStart, closedSet);
+      main = fmt(r.date);
+      sub = (direction > 0 ? '基準日から' : '基準日からさかのぼって') + n + '営業日' +
+        (countStart && r.countedStart ? '（初日を1日目として数えました）' : '（初日は数えていません）') + 'です。';
+      facts = factRow('基準日', fmt(parseDate($('base').value))) +
+        factRow('営業日数', n + '営業日' + (direction > 0 ? '後' : '前')) +
+        factRow('スキップした日', r.skipped.length + '日（土日・祝日・独自の休業日）');
+      list = r.skipped.length ? 'スキップした日：' + r.skipped.map(function (d) {
+        var name = JPHolidays.holidayName(d);
+        return fmtShort(d) + (name ? ' ' + name : (closedSet[iso(d)] ? ' 独自の休業日' : ''));
+      }).join('、') : 'スキップした日はありません。';
+      window._lastText = '基準日' + fmt(parseDate($('base').value)) + 'から' +
+        n + '営業日' + (direction > 0 ? '後' : '前') + 'は' + fmt(r.date) + 'です。';
+    } else if (mode === 'count') {
+      if (!$('start').value || !$('end').value) return;
+      var c = countBusinessDaysInRange(parseDate($('start').value), parseDate($('end').value), closedSet);
+      main = c.business.toLocaleString('ja-JP') + ' 営業日';
+      sub = (c.swapped ? '※ 開始日と終了日を入れ替えて計算しています。' : '') +
+        '期間内の営業日数です。';
+      facts = factRow('期間', fmt(c.start) + ' 〜 ' + fmt(c.end)) +
+        factRow('期間の日数', c.total + '日') +
+        factRow('土日の日数', c.weekends + '日') +
+        factRow('祝日の日数', c.holidays + '日') +
+        factRow('独自の休業日', c.closed + '日');
+      var parts = [];
+      if (c.holidayNames.length) parts.push('期間内の祝日：' + c.holidayNames.join('、'));
+      if (c.closedNames.length) parts.push('独自の休業日：' + c.closedNames.join('、'));
+      list = parts.length ? parts.join('。') : '期間内に祝日・独自の休業日はありません。';
+      window._lastText = fmt(c.start) + 'から' + fmt(c.end) + 'までの営業日は' + c.business + '日です。' +
+        '（期間' + c.total + '日、土日' + c.weekends + '日、祝日' + c.holidays + '日、独自の休業日' + c.closed + '日）';
+    } else {
+      if (!$('trans').value) return;
+      var closingDay = parseInt($('closing').value, 10);
+      var siteMonths = parseInt($('site').value, 10);
+      var payDay = parseInt($('payday').value, 10);
+      var adjust = $('adjust').value;
+      var p = calcPaymentDate(parseDate($('trans').value), closingDay, siteMonths, payDay, adjust, closedSet);
+      main = fmt(p.pay);
+      sub = '支払日です。' + (p.adjusted === 'none' ? '' :
+        (p.adjusted === 'prev' ? '（土日・祝日だったため直前の営業日にずらしました）' : '（土日・祝日だったため直後の営業日にずらしました）'));
+      facts = factRow('取引日', fmt(parseDate($('trans').value))) +
+        factRow('締め日', fmt(p.closing)) +
+        factRow('支払サイト', (closingDay === 0 ? '月末締め' : closingDay + '日締め') + '・' +
+          (siteMonths === 0 ? '当月' : siteMonths === 1 ? '翌月' : siteMonths === 2 ? '翌々月' : siteMonths + 'か月後') +
+          (payDay === 0 ? '月末払い' : payDay + '日払い'));
+      list = '';
+      window._lastText = '取引日' + fmt(parseDate($('trans').value)) + '、' +
+        (closingDay === 0 ? '月末締め' : closingDay + '日締め') + 'の支払日は' + fmt(p.pay) + 'です。';
+    }
+    $('result').classList.add('show');
+    $('out-main').textContent = main;
+    $('out-sub').textContent = sub;
+    $('out-facts').innerHTML = facts;
+    $('out-list').textContent = list;
+    window._lastResult = true;
+  }
+
+  function setMode(m) {
+    mode = m;
+    setPressed('mode-after', m === 'after');
+    setPressed('mode-count', m === 'count');
+    setPressed('mode-pay', m === 'pay');
+    $('panel-after').style.display = m === 'after' ? '' : 'none';
+    $('panel-count').style.display = m === 'count' ? '' : 'none';
+    $('panel-pay').style.display = m === 'pay' ? '' : 'none';
+    render();
+  }
+  $('mode-after').addEventListener('click', function () { setMode('after'); });
+  $('mode-count').addEventListener('click', function () { setMode('count'); });
+  $('mode-pay').addEventListener('click', function () { setMode('pay'); });
+
+  function setDirection(d) {
+    direction = d;
+    setPressed('dir-after', d === 1);
+    setPressed('dir-before', d === -1);
+    render();
+  }
+  $('dir-after').addEventListener('click', function () { setDirection(1); });
+  $('dir-before').addEventListener('click', function () { setDirection(-1); });
+
+  function setCountStart(v) {
+    countStart = v;
+    setPressed('count-start-no', !v);
+    setPressed('count-start-yes', v);
+    render();
+  }
+  $('count-start-no').addEventListener('click', function () { setCountStart(false); });
+  $('count-start-yes').addEventListener('click', function () { setCountStart(true); });
+
+  ['base', 'n-days'].forEach(function (id) { $(id).addEventListener('input', render); });
+  ['start', 'end'].forEach(function (id) { $(id).addEventListener('input', render); });
+  ['trans', 'closing', 'site', 'payday', 'adjust'].forEach(function (id) { $(id).addEventListener('input', render); });
+  ['trans', 'closing', 'site', 'payday', 'adjust'].forEach(function (id) { $(id).addEventListener('change', render); });
+
+  $('closed-add-btn').addEventListener('click', function () {
+    var v = $('closed-add').value;
+    if (!v) return;
+    closedSet[v] = true;
+    saveClosed(closedSet);
+    $('closed-add').value = '';
+    renderClosedList();
+    render();
+  });
+
+  $('copy').addEventListener('click', function () {
+    var text = window._lastText;
+    if (!text) return;
+    var done = function () { $('copy-msg').textContent = 'コピーしました。'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      $('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  });
+
+  renderClosedList();
+  render();
+})();
+</script>
+</body>
+</html>
