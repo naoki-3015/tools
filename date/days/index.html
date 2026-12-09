@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日数計算ツール｜2つの日付の間の日数・曜日・祝日を計算</title>
+<meta name="description" content="開始日と終了日を入れるだけで、間の日数・週数・曜日・土日数・祝日数をまとめて計算。両端を含む／含まないの切り替え、結果のコピーにも対応。登録不要・無料でその場で計算できます。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/days/">
+<meta property="og:title" content="日数計算ツール｜2つの日付の間の日数を計算">
+<meta property="og:description" content="開始日と終了日を入れるだけで日数・曜日・祝日数をまとめて計算。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "日数計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "日数計算は両端の日を含みますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "初期設定では開始日を含まず終了日までの日数（例：12月8日から12月9日は1日）を表示します。「両端を含む」に切り替えると、開始日と終了日の両方を数えた日数になります。" } },
+    { "@type": "Question", "name": "祝日はどのように判定していますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "国民の祝日に関する法律に基づき、固定祝日・ハッピーマンデー・春分／秋分の日・振替休日・国民の休日を計算しています。2026年・2027年の祝日一覧と照合して確認しています。" } },
+    { "@type": "Question", "name": "入力した日付はサーバーに送信されますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "送信されません。計算はすべてお使いのブラウザの中で行われます。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
+  <div class="tag">小さな便利ツールを、無料で。</div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 日数計算</nav>
+  <h1>日数計算ツール</h1>
+  <p class="lead">2つの日付の間の日数を計算します。曜日と、期間内の土日・祝日の内訳も一緒に表示します。</p>
+
+  <section class="card">
+    <label for="start">開始日</label>
+    <input type="date" id="start" value="2026-12-08">
+    <label for="end">終了日</label>
+    <input type="date" id="end" value="2027-03-07">
+    <div class="switch" role="group" aria-label="両端の数え方">
+      <button type="button" id="btn-exclusive" aria-pressed="true">両端を含まない</button>
+      <button type="button" id="btn-inclusive" aria-pressed="false">両端を含む</button>
+    </div>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div class="big"><span id="out-days">—</span> <small>日</small></div>
+    <div id="out-range" class="note"></div>
+    <table class="facts">
+      <tr><th>開始日</th><td id="out-start">—</td></tr>
+      <tr><th>終了日</th><td id="out-end">—</td></tr>
+      <tr><th>週数</th><td id="out-weeks">—</td></tr>
+      <tr><th>月数の目安</th><td id="out-months">—</td></tr>
+      <tr><th>土日の日数</th><td id="out-weekends">—</td></tr>
+      <tr><th>祝日の日数</th><td id="out-holidays">—</td></tr>
+      <tr><th>平日の日数</th><td id="out-weekdays">—</td></tr>
+    </table>
+    <div class="holiday-list" id="out-holiday-list"></div>
+    <button class="btn" type="button" id="copy">結果をコピー</button>
+    <span id="copy-msg" class="note"></span>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <ul class="tool-list">
+      <li><a href="../business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。</div></li>
+      <li><span class="t">年齢計算ツール</span><span class="badge soon">近日公開</span><div class="d">生年月日から満年齢・数え年・干支・次の誕生日までの日数を表示します。</div></li>
+      <li><span class="t">西暦・和暦変換ツール</span><span class="badge soon">近日公開</span><div class="d">西暦と和暦を相互に変換します。改元日の境界も日単位で判定します。</div></li>
+      <li><span class="t">あと何日カウンター</span><span class="badge soon">近日公開</span><div class="d">目標日までの残り日数を数えます。URLで共有できます。</div></li>
+    </ul>
+  </section>
+
+  <section class="faq card">
+    <h2>よくある質問</h2>
+    <p><strong>日数計算は両端の日を含みますか？</strong><br>初期設定では開始日を含まず、終了日までの日数を表示します（例：12月8日から12月9日は1日）。「両端を含む」に切り替えると、開始日と終了日の両方を数えた日数になります。</p>
+    <p><strong>祝日はどのように判定していますか？</strong><br>国民の祝日に関する法律に基づき、固定祝日・ハッピーマンデー・春分／秋分の日・振替休日・国民の休日を計算しています。2026年・2027年の祝日一覧と照合して確認しています。</p>
+    <p><strong>入力した日付はサーバーに送信されますか？</strong><br>送信されません。計算はすべてお使いのブラウザの中で行われます。</p>
+  </section>
+  <p class="note">祝日の判定は2026年・2027年の内閣府「国民の祝日について」と照合済みです。2028年以降の春分・秋分の日は国立天文台の暦要項による正式発表（前年2月）で確定するため、計算値と異なる場合があります。</p>
+</main>
+<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<script src="../../assets/jp-holidays.js"></script>
+<script>
+(function () {
+  'use strict';
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  function parseDate(v) {
+    var p = v.split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function fmt(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function fmtShort(d) {
+    return (d.getMonth() + 1) + '/' + d.getDate() + '（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  // 純粋計算：開始日・終了日・両端を含むか → 結果オブジェクト（テスト可能）
+  function calcDateRange(start, end, inclusive) {
+    var s = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    var e = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+    var swapped = false;
+    if (s > e) { var t = s; s = e; e = t; swapped = true; }
+    var spanMs = e - s;
+    var diffDays = Math.round(spanMs / 86400000);
+    var days = inclusive ? diffDays + 1 : diffDays;
+    var rangeStart = s, rangeEnd = e;
+    if (!inclusive) { rangeStart = new Date(s.getFullYear(), s.getMonth(), s.getDate() + 1); }
+    var weekends = 0, weekdays = 0;
+    var cursor = new Date(rangeStart.getTime());
+    while (cursor <= rangeEnd) {
+      if (cursor.getDay() === 0 || cursor.getDay() === 6) weekends++;
+      else weekdays++;
+      cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + 1);
+    }
+    var holidays = JPHolidays.holidaysBetween(rangeStart, rangeEnd);
+    var holidayNames = holidays.map(function (h) { return fmtShort(h.date) + ' ' + h.name; });
+    var businessDays = 0;
+    cursor = new Date(rangeStart.getTime());
+    while (cursor <= rangeEnd) {
+      var dow = cursor.getDay();
+      if (dow !== 0 && dow !== 6 && !JPHolidays.isHoliday(cursor)) businessDays++;
+      cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + 1);
+    }
+    var monthsApprox = Math.floor(days / 30.44 * 10) / 10;
+    return {
+      swapped: swapped, days: days,
+      weeks: Math.floor(days / 7), weekRemainder: days % 7,
+      monthsApprox: monthsApprox,
+      weekends: weekends, weekdays: weekdays,
+      holidays: holidays.length, holidayNames: holidayNames,
+      businessDays: businessDays,
+      start: s, end: e
+    };
+  }
+  window.calcDateRange = calcDateRange;
+
+  var startEl = document.getElementById('start');
+  var endEl = document.getElementById('end');
+  var inclusive = false;
+  var btnEx = document.getElementById('btn-exclusive');
+  var btnIn = document.getElementById('btn-inclusive');
+
+  function render() {
+    if (!startEl.value || !endEl.value) return;
+    var r = calcDateRange(parseDate(startEl.value), parseDate(endEl.value), inclusive);
+    document.getElementById('result').classList.add('show');
+    document.getElementById('out-days').textContent = r.days.toLocaleString('ja-JP');
+    document.getElementById('out-range').textContent =
+      (r.swapped ? '※ 開始日と終了日を入れ替えて計算しています。' : '') +
+      (inclusive ? '両端の日を含めて数えています。' : '開始日を含めず、終了日までの日数です。');
+    document.getElementById('out-start').textContent = fmt(r.start);
+    document.getElementById('out-end').textContent = fmt(r.end);
+    document.getElementById('out-weeks').textContent =
+      '約' + r.weeks + '週間' + (r.weekRemainder ? 'と' + r.weekRemainder + '日' : '');
+    document.getElementById('out-months').textContent = '約' + r.monthsApprox + 'か月';
+    document.getElementById('out-weekends').textContent = r.weekends + '日（土日）';
+    document.getElementById('out-holidays').textContent =
+      r.holidays + '日（期間内の祝日。土日に重なる祝日を含みます）';
+    document.getElementById('out-weekdays').textContent =
+      '平日 ' + r.businessDays + '日（土日・祝日を除く）';
+    document.getElementById('out-holiday-list').textContent =
+      r.holidayNames.length ? '期間内の祝日：' + r.holidayNames.join('、') : '期間内に祝日はありません。';
+    window._lastResult = r;
+  }
+  function setInclusive(v) {
+    inclusive = v;
+    btnEx.setAttribute('aria-pressed', String(!v));
+    btnIn.setAttribute('aria-pressed', String(v));
+    render();
+  }
+  btnEx.addEventListener('click', function () { setInclusive(false); });
+  btnIn.addEventListener('click', function () { setInclusive(true); });
+  startEl.addEventListener('input', render);
+  endEl.addEventListener('input', render);
+  document.getElementById('copy').addEventListener('click', function () {
+    var r = window._lastResult;
+    if (!r) return;
+    var text = fmt(r.start) + 'から' + fmt(r.end) + 'までは' + r.days + '日です。' +
+      '（週数：約' + r.weeks + '週間、土日：' + r.weekends + '日、祝日：' + r.holidays + '日、平日：' + r.businessDays + '日）';
+    var done = function () { document.getElementById('copy-msg').textContent = 'コピーしました。'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        document.getElementById('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      document.getElementById('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
