@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>年齢計算ツール｜生年月日から満年齢・数え年・干支・次の誕生日を計算</title>
+<meta name="description" content="生年月日を入れるだけで満年齢・数え年・和暦・干支・星座・次の誕生日までの日数を計算。「○歳になる日」の逆算と学年の目安も表示。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/age/">
+<meta property="og:title" content="年齢計算ツール｜今何歳？をすぐ計算">
+<meta property="og:description" content="生年月日から満年齢・数え年・干支・次の誕生日までの日数を計算。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "年齢計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "満年齢と数え年の違いは何ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "満年齢は生まれた日を0歳として、誕生日を迎えるごとに1歳増える数え方です。数え年は生まれた年を1歳として、1月1日を迎えるごとに1歳増える伝統的な数え方で、満年齢より1〜2歳大きくなります。" } },
+    { "@type": "Question", "name": "2月29日生まれの誕生日はどう扱いますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "うるう年でない年は3月1日に歳をとる扱いとしています（民法の年齢計算の定めに沿ったものです）。次の誕生日までの日数や「○歳になる日」も同じ扱いで計算します。" } },
+    { "@type": "Question", "name": "学年の目安はどう決まりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "日本の学校は4月始まりで、4月2日生まれから翌年4月1日生まれまでが同じ学年になります。その区切りで、基準日時点の学年（小学・中学・高校）を表示します。" } },
+    { "@type": "Question", "name": "入力した生年月日はサーバーに送信されますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "送信されません。計算はすべてお使いのブラウザの中で行われます。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
+  <div class="tag">小さな便利ツールを、無料で。</div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 年齢計算</nav>
+  <h1>年齢計算ツール</h1>
+  <p class="lead">生年月日から今の年齢を計算します。満年齢・数え年・干支・星座・次の誕生日までの日数も一緒に表示します。</p>
+
+  <section class="card">
+    <label for="birth">生年月日</label>
+    <input type="date" id="birth" value="2000-01-01" min="1900-01-01" max="2100-12-31">
+    <label for="asof">基準日（いつの年齢か）</label>
+    <input type="date" id="asof">
+    <label for="target-age">○歳になる日を調べる（目標年齢）</label>
+    <input type="number" id="target-age" value="60" min="0" max="120" step="1">
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div class="big"><span id="out-age">—</span> <small>歳</small></div>
+    <div id="out-sub" class="note"></div>
+    <table class="facts">
+      <tr><th>満年齢（内訳）</th><td id="out-full">—</td></tr>
+      <tr><th>数え年</th><td id="out-kazoedoshi">—</td></tr>
+      <tr><th>生まれてからの日数</th><td id="out-lived">—</td></tr>
+      <tr><th>生年月日の和暦</th><td id="out-wareki">—</td></tr>
+      <tr><th>干支</th><td id="out-eto">—</td></tr>
+      <tr><th>星座</th><td id="out-zodiac">—</td></tr>
+      <tr><th>次の誕生日</th><td id="out-next">—</td></tr>
+      <tr><th>目標年齢になる日</th><td id="out-target">—</td></tr>
+      <tr><th>学年の目安</th><td id="out-grade">—</td></tr>
+    </table>
+    <button class="btn" type="button" id="copy">結果をコピー</button>
+    <span id="copy-msg" class="note"></span>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <ul class="tool-list">
+      <li><a href="../days/"><span class="t">日数計算ツール</span></a><span class="badge">公開中</span><div class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</div></li>
+      <li><a href="../business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。</div></li>
+      <li><span class="t">西暦・和暦変換ツール</span><span class="badge soon">近日公開</span><div class="d">西暦と和暦を相互に変換します。改元日の境界も日単位で判定します。</div></li>
+      <li><span class="t">あと何日カウンター</span><span class="badge soon">近日公開</span><div class="d">目標日までの残り日数を数えます。URLで共有できます。</div></li>
+    </ul>
+  </section>
+
+  <section class="faq card">
+    <h2>よくある質問</h2>
+    <p><strong>満年齢と数え年の違いは何ですか？</strong><br>満年齢は生まれた日を0歳として、誕生日を迎えるごとに1歳増える数え方です。数え年は生まれた年を1歳として、1月1日を迎えるごとに1歳増える伝統的な数え方で、満年齢より1〜2歳大きくなります。</p>
+    <p><strong>2月29日生まれの誕生日はどう扱いますか？</strong><br>うるう年でない年は3月1日に歳をとる扱いとしています。次の誕生日までの日数や「○歳になる日」も同じ扱いで計算します。</p>
+    <p><strong>学年の目安はどう決まりますか？</strong><br>日本の学校は4月始まりで、4月2日生まれから翌年4月1日生まれまでが同じ学年になります。その区切りで、基準日時点の学年（小学・中学・高校）を表示します。</p>
+    <p><strong>入力した生年月日はサーバーに送信されますか？</strong><br>送信されません。計算はすべてお使いのブラウザの中で行われます。</p>
+  </section>
+</main>
+<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<script>
+(function () {
+  'use strict';
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  var ETO = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+  var ETO_READING = ['ね', 'うし', 'とら', 'う', 'たつ', 'み', 'うま', 'ひつじ', 'さる', 'とり', 'いぬ', 'い'];
+  // 星座：[開始 月,日, 星座名] の境界表（開始日以降がその星座）
+  var ZODIAC = [
+    [1, 20, '水瓶座'], [2, 19, '魚座'], [3, 21, '牡羊座'], [4, 20, '牡牛座'],
+    [5, 21, '双子座'], [6, 22, '蟹座'], [7, 23, '獅子座'], [8, 23, '乙女座'],
+    [9, 23, '天秤座'], [10, 24, '蠍座'], [11, 23, '射手座'], [12, 22, '山羊座']
+  ];
+  // 元号：[開始日, 元号名]。開始日当日がその元号の元年1日目。
+  var ERAS = [
+    [new Date(1868, 8, 8), '明治'],
+    [new Date(1912, 6, 30), '大正'],
+    [new Date(1926, 11, 25), '昭和'],
+    [new Date(1989, 0, 8), '平成'],
+    [new Date(2019, 4, 1), '令和']
+  ];
+
+  function parseDate(v) {
+    var p = v.split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function fmt(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function iso(d) {
+    function z(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  }
+  function isLeap(y) {
+    return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  }
+  function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+  function stripTime(d) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  function diffDays(a, b) {
+    return Math.round((stripTime(b) - stripTime(a)) / 86400000);
+  }
+  // その年の誕生日。2/29生まれで平年の場合は3/1に歳をとる扱い。
+  function birthdayInYear(b, y) {
+    if (b.getMonth() === 1 && b.getDate() === 29 && !isLeap(y)) {
+      return new Date(y, 2, 1);
+    }
+    return new Date(y, b.getMonth(), b.getDate());
+  }
+
+  // 干支（暦年基準）
+  function etoOf(year) {
+    var i = ((year - 4) % 12 + 12) % 12;
+    return { kanji: ETO[i], reading: ETO_READING[i] };
+  }
+  // 星座
+  function zodiacOf(month /* 1-12 */, day) {
+    var name = '山羊座';
+    for (var i = 0; i < ZODIAC.length; i++) {
+      var m = ZODIAC[i][0], d = ZODIAC[i][1];
+      if (month > m || (month === m && day >= d)) name = ZODIAC[i][2];
+    }
+    return name;
+  }
+  // 和暦（元号＋年）。1868-09-08より前は null。
+  function warekiOf(d) {
+    var t = stripTime(d).getTime();
+    var era = null, start = null;
+    for (var i = 0; i < ERAS.length; i++) {
+      if (t >= ERAS[i][0].getTime()) { era = ERAS[i][1]; start = ERAS[i][0]; }
+    }
+    if (!era) return null;
+    var y = d.getFullYear() - start.getFullYear() + 1;
+    return { era: era, year: y, label: era + (y === 1 ? '元年' : y + '年') };
+  }
+  // 学年の目安（4月始まり・4/2〜翌4/1が同学年）
+  function schoolGrade(b, asOf) {
+    var schoolYearStart = asOf.getMonth() >= 3 ? asOf.getFullYear() : asOf.getFullYear() - 1;
+    var cohort = (b.getMonth() > 3 || (b.getMonth() === 3 && b.getDate() >= 2))
+      ? b.getFullYear() : b.getFullYear() - 1;
+    var grade = schoolYearStart - cohort - 6;
+    if (grade >= 1 && grade <= 6) return { grade: grade, label: '小学' + grade + '年生' };
+    if (grade >= 7 && grade <= 9) return { grade: grade, label: '中学' + (grade - 6) + '年生' };
+    if (grade >= 10 && grade <= 12) return { grade: grade, label: '高校' + (grade - 9) + '年生' };
+    if (grade <= 0) {
+      return { grade: grade, label: '入学前（' + (cohort + 7) + '年4月に小学1年生）' };
+    }
+    return { grade: grade, label: '高校卒業済み（高校3年生は' + (cohort + 18) + '年度）' };
+  }
+
+  // 純粋計算：生年月日・基準日 → 年齢まわりの結果（テスト可能）
+  function calcAge(birth, asOf) {
+    var b = stripTime(birth), a = stripTime(asOf);
+    if (b.getTime() > a.getTime()) return { future: true };
+    var bdThisYear = birthdayInYear(b, a.getFullYear());
+    var years = a.getFullYear() - b.getFullYear();
+    if (a.getTime() < bdThisYear.getTime()) years -= 1;
+    var months = a.getMonth() - b.getMonth();
+    var days = a.getDate() - b.getDate();
+    if (days < 0) {
+      months -= 1;
+      days += new Date(a.getFullYear(), a.getMonth(), 0).getDate();
+    }
+    if (months < 0) { months += 12; }
+    var kazoedoshi = a.getFullYear() - b.getFullYear() + 1;
+    var next = bdThisYear;
+    if (next.getTime() < a.getTime()) next = birthdayInYear(b, a.getFullYear() + 1);
+    var daysUntilNext = diffDays(a, next);
+    return {
+      future: false,
+      years: years, months: months, days: days,
+      kazoedoshi: kazoedoshi,
+      daysLived: diffDays(b, a),
+      eto: etoOf(b.getFullYear()),
+      zodiac: zodiacOf(b.getMonth() + 1, b.getDate()),
+      wareki: warekiOf(b),
+      nextBirthday: next,
+      daysUntilNext: daysUntilNext,
+      isBirthdayToday: daysUntilNext === 0,
+      grade: schoolGrade(b, a)
+    };
+  }
+  // 「○歳になる日」の逆算
+  function ageOnDate(birth, targetAge) {
+    var b = stripTime(birth);
+    return birthdayInYear(b, b.getFullYear() + targetAge);
+  }
+  window.calcAge = calcAge;
+  window.ageOnDate = ageOnDate;
+  window.etoOf = etoOf;
+  window.zodiacOf = zodiacOf;
+  window.warekiOf = warekiOf;
+  window.schoolGrade = schoolGrade;
+
+  function $(id) { return document.getElementById(id); }
+
+  function render() {
+    if (!$('birth').value || !$('asof').value) return;
+    var b = parseDate($('birth').value);
+    var a = parseDate($('asof').value);
+    var r = calcAge(b, a);
+    if (r.future) {
+      $('result').classList.add('show');
+      $('out-age').textContent = '—';
+      $('out-sub').textContent = '生年月日が基準日より後の日付になっています。';
+      ['out-full', 'out-kazoedoshi', 'out-lived', 'out-wareki', 'out-eto',
+       'out-zodiac', 'out-next', 'out-target', 'out-grade'].forEach(function (id) {
+        $(id).textContent = '—';
+      });
+      window._lastText = '';
+      return;
+    }
+    var targetAge = parseInt($('target-age').value, 10);
+    if (isNaN(targetAge) || targetAge < 0) targetAge = 60;
+    var targetDate = ageOnDate(b, targetAge);
+    $('result').classList.add('show');
+    $('out-age').textContent = r.years.toLocaleString('ja-JP');
+    $('out-sub').textContent = r.isBirthdayToday
+      ? '今日は誕生日です。おめでとうございます。'
+      : fmt(a) + '時点の年齢です。';
+    $('out-full').textContent = r.years + '歳' + r.months + 'か月' + r.days + '日';
+    $('out-kazoedoshi').textContent = r.kazoedoshi + '歳';
+    $('out-lived').textContent = r.daysLived.toLocaleString('ja-JP') + '日';
+    $('out-wareki').textContent = r.wareki
+      ? fmt(b).replace(/（.*）/, '') + '（' + r.wareki.label + '）' : '明治以前';
+    $('out-eto').textContent = r.eto.kanji + '（' + r.eto.reading + '）年';
+    $('out-zodiac').textContent = r.zodiac;
+    $('out-next').textContent = r.isBirthdayToday
+      ? fmt(r.nextBirthday) + '（今日）'
+      : fmt(r.nextBirthday) + '（あと' + r.daysUntilNext.toLocaleString('ja-JP') + '日）';
+    $('out-target').textContent = fmt(targetDate) + 'に' + targetAge + '歳になります';
+    $('out-grade').textContent = r.grade.label;
+    window._lastText = fmt(b) + '生まれの方は、' + fmt(a) + '時点で満' + r.years + '歳（数え年' +
+      r.kazoedoshi + '歳、' + r.eto.kanji + '年、' + r.zodiac + '）です。次の誕生日は' +
+      fmt(r.nextBirthday) + '（あと' + r.daysUntilNext + '日）です。';
+  }
+
+  // 基準日は初期表示で今日にする
+  var today = new Date();
+  $('asof').value = iso(today);
+  ['birth', 'asof', 'target-age'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  $('copy').addEventListener('click', function () {
+    var text = window._lastText;
+    if (!text) return;
+    var done = function () { $('copy-msg').textContent = 'コピーしました。'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      $('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
