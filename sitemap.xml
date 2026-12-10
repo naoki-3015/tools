@@ -4,4 +4,5 @@
   <url><loc>https://naoki-3015.github.io/tools/date/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://naoki-3015.github.io/tools/date/days/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://naoki-3015.github.io/tools/date/business-days/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://naoki-3015.github.io/tools/date/age/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
