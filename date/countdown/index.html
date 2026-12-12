@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あと何日カウンター｜目標日までの残り日数・営業日を計算</title>
+<meta name="description" content="目標日までの残り日数を数えます。今日を含む／含まないの切り替え、週換算・営業日換算つき。過ぎた日付では経過日数を表示します。URLで共有できます。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/countdown/">
+<meta property="og:title" content="あと何日カウンター｜目標日までの残り日数を計算">
+<meta property="og:description" content="目標日までの残り日数を数えます。週換算・営業日換算つき、URLで共有できます。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "あと何日カウンター",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "「今日を含む」と「今日を含まない」はどう違いますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "初期設定の「今日を含まない」では、今日から目標日までの日数（例：今日が12月12日、目標日が12月13日なら1日）を表示します。「今日を含む」に切り替えると、今日を1日目として数えた日数になります。" } },
+    { "@type": "Question", "name": "過ぎた日付を入れるとどうなりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "残り日数ではなく、その日から今日までの経過日数を表示します。何日前に終わった出来事かを確認するのにも使えます。" } },
+    { "@type": "Question", "name": "カウンターを他の人と共有できますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "できます。「共有リンクをコピー」ボタンで、目標日とタイトル入りのURLをコピーできます。そのURLを開くと、同じ目標日のカウンターが表示されます。" } },
+    { "@type": "Question", "name": "入力した日付はサーバーに送信されますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "送信されません。計算はすべてお使いのブラウザの中で行われます。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
+  <div class="tag">小さな便利ツールを、無料で。</div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; あと何日カウンター</nav>
+  <h1>あと何日カウンター</h1>
+  <p class="lead">目標日までの残り日数を数えます。週換算・営業日換算も一緒に表示します。</p>
+
+  <section class="card">
+    <label for="title">目標の名前（任意）</label>
+    <input type="text" id="title" placeholder="例：引っ越しまで" maxlength="60">
+    <label for="target">目標日</label>
+    <input type="date" id="target" value="2027-01-01">
+    <div class="switch" role="group" aria-label="今日の数え方">
+      <button type="button" id="btn-exclusive" aria-pressed="true">今日を含まない</button>
+      <button type="button" id="btn-inclusive" aria-pressed="false">今日を含む</button>
+    </div>
+    <p class="note">よくある目標日：
+      <button type="button" class="btn preset" data-date="2026-12-31">大晦日</button>
+      <button type="button" class="btn preset" data-date="2027-01-01">元日</button>
+      <button type="button" class="btn preset" data-date="2027-12-25">クリスマス</button>
+    </p>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div class="big"><span id="out-label">目標日まで</span> <span id="out-days">—</span> <small>日</small></div>
+    <div id="out-target" class="note"></div>
+    <table class="facts">
+      <tr><th>今日</th><td id="out-today">—</td></tr>
+      <tr><th>目標日</th><td id="out-target-date">—</td></tr>
+      <tr><th>週換算</th><td id="out-weeks">—</td></tr>
+      <tr><th>営業日換算</th><td id="out-business">—</td></tr>
+      <tr><th>土日の日数</th><td id="out-weekends">—</td></tr>
+      <tr><th>祝日の日数</th><td id="out-holidays">—</td></tr>
+    </table>
+    <button class="btn" type="button" id="copy">結果をコピー</button>
+    <button class="btn" type="button" id="share">共有リンクをコピー</button>
+    <span id="copy-msg" class="note"></span>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <ul class="tool-list">
+      <li><a href="../days/"><span class="t">日数計算ツール</span></a><span class="badge">公開中</span><div class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</div></li>
+      <li><a href="../business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。</div></li>
+      <li><a href="../age/"><span class="t">年齢計算ツール</span></a><span class="badge">公開中</span><div class="d">生年月日から満年齢・数え年・干支・次の誕生日までの日数を表示します。</div></li>
+      <li><a href="../wareki/"><span class="t">西暦・和暦変換ツール</span></a><span class="badge">公開中</span><div class="d">西暦と和暦を相互に変換します。改元日の境界も日単位で判定します。</div></li>
+    </ul>
+  </section>
+
+  <section class="faq card">
+    <h2>よくある質問</h2>
+    <p><strong>「今日を含む」と「今日を含まない」はどう違いますか？</strong><br>初期設定の「今日を含まない」では、今日から目標日までの日数（例：今日が12月12日、目標日が12月13日なら1日）を表示します。「今日を含む」に切り替えると、今日を1日目として数えた日数になります。</p>
+    <p><strong>過ぎた日付を入れるとどうなりますか？</strong><br>残り日数ではなく、その日から今日までの経過日数を表示します。何日前に終わった出来事かを確認するのにも使えます。</p>
+    <p><strong>カウンターを他の人と共有できますか？</strong><br>できます。「共有リンクをコピー」ボタンで、目標日とタイトル入りのURLをコピーできます。そのURLを開くと、同じ目標日のカウンターが表示されます。</p>
+    <p><strong>入力した日付はサーバーに送信されますか？</strong><br>送信されません。計算はすべてお使いのブラウザの中で行われます。</p>
+  </section>
+  <p class="note">営業日換算は土日と日本の祝日（祝日法ベース）を除いて数えています。2028年以降の春分・秋分の日は国立天文台の暦要項による正式発表（前年2月）で確定するため、計算値と異なる場合があります。</p>
+</main>
+<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<script src="../../assets/jp-holidays.js"></script>
+<script>
+// PURE-START
+// 純粋計算：目標日・今日・今日を含むか → 結果オブジェクト（テスト可能）
+// JPHolidays はブラウザでは window.JPHolidays、Node では require で渡す。
+function calcCountdown(target, today, includeToday, holidays) {
+  function norm(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  var t = norm(target), now = norm(today);
+  var diff = Math.round((t - now) / 86400000);
+  var mode = diff > 0 ? 'remaining' : (diff < 0 ? 'elapsed' : 'today');
+  var days = mode === 'today' ? (includeToday ? 1 : 0) : Math.abs(diff) + (includeToday ? 1 : 0);
+  // 数える区間：残りなら今日（を含む場合）〜目標日、経過なら目標日〜今日（を含む場合）。
+  var rangeStart, rangeEnd;
+  if (mode === 'remaining') {
+    rangeStart = includeToday ? new Date(now.getTime()) : new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    rangeEnd = new Date(t.getTime());
+  } else if (mode === 'elapsed') {
+    rangeStart = new Date(t.getTime());
+    rangeEnd = includeToday ? new Date(now.getTime()) : new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  } else {
+    rangeStart = new Date(now.getTime());
+    rangeEnd = new Date(now.getTime());
+  }
+  var weekends = 0, businessDays = 0, holidayCount = 0;
+  var cursor = new Date(rangeStart.getTime());
+  while (cursor <= rangeEnd) {
+    var dow = cursor.getDay();
+    var isHol = holidays.isHoliday(cursor);
+    if (isHol) holidayCount++;
+    if (dow === 0 || dow === 6) weekends++;
+    else if (!isHol) businessDays++;
+    cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + 1);
+  }
+  // 今日そのもの（mode=today・含まない）は区間が空になるよう調整：上のループは今日1日を数えてしまうため、含まない場合は0にする。
+  if (mode === 'today' && !includeToday) { weekends = 0; businessDays = 0; holidayCount = 0; }
+  return {
+    mode: mode, diff: diff, days: days,
+    weeks: Math.floor(days / 7), weekRemainder: days % 7,
+    businessDays: businessDays, weekends: weekends, holidays: holidayCount,
+    target: t, today: now
+  };
+}
+// URL共有パラメータの解析（テスト可能）：?date=YYYY-MM-DD&title=...
+function parseShareParams(search) {
+  var out = {};
+  if (!search) return out;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var kv = parts[i].split('=');
+    if (kv.length !== 2 || !kv[1]) continue;
+    var key = decodeURIComponent(kv[0]);
+    var val = decodeURIComponent(kv[1].replace(/\+/g, ' '));
+    if (key === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(val)) out.date = val;
+    if (key === 'title') out.title = val;
+  }
+  return out;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.calcCountdown = calcCountdown;
+  window.parseShareParams = parseShareParams;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { calcCountdown: calcCountdown, parseShareParams: parseShareParams };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  function parseDate(v) {
+    var p = v.split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function fmt(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function toISO(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+
+  var titleEl = document.getElementById('title');
+  var targetEl = document.getElementById('target');
+  var includeToday = false;
+  var btnEx = document.getElementById('btn-exclusive');
+  var btnIn = document.getElementById('btn-inclusive');
+
+  // URLパラメータ（?date=...&title=...）があれば初期値にする。
+  var params = window.parseShareParams(window.location.search);
+  if (params.date) targetEl.value = params.date;
+  if (params.title) titleEl.value = params.title;
+
+  function render() {
+    if (!targetEl.value) return;
+    var today = new Date();
+    var r = window.calcCountdown(parseDate(targetEl.value), today, includeToday, JPHolidays);
+    var label = r.mode === 'remaining' ? '目標日まで' : (r.mode === 'elapsed' ? '目標日から経過' : '今日が目標日です');
+    document.getElementById('result').classList.add('show');
+    document.getElementById('out-label').textContent = label;
+    document.getElementById('out-days').textContent = r.days.toLocaleString('ja-JP');
+    var title = titleEl.value.trim();
+    document.getElementById('out-target').textContent =
+      (title ? '「' + title + '」' : '目標日') + 'は' + fmt(r.target) + 'です。' +
+      (includeToday ? '今日を1日目として数えています。' : '今日を含めずに数えています。');
+    document.getElementById('out-today').textContent = fmt(r.today);
+    document.getElementById('out-target-date').textContent = fmt(r.target);
+    document.getElementById('out-weeks').textContent =
+      '約' + r.weeks + '週間' + (r.weekRemainder ? 'と' + r.weekRemainder + '日' : '');
+    document.getElementById('out-business').textContent =
+      r.businessDays + '日（土日・祝日を除く）';
+    document.getElementById('out-weekends').textContent = r.weekends + '日（土日）';
+    document.getElementById('out-holidays').textContent = r.holidays + '日（期間内の祝日）';
+    window._lastResult = r;
+    // URLを常に共有可能な状態にしておく（履歴は増やさない）。
+    var shareUrl = window.location.pathname + '?date=' + targetEl.value +
+      (title ? '&title=' + encodeURIComponent(title) : '');
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', shareUrl);
+    }
+    window._shareUrl = window.location.origin + shareUrl;
+  }
+  function setInclusive(v) {
+    includeToday = v;
+    btnEx.setAttribute('aria-pressed', String(!v));
+    btnIn.setAttribute('aria-pressed', String(v));
+    render();
+  }
+  btnEx.addEventListener('click', function () { setInclusive(false); });
+  btnIn.addEventListener('click', function () { setInclusive(true); });
+  titleEl.addEventListener('input', render);
+  targetEl.addEventListener('input', render);
+  var presets = document.querySelectorAll('.preset');
+  for (var i = 0; i < presets.length; i++) {
+    presets[i].addEventListener('click', function () {
+      targetEl.value = this.getAttribute('data-date');
+      render();
+    });
+  }
+  function copyText(text, okMsg) {
+    var done = function () { document.getElementById('copy-msg').textContent = okMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        document.getElementById('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      document.getElementById('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    var r = window._lastResult;
+    if (!r) return;
+    var title = titleEl.value.trim();
+    var head = title ? '「' + title + '」まで' : '目標日まで';
+    var text = r.mode === 'elapsed'
+      ? head + 'は' + r.days + '日経過しました。（' + fmt(r.target) + ' → ' + fmt(r.today) + '）'
+      : head + 'あと' + r.days + '日です。（今日 ' + fmt(r.today) + ' → ' + fmt(r.target) + '）';
+    copyText(text + ' 週換算：約' + r.weeks + '週間、営業日：' + r.businessDays + '日。', 'コピーしました。');
+  });
+  document.getElementById('share').addEventListener('click', function () {
+    copyText(window._shareUrl || window.location.href, '共有リンクをコピーしました。');
+  });
+  render();
+})();
+</script>
+</body>
+</html>
