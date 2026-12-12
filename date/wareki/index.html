@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西暦・和暦変換ツール｜令和・平成・昭和を日付で正確に変換</title>
+<meta name="description" content="西暦と和暦を双方向に変換します。改元日の境界は日単位で判定（1989年1月7日は昭和64年、1月8日は平成元年）。明治〜令和の早見表つき。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/wareki/">
+<meta property="og:title" content="西暦・和暦変換ツール｜令和・平成・昭和をすぐ変換">
+<meta property="og:description" content="西暦⇔和暦を双方向に変換。改元日の境界も日単位で判定します。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "西暦・和暦変換ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "改元日の前後はどう判定しますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "日単位で判定します。例えば1989年1月7日は昭和64年、翌日の1989年1月8日は平成元年です。2019年4月30日は平成31年、2019年5月1日は令和元年です。" } },
+    { "@type": "Question", "name": "「元年」とは何ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "元号の最初の年の呼び方です。令和元年は2019年、平成元年は1989年、昭和元年は1926年です。このツールでは「1年」と入力しても元年として扱います。" } },
+    { "@type": "Question", "name": "明治より前の日付も変換できますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "できません。このツールは明治（1868年9月8日）から令和までに対応しています。それより前の日付は「明治以前」と表示します。" } },
+    { "@type": "Question", "name": "入力した日付はサーバーに送信されますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "送信されません。計算はすべてお使いのブラウザの中で行われます。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
+  <div class="tag">小さな便利ツールを、無料で。</div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 西暦・和暦変換</nav>
+  <h1>西暦・和暦変換ツール</h1>
+  <p class="lead">西暦と和暦を相互に変換します。改元日の境界は日単位で判定するので、1989年1月7日（昭和64年）と1月8日（平成元年）も正しく変換できます。</p>
+
+  <section class="card">
+    <h2>西暦 → 和暦</h2>
+    <label for="seireki-date">西暦の日付</label>
+    <input type="date" id="seireki-date" min="1868-09-08" max="2100-12-31">
+    <div class="big" id="out-wareki" aria-live="polite">—</div>
+    <div id="out-wareki-sub" class="note"></div>
+    <button class="btn" type="button" id="copy">結果をコピー</button>
+    <span id="copy-msg" class="note"></span>
+  </section>
+
+  <section class="card">
+    <h2>和暦 → 西暦</h2>
+    <label for="wareki-era">元号</label>
+    <select id="wareki-era"></select>
+    <label for="wareki-year">年（1 = 元年）</label>
+    <input type="number" id="wareki-year" value="8" min="1" max="100" step="1">
+    <label for="wareki-month">月</label>
+    <input type="number" id="wareki-month" value="12" min="1" max="12" step="1">
+    <label for="wareki-day">日</label>
+    <input type="number" id="wareki-day" value="11" min="1" max="31" step="1">
+    <div class="big" id="out-seireki" aria-live="polite">—</div>
+    <div id="out-seireki-sub" class="note"></div>
+  </section>
+
+  <section class="card">
+    <h2>年だけの変換</h2>
+    <label for="year-seireki">西暦（年だけ）</label>
+    <input type="number" id="year-seireki" value="2026" min="1868" max="2100" step="1">
+    <div id="out-year-seireki" class="note" aria-live="polite">—</div>
+    <label for="year-wareki-era">元号</label>
+    <select id="year-wareki-era"></select>
+    <label for="year-wareki-year">年（1 = 元年）</label>
+    <input type="number" id="year-wareki-year" value="8" min="1" max="100" step="1">
+    <div id="out-year-wareki" class="note" aria-live="polite">—</div>
+  </section>
+
+  <section class="card">
+    <h2>元号の早見表（明治〜令和）</h2>
+    <table class="facts">
+      <tr><th>元号</th><th>期間（西暦）</th><th>年数</th></tr>
+      <tr><td>明治</td><td>1868年9月8日 〜 1912年7月29日</td><td>元年 〜 45年</td></tr>
+      <tr><td>大正</td><td>1912年7月30日 〜 1926年12月24日</td><td>元年 〜 15年</td></tr>
+      <tr><td>昭和</td><td>1926年12月25日 〜 1989年1月7日</td><td>元年 〜 64年</td></tr>
+      <tr><td>平成</td><td>1989年1月8日 〜 2019年4月30日</td><td>元年 〜 31年</td></tr>
+      <tr><td>令和</td><td>2019年5月1日 〜</td><td>元年 〜</td></tr>
+    </table>
+    <p class="note">履歴書などの書類で使うときは、上の変換で日付まで確認してから記入するのが確実です。同じ西暦年の中に2つの元号がある年（1989年・2019年・1926年・1912年など）は、月日で元号が変わります。</p>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <ul class="tool-list">
+      <li><a href="../days/"><span class="t">日数計算ツール</span></a><span class="badge">公開中</span><div class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</div></li>
+      <li><a href="../business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。</div></li>
+      <li><a href="../age/"><span class="t">年齢計算ツール</span></a><span class="badge">公開中</span><div class="d">生年月日から満年齢・数え年・干支・次の誕生日までの日数を表示します。</div></li>
+      <li><a href="../countdown/"><span class="t">あと何日カウンター</span></a><span class="badge">公開中</span><div class="d">目標日までの残り日数を数えます。URLで共有できます。</div></li>
+    </ul>
+  </section>
+
+  <section class="faq card">
+    <h2>よくある質問</h2>
+    <p><strong>改元日の前後はどう判定しますか？</strong><br>日単位で判定します。例えば1989年1月7日は昭和64年、翌日の1989年1月8日は平成元年です。2019年4月30日は平成31年、2019年5月1日は令和元年です。</p>
+    <p><strong>「元年」とは何ですか？</strong><br>元号の最初の年の呼び方です。令和元年は2019年、平成元年は1989年、昭和元年は1926年です。このツールでは「1年」と入力しても元年として扱います。</p>
+    <p><strong>明治より前の日付も変換できますか？</strong><br>できません。このツールは明治（1868年9月8日）から令和までに対応しています。それより前の日付は「明治以前」と表示します。</p>
+    <p><strong>入力した日付はサーバーに送信されますか？</strong><br>送信されません。計算はすべてお使いのブラウザの中で行われます。</p>
+  </section>
+</main>
+<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<script>
+(function () {
+  'use strict';
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  // 元号：開始日・終了日（終了日なし＝現在も継続）。開始日当日がその元号の元年1日目。
+  var ERAS = [
+    { name: '明治', start: new Date(1868, 8, 8), end: new Date(1912, 6, 29) },
+    { name: '大正', start: new Date(1912, 6, 30), end: new Date(1926, 11, 24) },
+    { name: '昭和', start: new Date(1926, 11, 25), end: new Date(1989, 0, 7) },
+    { name: '平成', start: new Date(1989, 0, 8), end: new Date(2019, 3, 30) },
+    { name: '令和', start: new Date(2019, 4, 1), end: null }
+  ];
+
+  function stripTime(d) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  function fmt(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function iso(d) {
+    function z(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  }
+  function eraByName(name) {
+    for (var i = 0; i < ERAS.length; i++) {
+      if (ERAS[i].name === name) return ERAS[i];
+    }
+    return null;
+  }
+  function eraLabel(era, year) {
+    return era.name + (year === 1 ? '元年' : year + '年');
+  }
+  // 西暦の日付 → 和暦。1868-09-08より前は null。
+  function warekiOf(d) {
+    var t = stripTime(d).getTime();
+    var era = null;
+    for (var i = 0; i < ERAS.length; i++) {
+      if (t >= ERAS[i].start.getTime()) era = ERAS[i];
+    }
+    if (!era) return null;
+    var y = d.getFullYear() - era.start.getFullYear() + 1;
+    return { era: era.name, year: y, label: eraLabel(era, y) };
+  }
+  // 和暦（元号＋年＋月日）→ 西暦の日付。範囲外の場合は error と、その日の正しい和暦を返す。
+  function gregorianOf(eraName, year, month, day) {
+    var era = eraByName(eraName);
+    if (!era) return { error: '元号を選んでください。' };
+    if (!year || year < 1) return { error: '年は1以上を入れてください（1 = 元年）。' };
+    var maxYear = era.end
+      ? era.end.getFullYear() - era.start.getFullYear() + 1
+      : 100;
+    if (year > maxYear) {
+      return { error: era.name + 'は' + eraLabel(era, maxYear) + 'までです。' };
+    }
+    if (!month || month < 1 || month > 12 || !day || day < 1 || day > 31) {
+      return { error: '月は1〜12、日は1〜31で入れてください。' };
+    }
+    var y = era.start.getFullYear() + year - 1;
+    var d = new Date(y, month - 1, day);
+    if (d.getFullYear() !== y || d.getMonth() !== month - 1 || d.getDate() !== day) {
+      return { error: y + '年' + month + '月' + day + '日は存在しない日付です。' };
+    }
+    if (d.getTime() < era.start.getTime()) {
+      var w = warekiOf(d);
+      return { error: 'その日はまだ' + era.name + 'ではありません。', actual: w };
+    }
+    if (era.end && d.getTime() > era.end.getTime()) {
+      var w2 = warekiOf(d);
+      return { error: 'その日はもう' + era.name + 'ではありません。', actual: w2 };
+    }
+    return { date: d };
+  }
+  // 西暦の年だけ → その年に含まれる元号と年の一覧（改元年は2件）。
+  function yearErasOf(seirekiYear) {
+    var out = [];
+    for (var i = 0; i < ERAS.length; i++) {
+      var era = ERAS[i];
+      var startYear = era.start.getFullYear();
+      var endYear = era.end ? era.end.getFullYear() : 2100;
+      if (seirekiYear < startYear || seirekiYear > endYear) continue;
+      var y = seirekiYear - startYear + 1;
+      out.push({ era: era.name, year: y, label: eraLabel(era, y) });
+    }
+    return out;
+  }
+  // 和暦の年だけ → 西暦の年。範囲外は null。
+  function warekiYearToSeireki(eraName, year) {
+    var era = eraByName(eraName);
+    if (!era || !year || year < 1) return null;
+    var maxYear = era.end
+      ? era.end.getFullYear() - era.start.getFullYear() + 1
+      : 100;
+    if (year > maxYear) return null;
+    return era.start.getFullYear() + year - 1;
+  }
+  window.warekiOf = warekiOf;
+  window.gregorianOf = gregorianOf;
+  window.yearErasOf = yearErasOf;
+  window.warekiYearToSeireki = warekiYearToSeireki;
+
+  function $(id) { return document.getElementById(id); }
+
+  function renderSeireki() {
+    if (!$('seireki-date').value) return;
+    var p = $('seireki-date').value.split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    var w = warekiOf(d);
+    if (!w) {
+      $('out-wareki').textContent = '明治以前';
+      $('out-wareki-sub').textContent = fmt(d) + 'は明治（1868年9月8日）より前のため、このツールでは変換できません。';
+      window._lastText = '';
+      return;
+    }
+    $('out-wareki').textContent = w.label;
+    var sub = fmt(d) + 'は' + w.label + 'です。';
+    var eras = yearErasOf(d.getFullYear());
+    if (eras.length > 1) {
+      sub += 'なお' + d.getFullYear() + '年は改元の年で、' +
+        eras.map(function (e) { return e.label; }).join('と') + 'の両方があります。';
+    }
+    $('out-wareki-sub').textContent = sub;
+    window._lastText = fmt(d) + 'は' + w.label + 'です。';
+  }
+
+  function renderWareki() {
+    var eraName = $('wareki-era').value;
+    var year = parseInt($('wareki-year').value, 10);
+    var month = parseInt($('wareki-month').value, 10);
+    var day = parseInt($('wareki-day').value, 10);
+    var r = gregorianOf(eraName, year, month, day);
+    if (r.error) {
+      $('out-seireki').textContent = '—';
+      var msg = r.error;
+      if (r.actual) msg += 'その日付の和暦は' + r.actual.label + 'です。';
+      $('out-seireki-sub').textContent = msg;
+      return;
+    }
+    $('out-seireki').textContent = fmt(r.date);
+    $('out-seireki-sub').textContent = eraLabel(eraByName(eraName), year) +
+      month + '月' + day + '日は、西暦' + fmt(r.date) + 'です。';
+  }
+
+  function renderYearOnly() {
+    var y = parseInt($('year-seireki').value, 10);
+    if (!isNaN(y) && y >= 1868 && y <= 2100) {
+      var eras = yearErasOf(y);
+      $('out-year-seireki').textContent = '西暦' + y + '年は、' +
+        eras.map(function (e) { return e.label; }).join('／') + 'です。';
+    } else {
+      $('out-year-seireki').textContent = '西暦1868〜2100年の範囲で入れてください。';
+    }
+    var eraName = $('year-wareki-era').value;
+    var wy = parseInt($('year-wareki-year').value, 10);
+    var s = warekiYearToSeireki(eraName, wy);
+    if (s === null) {
+      var era = eraByName(eraName);
+      var maxYear = era && era.end
+        ? era.end.getFullYear() - era.start.getFullYear() + 1 : 100;
+      $('out-year-wareki').textContent = eraName + 'は' +
+        eraLabel(era, maxYear) + 'までです。';
+    } else {
+      $('out-year-wareki').textContent = eraLabel(eraByName(eraName), wy) +
+        'は、西暦' + s + '年です。';
+    }
+  }
+
+  // 元号セレクトの選択肢を ERAS から作る（2か所）
+  ['wareki-era', 'year-wareki-era'].forEach(function (id, idx) {
+    var sel = $(id);
+    ERAS.forEach(function (era) {
+      var opt = document.createElement('option');
+      opt.value = era.name;
+      opt.textContent = era.name;
+      sel.appendChild(opt);
+    });
+    sel.value = '令和';
+  });
+
+  // 西暦→和暦の初期値は今日
+  var today = new Date();
+  $('seireki-date').value = iso(today);
+  ['seireki-date'].forEach(function (id) {
+    $(id).addEventListener('input', renderSeireki);
+    $(id).addEventListener('change', renderSeireki);
+  });
+  ['wareki-era', 'wareki-year', 'wareki-month', 'wareki-day'].forEach(function (id) {
+    $(id).addEventListener('input', renderWareki);
+    $(id).addEventListener('change', renderWareki);
+  });
+  ['year-seireki', 'year-wareki-era', 'year-wareki-year'].forEach(function (id) {
+    $(id).addEventListener('input', renderYearOnly);
+    $(id).addEventListener('change', renderYearOnly);
+  });
+  $('copy').addEventListener('click', function () {
+    var text = window._lastText;
+    if (!text) return;
+    var done = function () { $('copy-msg').textContent = 'コピーしました。'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      $('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  });
+  renderSeireki();
+  renderWareki();
+  renderYearOnly();
+})();
+</script>
+</body>
+</html>
