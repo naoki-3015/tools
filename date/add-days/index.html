@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日付に日数を足す計算ツール｜○日後・○日前の日付と曜日</title>
+<meta name="description" content="基準日に日数を足して、○日後・○日前の日付と曜日を計算します。「30日後」と「基準日を1日目とする30日目」の違い、結果日が土日・祝日かどうかの判定、週換算つき。URLで共有できます。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/add-days/">
+<meta property="og:title" content="日付に日数を足す計算ツール｜○日後・○日前の日付と曜日">
+<meta property="og:description" content="基準日に日数を足して○日後・○日前の日付と曜日を計算。「○日目」との違い、土日・祝日判定つき。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "日付に日数を足す計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "「30日後」と「30日目」はどう違いますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "「30日後」は基準日の翌日を1日後として30日進んだ日です。一方「基準日を1日目とする30日目」は基準日そのものを1日目と数えるため、29日後と同じ日になります。このツールでは両方の日付を並べて表示します。" } },
+    { "@type": "Question", "name": "○日前の日付を調べるにはどうすればよいですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "日数の欄にマイナスの数を入れてください。例えば「-30」と入れると、基準日の30日前の日付と曜日が表示されます。" } },
+    { "@type": "Question", "name": "結果の日が土日や祝日かどうか分かりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "分かります。結果日が土曜日・日曜日・日本の祝日のいずれかにあたる場合は、その旨と祝日名を表示します。祝日は国民の祝日に関する法律に基づき、振替休日・国民の休日も含めて判定しています。" } },
+    { "@type": "Question", "name": "計算結果を他の人と共有できますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "できます。「共有リンクをコピー」ボタンで、基準日と日数入りのURLをコピーできます。そのURLを開くと、同じ計算結果が表示されます。" } },
+    { "@type": "Question", "name": "入力した日付はサーバーに送信されますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "送信されません。計算はすべてお使いのブラウザの中で行われます。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
+  <div class="tag">小さな便利ツールを、無料で。</div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 日付に日数を足す計算</nav>
+  <h1>日付に日数を足す計算ツール</h1>
+  <p class="lead">基準日に日数を足して、○日後・○日前の日付と曜日を計算します。「○日目」との違いや、土日・祝日かどうかも一緒に表示します。</p>
+
+  <section class="card">
+    <label for="base">基準日</label>
+    <input type="date" id="base" value="2026-12-18">
+    <label for="days">足す日数（マイナスで○日前）</label>
+    <input type="number" id="days" value="30" step="1" min="-36500" max="36500" inputmode="numeric"
+      style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+    <p class="note">よく使う日数：
+      <button type="button" class="btn preset" data-days="7">7日後</button>
+      <button type="button" class="btn preset" data-days="30">30日後</button>
+      <button type="button" class="btn preset" data-days="90">90日後</button>
+      <button type="button" class="btn preset" data-days="100">100日後</button>
+      <button type="button" class="btn preset" data-days="365">1年後（365日）</button>
+      <button type="button" class="btn preset" data-days="-30">30日前</button>
+    </p>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div id="out-label" class="note"></div>
+    <div class="big" id="out-date" style="font-size:30px;">—</div>
+    <table class="facts">
+      <tr><th>基準日</th><td id="out-base">—</td></tr>
+      <tr><th>日数</th><td id="out-days">—</td></tr>
+      <tr><th>週換算</th><td id="out-weeks">—</td></tr>
+      <tr><th>結果日の区分</th><td id="out-kind">—</td></tr>
+      <tr><th id="out-nth-label">「○日目」との違い</th><td id="out-nth">—</td></tr>
+    </table>
+    <button class="btn" type="button" id="copy">結果をコピー</button>
+    <button class="btn" type="button" id="share">共有リンクをコピー</button>
+    <span id="copy-msg" class="note"></span>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <ul class="tool-list">
+      <li><a href="../days/"><span class="t">日数計算ツール</span></a><span class="badge">公開中</span><div class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</div></li>
+      <li><a href="../business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。</div></li>
+      <li><a href="../countdown/"><span class="t">あと何日カウンター</span></a><span class="badge">公開中</span><div class="d">目標日までの残り日数を数えます。URLで共有できます。</div></li>
+      <li><a href="../age/"><span class="t">年齢計算ツール</span></a><span class="badge">公開中</span><div class="d">生年月日から満年齢・数え年・干支・次の誕生日までの日数を表示します。</div></li>
+    </ul>
+  </section>
+
+  <section class="faq card">
+    <h2>よくある質問</h2>
+    <p><strong>「30日後」と「30日目」はどう違いますか？</strong><br>「30日後」は基準日の翌日を1日後として30日進んだ日です。一方「基準日を1日目とする30日目」は基準日そのものを1日目と数えるため、29日後と同じ日になります。このツールでは両方の日付を並べて表示します。</p>
+    <p><strong>○日前の日付を調べるにはどうすればよいですか？</strong><br>日数の欄にマイナスの数を入れてください。例えば「-30」と入れると、基準日の30日前の日付と曜日が表示されます。</p>
+    <p><strong>結果の日が土日や祝日かどうか分かりますか？</strong><br>分かります。結果日が土曜日・日曜日・日本の祝日のいずれかにあたる場合は、その旨と祝日名を表示します。祝日は国民の祝日に関する法律に基づき、振替休日・国民の休日も含めて判定しています。</p>
+    <p><strong>計算結果を他の人と共有できますか？</strong><br>できます。「共有リンクをコピー」ボタンで、基準日と日数入りのURLをコピーできます。そのURLを開くと、同じ計算結果が表示されます。</p>
+    <p><strong>入力した日付はサーバーに送信されますか？</strong><br>送信されません。計算はすべてお使いのブラウザの中で行われます。</p>
+  </section>
+  <p class="note">祝日の判定は2026年・2027年の内閣府「国民の祝日について」と照合済みです。2028年以降の春分・秋分の日は国立天文台の暦要項による正式発表（前年2月）で確定するため、計算値と異なる場合があります。</p>
+</main>
+<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<script src="../../assets/jp-holidays.js"></script>
+<script>
+// PURE-START
+// 純粋計算：基準日・足す日数（マイナス可）→ 結果オブジェクト（テスト可能）
+// holidays はブラウザでは window.JPHolidays、Node では require で渡す。省略時は祝日判定なし。
+function calcAddDays(base, days, holidays) {
+  var b = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+  var result = new Date(b.getFullYear(), b.getMonth(), b.getDate() + days);
+  // 「基準日を1日目とする○日目」：基準日自体を1日目と数えるため、○日後より1日手前になる。
+  // 過去方向（マイナス）では基準日を1日目として逆向きに数え、○日前より1日基準日寄りになる。
+  var nthOffset = days > 0 ? days - 1 : (days < 0 ? days + 1 : 0);
+  var nthDay = new Date(b.getFullYear(), b.getMonth(), b.getDate() + nthOffset);
+  var dow = result.getDay();
+  var holidayName = holidays && holidays.holidayName ? holidays.holidayName(result) : null;
+  return {
+    base: b,
+    days: days,
+    result: result,
+    direction: days > 0 ? 'after' : (days < 0 ? 'before' : 'same'),
+    weeks: Math.floor(Math.abs(days) / 7),
+    weekRemainder: Math.abs(days) % 7,
+    weekday: dow,
+    isSaturday: dow === 6,
+    isSunday: dow === 0,
+    isWeekend: dow === 0 || dow === 6,
+    isHoliday: holidayName !== null,
+    holidayName: holidayName,
+    nthDayCount: Math.abs(days),
+    nthDay: nthDay
+  };
+}
+// URL共有パラメータの解析（テスト可能）：?date=YYYY-MM-DD&days=整数（マイナス可、±36500まで）
+function parseShareParams(search) {
+  var out = {};
+  if (!search) return out;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var kv = parts[i].split('=');
+    if (kv.length !== 2 || !kv[1]) continue;
+    var key, val;
+    try {
+      key = decodeURIComponent(kv[0]);
+      val = decodeURIComponent(kv[1].replace(/\+/g, ' '));
+    } catch (e) { continue; }
+    if (key === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(val)) {
+      var p = val.split('-');
+      var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      // 2026-02-30 のような実在しない日付を弾く
+      if (d.getFullYear() === Number(p[0]) && d.getMonth() === Number(p[1]) - 1 && d.getDate() === Number(p[2])) {
+        out.date = val;
+      }
+    }
+    if (key === 'days' && /^-?\d+$/.test(val)) {
+      var n = Number(val);
+      if (n >= -36500 && n <= 36500) out.days = n;
+    }
+  }
+  return out;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.calcAddDays = calcAddDays;
+  window.parseShareParams = parseShareParams;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { calcAddDays: calcAddDays, parseShareParams: parseShareParams };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  function parseDate(v) {
+    var p = v.split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function fmt(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function toISO(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+
+  var baseEl = document.getElementById('base');
+  var daysEl = document.getElementById('days');
+
+  // URLパラメータ（?date=...&days=...）があれば初期値にする。なければ基準日は今日。
+  var params = window.parseShareParams(window.location.search);
+  if (params.date) baseEl.value = params.date;
+  else baseEl.value = toISO(new Date());
+  if (typeof params.days === 'number') daysEl.value = params.days;
+
+  function kindText(r) {
+    var parts = [];
+    if (r.isSaturday) parts.push('土曜日');
+    if (r.isSunday) parts.push('日曜日');
+    if (r.isHoliday) parts.push('祝日（' + r.holidayName + '）');
+    return parts.length ? parts.join('・') : '平日（土日・祝日ではありません）';
+  }
+  function directionText(r) {
+    if (r.direction === 'after') return r.days + '日後';
+    if (r.direction === 'before') return Math.abs(r.days) + '日前';
+    return '同じ日（0日）';
+  }
+
+  function render() {
+    if (!baseEl.value || daysEl.value === '') return;
+    var days = Number(daysEl.value);
+    if (!isFinite(days) || Math.floor(days) !== days) return;
+    var r = window.calcAddDays(parseDate(baseEl.value), days, JPHolidays);
+    document.getElementById('result').classList.add('show');
+    document.getElementById('out-label').textContent =
+      fmt(r.base) + 'の' + directionText(r) + 'は';
+    document.getElementById('out-date').textContent = fmt(r.result);
+    document.getElementById('out-base').textContent = fmt(r.base);
+    document.getElementById('out-days').textContent =
+      (days > 0 ? '+' : '') + days.toLocaleString('ja-JP') + '日（' + directionText(r) + '）';
+    document.getElementById('out-weeks').textContent =
+      r.weeks + '週間' + (r.weekRemainder ? 'と' + r.weekRemainder + '日' : '') +
+      (r.direction === 'before' ? '前' : (r.direction === 'after' ? '後' : ''));
+    document.getElementById('out-kind').textContent = kindText(r);
+    if (r.direction === 'same') {
+      document.getElementById('out-nth-label').textContent = '「○日目」との違い';
+      document.getElementById('out-nth').textContent =
+        '基準日そのものが「1日目」です。1日後は翌日になります。';
+    } else {
+      document.getElementById('out-nth-label').textContent =
+        '基準日を1日目とする' + r.nthDayCount + '日目';
+      document.getElementById('out-nth').textContent =
+        fmt(r.nthDay) + '（' + directionText(r) + 'より1日' +
+        (r.direction === 'after' ? '手前' : '基準日寄り') + '。基準日を1日目と数えるためです）';
+    }
+    window._lastResult = r;
+    // URLを常に共有可能な状態にしておく（履歴は増やさない）。
+    var shareUrl = window.location.pathname + '?date=' + baseEl.value + '&days=' + days;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', shareUrl);
+    }
+    window._shareUrl = window.location.origin + shareUrl;
+  }
+  baseEl.addEventListener('input', render);
+  daysEl.addEventListener('input', render);
+  var presets = document.querySelectorAll('.preset');
+  for (var i = 0; i < presets.length; i++) {
+    presets[i].addEventListener('click', function () {
+      daysEl.value = this.getAttribute('data-days');
+      render();
+    });
+  }
+  function copyText(text, okMsg) {
+    var done = function () { document.getElementById('copy-msg').textContent = okMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        document.getElementById('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      document.getElementById('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    var r = window._lastResult;
+    if (!r) return;
+    var text = fmt(r.base) + 'の' + directionText(r) + 'は' + fmt(r.result) + 'です。' +
+      '（週換算：' + r.weeks + '週間' + (r.weekRemainder ? 'と' + r.weekRemainder + '日' : '') +
+      '、区分：' + kindText(r) + '）';
+    copyText(text, 'コピーしました。');
+  });
+  document.getElementById('share').addEventListener('click', function () {
+    copyText(window._shareUrl || window.location.href, '共有リンクをコピーしました。');
+  });
+  render();
+})();
+</script>
+</body>
+</html>
