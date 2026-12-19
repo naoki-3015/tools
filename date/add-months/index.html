@@ -1,1 +1,285 @@
-<!-- placeholder -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>○ヶ月後・○年前計算ツール｜日付に月数を足す計算と曜日</title>
+<meta name="description" content="基準日に月数を足して、○ヶ月後・○ヶ月前・○年後の日付と曜日を計算します。1月31日の1ヶ月後のような月末日の繰り下げ、「3ヶ月後」と「90日後」の違い、土日・祝日判定つき。URLで共有できます。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/add-months/">
+<meta property="og:title" content="○ヶ月後・○年前計算ツール｜日付に月数を足す計算と曜日">
+<meta property="og:description" content="基準日に月数を足して○ヶ月後・○ヶ月前・○年後の日付と曜日を計算。月末日の繰り下げ、土日・祝日判定つき。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "○ヶ月後・○年前計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "1月31日の1ヶ月後はいつになりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "2月には31日がないため、その月の末日である2月28日（うるう年は2月29日）に繰り下げて表示します。このツールでは繰り下げが起きた場合にその旨も表示します。" } },
+    { "@type": "Question", "name": "「3ヶ月後」と「90日後」は同じですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "同じとは限りません。月によって日数が28〜31日と異なるため、3ヶ月後は89〜92日後になることがあります。このツールでは結果日までの実際の日数も表示します。" } },
+    { "@type": "Question", "name": "○ヶ月前や○年前の日付を調べるにはどうすればよいですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "月数の欄にマイナスの数を入れてください。例えば「-3」で3ヶ月前、「-12」で1年前の日付と曜日が表示されます。" } },
+    { "@type": "Question", "name": "結果の日が土日や祝日かどうか分かりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "分かります。結果日が土曜日・日曜日・日本の祝日のいずれかにあたる場合は、その旨と祝日名を表示します。祝日は国民の祝日に関する法律に基づき、振替休日・国民の休日も含めて判定しています。" } },
+    { "@type": "Question", "name": "入力した日付はサーバーに送信されますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "送信されません。計算はすべてお使いのブラウザの中で行われます。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
+  <div class="tag">小さな便利ツールを、無料で。</div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; ○ヶ月後・○年前計算</nav>
+  <h1>○ヶ月後・○年前計算ツール</h1>
+  <p class="lead">基準日に月数を足して、○ヶ月後・○ヶ月前・○年後の日付と曜日を計算します。月末日の繰り下げや、土日・祝日かどうかも一緒に表示します。</p>
+
+  <section class="card">
+    <label for="base">基準日</label>
+    <input type="date" id="base" value="2026-12-19">
+    <label for="months">足す月数（マイナスで○ヶ月前、12で1年後）</label>
+    <input type="number" id="months" value="3" step="1" min="-1200" max="1200" inputmode="numeric"
+      style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+    <p class="note">よく使う月数：
+      <button type="button" class="btn preset" data-months="1">1ヶ月後</button>
+      <button type="button" class="btn preset" data-months="3">3ヶ月後</button>
+      <button type="button" class="btn preset" data-months="6">半年後</button>
+      <button type="button" class="btn preset" data-months="12">1年後</button>
+      <button type="button" class="btn preset" data-months="24">2年後</button>
+      <button type="button" class="btn preset" data-months="-3">3ヶ月前</button>
+      <button type="button" class="btn preset" data-months="-12">1年前</button>
+    </p>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div id="out-label" class="note"></div>
+    <div class="big" id="out-date" style="font-size:30px;">—</div>
+    <table class="facts">
+      <tr><th>基準日</th><td id="out-base">—</td></tr>
+      <tr><th>月数</th><td id="out-months">—</td></tr>
+      <tr><th>実際の日数</th><td id="out-days">—</td></tr>
+      <tr><th>結果日の区分</th><td id="out-kind">—</td></tr>
+      <tr><th>月末日の扱い</th><td id="out-clamp">—</td></tr>
+    </table>
+    <button class="btn" type="button" id="copy">結果をコピー</button>
+    <button class="btn" type="button" id="share">共有リンクをコピー</button>
+    <span id="copy-msg" class="note"></span>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <ul class="tool-list">
+      <li><a href="../add-days/"><span class="t">日付に日数を足す計算ツール</span></a><span class="badge">公開中</span><div class="d">○日後・○日前の日付と曜日を計算します。「○日目」との違いも表示します。</div></li>
+      <li><a href="../days/"><span class="t">日数計算ツール</span></a><span class="badge">公開中</span><div class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</div></li>
+      <li><a href="../business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。</div></li>
+      <li><a href="../countdown/"><span class="t">あと何日カウンター</span></a><span class="badge">公開中</span><div class="d">目標日までの残り日数を数えます。URLで共有できます。</div></li>
+    </ul>
+  </section>
+
+  <section class="faq card">
+    <h2>よくある質問</h2>
+    <p><strong>1月31日の1ヶ月後はいつになりますか？</strong><br>2月には31日がないため、その月の末日である2月28日（うるう年は2月29日）に繰り下げて表示します。このツールでは繰り下げが起きた場合にその旨も表示します。</p>
+    <p><strong>「3ヶ月後」と「90日後」は同じですか？</strong><br>同じとは限りません。月によって日数が28〜31日と異なるため、3ヶ月後は89〜92日後になることがあります。このツールでは結果日までの実際の日数も表示します。</p>
+    <p><strong>○ヶ月前や○年前の日付を調べるにはどうすればよいですか？</strong><br>月数の欄にマイナスの数を入れてください。例えば「-3」で3ヶ月前、「-12」で1年前の日付と曜日が表示されます。</p>
+    <p><strong>結果の日が土日や祝日かどうか分かりますか？</strong><br>分かります。結果日が土曜日・日曜日・日本の祝日のいずれかにあたる場合は、その旨と祝日名を表示します。祝日は国民の祝日に関する法律に基づき、振替休日・国民の休日も含めて判定しています。</p>
+    <p><strong>入力した日付はサーバーに送信されますか？</strong><br>送信されません。計算はすべてお使いのブラウザの中で行われます。</p>
+  </section>
+  <p class="note">祝日の判定は2026年・2027年の内閣府「国民の祝日について」と照合済みです。2028年以降の春分・秋分の日は国立天文台の暦要項による正式発表（前年2月）で確定するため、計算値と異なる場合があります。</p>
+</main>
+<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<script src="../../assets/jp-holidays.js"></script>
+<script>
+// PURE-START
+// 純粋計算：基準日・足す月数（マイナス可）→ 結果オブジェクト（テスト可能）
+// 月末日は対象月の末日に繰り下げる（例：1月31日の1ヶ月後 → 2月28日）。
+// holidays はブラウザでは window.JPHolidays、Node では require で渡す。省略時は祝日判定なし。
+function calcAddMonths(base, months, holidays) {
+  var b = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+  var total = b.getFullYear() * 12 + b.getMonth() + months;
+  var ty = Math.floor(total / 12);
+  var tm = total - ty * 12;
+  var lastDay = new Date(ty, tm + 1, 0).getDate();
+  var day = Math.min(b.getDate(), lastDay);
+  var result = new Date(ty, tm, day);
+  var diffDays = Math.round(
+    (Date.UTC(result.getFullYear(), result.getMonth(), result.getDate()) -
+     Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())) / 86400000);
+  var dow = result.getDay();
+  var holidayName = holidays && holidays.holidayName ? holidays.holidayName(result) : null;
+  var abs = Math.abs(months);
+  return {
+    base: b,
+    months: months,
+    result: result,
+    direction: months > 0 ? 'after' : (months < 0 ? 'before' : 'same'),
+    yearsPart: Math.floor(abs / 12),
+    monthsPart: abs % 12,
+    clamped: day !== b.getDate(),
+    requestedDay: b.getDate(),
+    resultDay: day,
+    diffDays: diffDays,
+    weekday: dow,
+    isSaturday: dow === 6,
+    isSunday: dow === 0,
+    isWeekend: dow === 0 || dow === 6,
+    isHoliday: holidayName !== null,
+    holidayName: holidayName
+  };
+}
+// URL共有パラメータの解析（テスト可能）：?date=YYYY-MM-DD&months=整数（マイナス可、±1200まで）
+function parseShareParams(search) {
+  var out = {};
+  if (!search) return out;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var kv = parts[i].split('=');
+    if (kv.length !== 2 || !kv[1]) continue;
+    var key, val;
+    try {
+      key = decodeURIComponent(kv[0]);
+      val = decodeURIComponent(kv[1].replace(/\+/g, ' '));
+    } catch (e) { continue; }
+    if (key === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(val)) {
+      var p = val.split('-');
+      var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      if (d.getFullYear() === Number(p[0]) && d.getMonth() === Number(p[1]) - 1 && d.getDate() === Number(p[2])) {
+        out.date = val;
+      }
+    }
+    if (key === 'months' && /^-?\d+$/.test(val)) {
+      var n = Number(val);
+      if (n >= -1200 && n <= 1200) out.months = n;
+    }
+  }
+  return out;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.calcAddMonths = calcAddMonths;
+  window.parseShareParams = parseShareParams;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { calcAddMonths: calcAddMonths, parseShareParams: parseShareParams };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  function parseDate(v) {
+    var p = v.split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function fmt(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function toISO(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+
+  var baseEl = document.getElementById('base');
+  var monthsEl = document.getElementById('months');
+
+  var params = window.parseShareParams(window.location.search);
+  if (params.date) baseEl.value = params.date;
+  else baseEl.value = toISO(new Date());
+  if (typeof params.months === 'number') monthsEl.value = params.months;
+
+  function kindText(r) {
+    var parts = [];
+    if (r.isSaturday) parts.push('土曜日');
+    if (r.isSunday) parts.push('日曜日');
+    if (r.isHoliday) parts.push('祝日（' + r.holidayName + '）');
+    return parts.length ? parts.join('・') : '平日（土日・祝日ではありません）';
+  }
+  function spanText(r) {
+    var parts = [];
+    if (r.yearsPart) parts.push(r.yearsPart + '年');
+    if (r.monthsPart || !parts.length) parts.push(r.monthsPart + 'ヶ月');
+    return parts.join('');
+  }
+  function directionText(r) {
+    if (r.direction === 'after') return spanText(r) + '後';
+    if (r.direction === 'before') return spanText(r) + '前';
+    return '同じ日（0ヶ月）';
+  }
+
+  function render() {
+    if (!baseEl.value || monthsEl.value === '') return;
+    var months = Number(monthsEl.value);
+    if (!isFinite(months) || Math.floor(months) !== months) return;
+    if (months < -1200 || months > 1200) return;
+    var r = window.calcAddMonths(parseDate(baseEl.value), months, JPHolidays);
+    document.getElementById('result').classList.add('show');
+    document.getElementById('out-label').textContent =
+      fmt(r.base) + 'の' + directionText(r) + 'は';
+    document.getElementById('out-date').textContent = fmt(r.result);
+    document.getElementById('out-base').textContent = fmt(r.base);
+    document.getElementById('out-months').textContent =
+      (months > 0 ? '+' : '') + months + 'ヶ月（' + directionText(r) + '）';
+    document.getElementById('out-days').textContent =
+      Math.abs(r.diffDays).toLocaleString('ja-JP') + '日' +
+      (r.direction === 'before' ? '前' : (r.direction === 'after' ? '後' : ''));
+    document.getElementById('out-kind').textContent = kindText(r);
+    document.getElementById('out-clamp').textContent = r.clamped
+      ? '対象月に' + r.requestedDay + '日がないため、末日の' + r.resultDay + '日に繰り下げています。'
+      : '繰り下げなし（基準日と同じ「日」です）。';
+    window._lastResult = r;
+    var shareUrl = window.location.pathname + '?date=' + baseEl.value + '&months=' + months;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', shareUrl);
+    }
+    window._shareUrl = window.location.origin + shareUrl;
+  }
+  baseEl.addEventListener('input', render);
+  monthsEl.addEventListener('input', render);
+  var presets = document.querySelectorAll('.preset');
+  for (var i = 0; i < presets.length; i++) {
+    presets[i].addEventListener('click', function () {
+      monthsEl.value = this.getAttribute('data-months');
+      render();
+    });
+  }
+  function copyText(text, okMsg) {
+    var done = function () { document.getElementById('copy-msg').textContent = okMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        document.getElementById('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      document.getElementById('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    var r = window._lastResult;
+    if (!r) return;
+    var text = fmt(r.base) + 'の' + directionText(r) + 'は' + fmt(r.result) + 'です。' +
+      '（実際の日数：' + Math.abs(r.diffDays) + '日、区分：' + kindText(r) + '）';
+    copyText(text, 'コピーしました。');
+  });
+  document.getElementById('share').addEventListener('click', function () {
+    copyText(window._shareUrl || window.location.href, '共有リンクをコピーしました。');
+  });
+  render();
+})();
+</script>
+</body>
+</html>
