@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>時間計算ツール｜○時間後・勤務時間・時間の足し算と小数換算</title>
+<meta name="description" content="○時間後・○時間前の日時、開始・終了時刻と休憩からの勤務時間（実働時間）、複数の時間の足し算を計算します。7時間30分＝7.5時間のような小数換算、日跨ぎ勤務にも対応。URLで共有できます。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/time-calc/">
+<meta property="og:title" content="時間計算ツール｜○時間後・勤務時間・時間の足し算と小数換算">
+<meta property="og:description" content="○時間後・○時間前の日時、休憩を引いた勤務時間、時間の足し算を計算。小数換算・日跨ぎ対応。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "時間計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "今から8時間後が翌日になる場合はどう表示されますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "日付が1日進んだ状態で表示し、「翌日」と明記します。例えば12月21日20:00の8時間後は12月22日（翌日）4:00です。月末や年末を跨ぐ場合も日付・曜日まで正しく計算します。" } },
+    { "@type": "Question", "name": "勤務時間の7時間30分は小数で何時間ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "7.5時間です。分を60で割ると小数時間になります（30分＝0.5時間、15分＝0.25時間、45分＝0.75時間）。このツールの「時間の差（勤務時間）」では実働時間を○時間○分と小数時間の両方で表示します。" } },
+    { "@type": "Question", "name": "22:00から翌朝6:00までのような日跨ぎ勤務も計算できますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "できます。終了時刻が開始時刻より前の場合、翌日の時刻として扱い、その旨を表示します。22:00〜6:00で休憩60分なら、拘束8時間・実働7時間です。深夜0時ちょうどに終わる場合は終了時刻に00:00を入れてください。" } },
+    { "@type": "Question", "name": "時間の足し算で合計が24時間を超えたらどうなりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "合計を○時間○分のまま表示し、あわせて日数換算（○日と○時間○分）も表示します。例えば7時間30分を4日分足すと30時間0分（1日と6時間0分）です。" } },
+    { "@type": "Question", "name": "入力した時刻はサーバーに送信されますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "送信されません。計算はすべてお使いのブラウザの中で行われます。共有リンクには入力値がURLのパラメータとして含まれますので、共有する相手にだけ送ってください。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
+  <div class="tag">小さな便利ツールを、無料で。</div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 時間計算</nav>
+  <h1>時間計算ツール</h1>
+  <p class="lead">○時間後・○時間前の日時、休憩を引いた勤務時間、複数の時間の足し算を計算します。小数時間（7時間30分＝7.5時間）や日跨ぎにも対応しています。</p>
+
+  <section class="card">
+    <div class="switch" role="group" aria-label="計算モード">
+      <button type="button" id="mode-after" aria-pressed="true">○時間後・前</button>
+      <button type="button" id="mode-work" aria-pressed="false">時間の差（勤務時間）</button>
+      <button type="button" id="mode-sum" aria-pressed="false">時間の足し算</button>
+    </div>
+
+    <div id="panel-after">
+      <label for="base-date">基準日</label>
+      <input type="date" id="base-date">
+      <label for="base-time">基準時刻</label>
+      <input type="time" id="base-time" style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <label>足す時間（マイナスで○時間前。例：1時間30分前は「-1」時間「-30」分）</label>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="number" id="add-h" value="8" step="1" min="-10000" max="10000" inputmode="numeric" aria-label="足す時間（時間）"
+          style="flex:1;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+        <span>時間</span>
+        <input type="number" id="add-m" value="0" step="1" min="-10000" max="10000" inputmode="numeric" aria-label="足す時間（分）"
+          style="flex:1;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+        <span>分</span>
+      </div>
+      <p class="note">よく使う時間：
+        <button type="button" class="btn preset" data-min="30">30分後</button>
+        <button type="button" class="btn preset" data-min="60">1時間後</button>
+        <button type="button" class="btn preset" data-min="180">3時間後</button>
+        <button type="button" class="btn preset" data-min="480">8時間後</button>
+        <button type="button" class="btn preset" data-min="1440">24時間後</button>
+        <button type="button" class="btn preset" data-min="-60">1時間前</button>
+      </p>
+    </div>
+
+    <div id="panel-work" style="display:none;">
+      <label for="work-start">開始時刻</label>
+      <input type="time" id="work-start" value="09:00" style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <label for="work-end">終了時刻（開始より前なら翌日として扱います。深夜0時は00:00）</label>
+      <input type="time" id="work-end" value="18:00" style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <label for="work-break">休憩（分）</label>
+      <input type="number" id="work-break" value="60" step="1" min="0" max="10000" inputmode="numeric"
+        style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+    </div>
+
+    <div id="panel-sum" style="display:none;">
+      <label>足し合わせる時間（行は追加・削除できます）</label>
+      <div id="sum-rows"></div>
+      <button class="btn secondary" type="button" id="sum-add">＋ 行を追加</button>
+    </div>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div id="out-label" class="note"></div>
+    <div class="big" id="out-main" style="font-size:30px;">—</div>
+    <table class="facts" id="out-facts"></table>
+    <button class="btn" type="button" id="copy">結果をコピー</button>
+    <button class="btn" type="button" id="share">共有リンクをコピー</button>
+    <span id="copy-msg" class="note"></span>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <ul class="tool-list">
+      <li><a href="../add-days/"><span class="t">日付に日数を足す計算ツール</span></a><span class="badge">公開中</span><div class="d">○日後・○日前の日付と曜日を計算します。「○日目」との違いも表示します。</div></li>
+      <li><a href="../days/"><span class="t">日数計算ツール</span></a><span class="badge">公開中</span><div class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</div></li>
+      <li><a href="../business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。</div></li>
+      <li><a href="../countdown/"><span class="t">あと何日カウンター</span></a><span class="badge">公開中</span><div class="d">目標日までの残り日数を数えます。URLで共有できます。</div></li>
+    </ul>
+  </section>
+
+  <section class="faq card">
+    <h2>よくある質問</h2>
+    <p><strong>今から8時間後が翌日になる場合はどう表示されますか？</strong><br>日付が1日進んだ状態で表示し、「翌日」と明記します。例えば12月21日20:00の8時間後は12月22日（翌日）4:00です。月末や年末を跨ぐ場合も日付・曜日まで正しく計算します。</p>
+    <p><strong>勤務時間の7時間30分は小数で何時間ですか？</strong><br>7.5時間です。分を60で割ると小数時間になります（30分＝0.5時間、15分＝0.25時間、45分＝0.75時間）。このツールの「時間の差（勤務時間）」では実働時間を○時間○分と小数時間の両方で表示します。</p>
+    <p><strong>22:00から翌朝6:00までのような日跨ぎ勤務も計算できますか？</strong><br>できます。終了時刻が開始時刻より前の場合、翌日の時刻として扱い、その旨を表示します。22:00〜6:00で休憩60分なら、拘束8時間・実働7時間です。深夜0時ちょうどに終わる場合は終了時刻に00:00を入れてください。</p>
+    <p><strong>時間の足し算で合計が24時間を超えたらどうなりますか？</strong><br>合計を○時間○分のまま表示し、あわせて日数換算（○日と○時間○分）も表示します。例えば7時間30分を4日分足すと30時間0分（1日と6時間0分）です。</p>
+    <p><strong>入力した時刻はサーバーに送信されますか？</strong><br>送信されません。計算はすべてお使いのブラウザの中で行われます。共有リンクには入力値がURLのパラメータとして含まれますので、共有する相手にだけ送ってください。</p>
+  </section>
+</main>
+<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<script>
+// PURE-START
+// 純粋計算：時間まわりの3モード（テスト可能）
+// 1) calcAddTime: 基準日時 + 分数（マイナス可）→ 結果日時・日付のずれ
+// 2) calcWorkTime: 開始・終了（0時からの分数）・休憩分 → 拘束・実働・小数時間
+//    終了 < 開始 は翌日跨ぎ。休憩が拘束以上ならエラー。
+// 3) sumDurations: 分数の配列 → 合計・小数時間・日数換算
+function splitMinutes(totalMinutes) {
+  var sign = totalMinutes < 0 ? -1 : 1;
+  var abs = Math.abs(totalMinutes);
+  return {
+    sign: sign,
+    totalMinutes: totalMinutes,
+    hours: Math.floor(abs / 60),
+    minutesPart: abs % 60,
+    days: Math.floor(abs / 1440),
+    dayRemainderHours: Math.floor((abs % 1440) / 60),
+    dayRemainderMinutes: abs % 60
+  };
+}
+function decimalHoursText(totalMinutes) {
+  var v = Math.round(totalMinutes / 60 * 100) / 100;
+  if (v === 0) return '0';
+  var s = v.toFixed(2);
+  s = s.replace(/0+$/, '').replace(/\.$/, '');
+  return s;
+}
+function calcAddTime(base, addMinutes) {
+  var result = new Date(base.getTime() + addMinutes * 60000);
+  var dayOffset = Math.round(
+    (Date.UTC(result.getFullYear(), result.getMonth(), result.getDate()) -
+     Date.UTC(base.getFullYear(), base.getMonth(), base.getDate())) / 86400000);
+  return {
+    base: base,
+    addMinutes: addMinutes,
+    result: result,
+    direction: addMinutes > 0 ? 'after' : (addMinutes < 0 ? 'before' : 'same'),
+    dayOffset: dayOffset,
+    weekday: result.getDay()
+  };
+}
+function calcWorkTime(startMin, endMin, breakMin) {
+  var gross = endMin - startMin;
+  var crossesMidnight = false;
+  if (gross < 0) { gross += 1440; crossesMidnight = true; }
+  var error = null;
+  if (breakMin < 0) error = 'negative-break';
+  else if (gross === 0) error = 'same-time';
+  else if (breakMin >= gross) error = 'break-too-long';
+  var net = error ? null : gross - breakMin;
+  return {
+    startMin: startMin,
+    endMin: endMin,
+    breakMin: breakMin,
+    crossesMidnight: crossesMidnight,
+    grossMinutes: gross,
+    netMinutes: net,
+    net: net === null ? null : splitMinutes(net),
+    decimalText: net === null ? null : decimalHoursText(net),
+    error: error
+  };
+}
+function sumDurations(minutesList) {
+  var total = 0;
+  for (var i = 0; i < minutesList.length; i++) total += minutesList[i];
+  var s = splitMinutes(total);
+  s.count = minutesList.length;
+  s.decimalText = decimalHoursText(total);
+  return s;
+}
+function parseTimeToMinutes(text) {
+  if (typeof text !== 'string') return null;
+  var m = /^(\d{1,2}):(\d{2})$/.exec(text);
+  if (!m) return null;
+  var h = Number(m[1]), min = Number(m[2]);
+  if (h > 23 || min > 59) return null;
+  return h * 60 + min;
+}
+// URL共有パラメータの解析（テスト可能）
+// ?mode=after&date=YYYY-MM-DD&time=HH:MM&addh=8&addm=0
+// ?mode=work&start=09:00&end=18:00&break=60
+// ?mode=sum&items=7:30,1:15,0:45（時間:分 をカンマ区切り）
+function parseShareParams(search) {
+  var out = {};
+  if (!search) return out;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var eq = parts[i].indexOf('=');
+    if (eq < 0) continue;
+    var key, val;
+    try {
+      key = decodeURIComponent(parts[i].slice(0, eq));
+      val = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, ' '));
+    } catch (e) { continue; }
+    if (key === 'mode' && (val === 'after' || val === 'work' || val === 'sum')) out.mode = val;
+    if (key === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(val)) {
+      var p = val.split('-');
+      var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      if (d.getFullYear() === Number(p[0]) && d.getMonth() === Number(p[1]) - 1 && d.getDate() === Number(p[2])) {
+        out.date = val;
+      }
+    }
+    if ((key === 'time' || key === 'start' || key === 'end') && parseTimeToMinutes(val) !== null) {
+      out[key] = val;
+    }
+    if ((key === 'addh' || key === 'addm') && /^-?\d+$/.test(val)) {
+      var n = Number(val);
+      if (n >= -10000 && n <= 10000) out[key] = n;
+    }
+    if (key === 'break' && /^\d+$/.test(val)) {
+      var b = Number(val);
+      if (b <= 10000) out.breakMin = b;
+    }
+    if (key === 'items' && val) {
+      var items = [];
+      var rows = val.split(',');
+      var ok = rows.length >= 1 && rows.length <= 50;
+      for (var j = 0; ok && j < rows.length; j++) {
+        var hm = /^(\d{1,4}):(\d{1,4})$/.exec(rows[j]);
+        if (!hm) { ok = false; break; }
+        items.push({ hours: Number(hm[1]), minutes: Number(hm[2]) });
+      }
+      if (ok) out.items = items;
+    }
+  }
+  return out;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.splitMinutes = splitMinutes;
+  window.decimalHoursText = decimalHoursText;
+  window.calcAddTime = calcAddTime;
+  window.calcWorkTime = calcWorkTime;
+  window.sumDurations = sumDurations;
+  window.parseTimeToMinutes = parseTimeToMinutes;
+  window.parseShareParams = parseShareParams;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    splitMinutes: splitMinutes,
+    decimalHoursText: decimalHoursText,
+    calcAddTime: calcAddTime,
+    calcWorkTime: calcWorkTime,
+    sumDurations: sumDurations,
+    parseTimeToMinutes: parseTimeToMinutes,
+    parseShareParams: parseShareParams
+  };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDate(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function fmtTime(d) { return d.getHours() + ':' + pad(d.getMinutes()); }
+  function fmtDateTime(d) { return fmtDate(d) + ' ' + fmtTime(d); }
+  function toISODate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function spanText(totalMinutes) {
+    var s = window.splitMinutes(totalMinutes);
+    var parts = [];
+    if (s.hours) parts.push(s.hours + '時間');
+    if (s.minutesPart || !parts.length) parts.push(s.minutesPart + '分');
+    return (s.sign < 0 ? 'マイナス' : '') + parts.join('');
+  }
+  function hmText(totalMinutes) {
+    var s = window.splitMinutes(totalMinutes);
+    return s.hours + '時間' + s.minutesPart + '分';
+  }
+  function dayOffsetText(offset) {
+    if (offset === 0) return '同じ日';
+    if (offset === 1) return '翌日';
+    if (offset === -1) return '前日';
+    return offset > 0 ? offset + '日後' : Math.abs(offset) + '日前';
+  }
+
+  var mode = 'after';
+  var params = window.parseShareParams(window.location.search);
+  if (params.mode) mode = params.mode;
+
+  // モード1の初期値：今日・現在時刻（共有パラメータがあればそちら優先）
+  var now = new Date();
+  $('base-date').value = params.date || toISODate(now);
+  $('base-time').value = params.time || (pad(now.getHours()) + ':' + pad(now.getMinutes()));
+  if (typeof params.addh === 'number') $('add-h').value = params.addh;
+  if (typeof params.addm === 'number') $('add-m').value = params.addm;
+  if (params.start) $('work-start').value = params.start;
+  if (params.end) $('work-end').value = params.end;
+  if (typeof params.breakMin === 'number') $('work-break').value = params.breakMin;
+
+  // モード3の行
+  var sumRowsEl = $('sum-rows');
+  function addSumRow(hours, minutes) {
+    var row = document.createElement('div');
+    row.className = 'sum-row';
+    row.style.cssText = 'display:flex;gap:8px;align-items:center;margin-top:8px;';
+    row.innerHTML =
+      '<input type="number" class="sum-h" step="1" min="0" max="9999" inputmode="numeric" aria-label="時間" value="' + hours + '"' +
+      ' style="flex:1;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">' +
+      '<span>時間</span>' +
+      '<input type="number" class="sum-m" step="1" min="0" max="9999" inputmode="numeric" aria-label="分" value="' + minutes + '"' +
+      ' style="flex:1;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">' +
+      '<span>分</span>' +
+      '<button type="button" class="btn secondary sum-del" style="margin-top:0;padding:10px 14px;">削除</button>';
+    row.querySelector('.sum-del').addEventListener('click', function () {
+      if (sumRowsEl.querySelectorAll('.sum-row').length <= 1) return;
+      sumRowsEl.removeChild(row);
+      render();
+    });
+    var inputs = row.querySelectorAll('input');
+    for (var i = 0; i < inputs.length; i++) inputs[i].addEventListener('input', render);
+    sumRowsEl.appendChild(row);
+  }
+  var initialItems = params.items || [{ hours: 7, minutes: 30 }, { hours: 1, minutes: 15 }, { hours: 0, minutes: 45 }];
+  for (var k = 0; k < initialItems.length; k++) addSumRow(initialItems[k].hours, initialItems[k].minutes);
+  $('sum-add').addEventListener('click', function () { addSumRow(0, 0); render(); });
+
+  function setMode(next) {
+    mode = next;
+    var modes = ['after', 'work', 'sum'];
+    for (var i = 0; i < modes.length; i++) {
+      $('mode-' + modes[i]).setAttribute('aria-pressed', String(modes[i] === mode));
+      $('panel-' + modes[i]).style.display = modes[i] === mode ? '' : 'none';
+    }
+    render();
+  }
+  $('mode-after').addEventListener('click', function () { setMode('after'); });
+  $('mode-work').addEventListener('click', function () { setMode('work'); });
+  $('mode-sum').addEventListener('click', function () { setMode('sum'); });
+
+  var presets = document.querySelectorAll('.preset');
+  for (var p = 0; p < presets.length; p++) {
+    presets[p].addEventListener('click', function () {
+      var total = Number(this.getAttribute('data-min'));
+      var s = window.splitMinutes(total);
+      $('add-h').value = s.sign * s.hours;
+      $('add-m').value = s.sign * s.minutesPart;
+      render();
+    });
+  }
+
+  function intValue(el) {
+    if (el.value === '') return null;
+    var n = Number(el.value);
+    return isFinite(n) && Math.floor(n) === n ? n : null;
+  }
+  function setResult(label, main, facts, copyTextValue, shareQuery) {
+    $('result').classList.add('show');
+    $('out-label').textContent = label;
+    $('out-main').textContent = main;
+    var html = '';
+    for (var i = 0; i < facts.length; i++) {
+      html += '<tr><th>' + facts[i][0] + '</th><td>' + facts[i][1] + '</td></tr>';
+    }
+    $('out-facts').innerHTML = html;
+    window._copyText = copyTextValue;
+    var shareUrl = window.location.pathname + '?' + shareQuery;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', shareUrl);
+    }
+    window._shareUrl = window.location.origin + shareUrl;
+  }
+
+  function renderAfter() {
+    var dateVal = $('base-date').value;
+    var timeMin = window.parseTimeToMinutes($('base-time').value);
+    var addH = intValue($('add-h')), addM = intValue($('add-m'));
+    if (!dateVal || timeMin === null || addH === null || addM === null) return;
+    var dp = dateVal.split('-');
+    var base = new Date(Number(dp[0]), Number(dp[1]) - 1, Number(dp[2]),
+      Math.floor(timeMin / 60), timeMin % 60);
+    var addMinutes = addH * 60 + addM;
+    var r = window.calcAddTime(base, addMinutes);
+    var dirText = r.direction === 'after' ? spanText(addMinutes) + '後'
+      : (r.direction === 'before' ? spanText(-addMinutes) + '前' : '同じ時刻（0分）');
+    var main = fmtDateTime(r.result) + (r.dayOffset !== 0 ? '（' + dayOffsetText(r.dayOffset) + '）' : '');
+    setResult(
+      fmtDateTime(r.base) + 'の' + dirText + 'は',
+      main,
+      [
+        ['基準日時', fmtDateTime(r.base)],
+        ['足す時間', (addMinutes > 0 ? '+' : '') + hmText(addMinutes) + '（' + addMinutes + '分）'],
+        ['結果日時', fmtDateTime(r.result)],
+        ['日付のずれ', dayOffsetText(r.dayOffset)]
+      ],
+      fmtDateTime(r.base) + 'の' + dirText + 'は' + main + 'です。',
+      'mode=after&date=' + dateVal + '&time=' + $('base-time').value +
+        '&addh=' + addH + '&addm=' + addM
+    );
+  }
+
+  function renderWork() {
+    var startMin = window.parseTimeToMinutes($('work-start').value);
+    var endMin = window.parseTimeToMinutes($('work-end').value);
+    var breakMin = intValue($('work-break'));
+    if (startMin === null || endMin === null || breakMin === null) return;
+    var r = window.calcWorkTime(startMin, endMin, breakMin);
+    var rangeText = $('work-start').value + '〜' + $('work-end').value +
+      (r.crossesMidnight ? '（翌日）' : '');
+    var query = 'mode=work&start=' + $('work-start').value + '&end=' + $('work-end').value +
+      '&break=' + breakMin;
+    if (r.error) {
+      var msg = r.error === 'same-time'
+        ? '開始時刻と終了時刻が同じです。終了時刻を確認してください。'
+        : (r.error === 'negative-break'
+          ? '休憩は0分以上で入れてください。'
+          : '休憩（' + breakMin + '分）が拘束時間（' + hmText(r.grossMinutes) + '）以上になっています。入力を確認してください。');
+      setResult(rangeText + '・休憩' + breakMin + '分', '計算できません',
+        [['エラー', msg]], msg, query);
+      return;
+    }
+    setResult(
+      rangeText + '・休憩' + breakMin + '分の実働時間は',
+      hmText(r.netMinutes) + '（' + r.decimalText + '時間）',
+      [
+        ['開始〜終了', rangeText],
+        ['拘束時間', hmText(r.grossMinutes) + '（' + r.grossMinutes + '分）'],
+        ['休憩', breakMin + '分'],
+        ['実働時間', hmText(r.netMinutes)],
+        ['小数時間', r.decimalText + '時間'],
+        ['分換算', r.netMinutes + '分']
+      ],
+      rangeText + '・休憩' + breakMin + '分の実働時間は' + hmText(r.netMinutes) +
+        '（' + r.decimalText + '時間、' + r.netMinutes + '分）です。',
+      query
+    );
+  }
+
+  function renderSum() {
+    var rows = sumRowsEl.querySelectorAll('.sum-row');
+    var minutesList = [], itemsParam = [], labelParts = [];
+    for (var i = 0; i < rows.length; i++) {
+      var h = intValue(rows[i].querySelector('.sum-h'));
+      var m = intValue(rows[i].querySelector('.sum-m'));
+      if (h === null || m === null || h < 0 || m < 0) return;
+      minutesList.push(h * 60 + m);
+      itemsParam.push(h + ':' + m);
+      labelParts.push(hmText(h * 60 + m));
+    }
+    var r = window.sumDurations(minutesList);
+    var facts = [
+      ['内訳', labelParts.join(' ＋ ')],
+      ['合計', hmText(r.totalMinutes)],
+      ['小数時間', r.decimalText + '時間'],
+      ['分換算', r.totalMinutes + '分']
+    ];
+    if (r.days > 0) {
+      facts.push(['日数換算', r.days + '日と' + r.dayRemainderHours + '時間' + r.dayRemainderMinutes + '分']);
+    }
+    setResult(
+      labelParts.join(' ＋ ') + ' の合計は',
+      hmText(r.totalMinutes) + '（' + r.decimalText + '時間）',
+      facts,
+      labelParts.join(' ＋ ') + ' の合計は' + hmText(r.totalMinutes) +
+        '（' + r.decimalText + '時間、' + r.totalMinutes + '分）です。',
+      'mode=sum&items=' + itemsParam.join(',')
+    );
+  }
+
+  function render() {
+    if (mode === 'after') renderAfter();
+    else if (mode === 'work') renderWork();
+    else renderSum();
+  }
+  var watched = ['base-date', 'base-time', 'add-h', 'add-m', 'work-start', 'work-end', 'work-break'];
+  for (var w = 0; w < watched.length; w++) $(watched[w]).addEventListener('input', render);
+
+  function copyText(text, okMsg) {
+    var done = function () { $('copy-msg').textContent = okMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      $('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  }
+  $('copy').addEventListener('click', function () {
+    if (window._copyText) copyText(window._copyText, 'コピーしました。');
+  });
+  $('share').addEventListener('click', function () {
+    copyText(window._shareUrl || window.location.href, '共有リンクをコピーしました。');
+  });
+  setMode(mode);
+})();
+</script>
+</body>
+</html>
