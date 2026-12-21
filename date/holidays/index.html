@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>祝日一覧・次の祝日カウンター｜その年の祝日・振替休日・連休を一覧表示</title>
+<meta name="description" content="次の祝日まであと何日かを数え、年ごとの国民の祝日・振替休日・国民の休日を曜日つきで一覧表示します。土日とつながる3連休以上（ゴールデンウィーク・シルバーウィークなど）もまとめて確認できます。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/holidays/">
+<meta property="og:title" content="祝日一覧・次の祝日カウンター｜その年の祝日・振替休日・連休を一覧表示">
+<meta property="og:description" content="次の祝日まであと何日か、その年の祝日・振替休日・国民の休日と3連休以上を一覧表示。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "祝日一覧・次の祝日カウンター",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "2027年の祝日は何日ありますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "2027年は国民の祝日16日に、春分の日（3月21日・日曜）の振替休日である3月22日（月曜）を加えた全17日です。国民の休日はありません。年を選ぶ欄で2027年を指定すると、日付・曜日つきの一覧と連休の一覧を表示します。" } },
+    { "@type": "Question", "name": "次の祝日はいつですか？あと何日ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "このページの一番上に、今日から数えた次の祝日と「あと○日」を表示しています。今日自体が祝日の場合はその旨と、その次の祝日までの日数を表示します。" } },
+    { "@type": "Question", "name": "振替休日とは何ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "国民の祝日が日曜日にあたる場合、その後の最初の平日（祝日でない日）が休日になる制度です。例えば2027年は春分の日が3月21日（日曜）のため、翌3月22日（月曜）が振替休日になります。2026年は憲法記念日（5月3日・日曜）などの関係で5月6日（水曜）が振替休日です。" } },
+    { "@type": "Question", "name": "国民の休日とは何ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "前日と翌日の両方が国民の祝日である平日は、国民の休日として休日になります。2026年は敬老の日（9月21日）と秋分の日（9月23日）に挟まれた9月22日（火曜）が国民の休日で、土日と合わせて9月19日から23日まで5連休になります。2027年には国民の休日はありません。" } },
+    { "@type": "Question", "name": "2027年のゴールデンウィークは何連休ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "土日を含めると、2027年5月1日（土曜）から5月5日（水曜・こどもの日）までの5連休です。憲法記念日5月3日（月曜）・みどりの日5月4日（火曜）・こどもの日5月5日（水曜）が週末に続く並びです。会社独自の休業日は含まれません。" } },
+    { "@type": "Question", "name": "春分の日・秋分の日は毎年同じ日ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "同じではありません。国立天文台が公表する暦要項で決まり、年によって1日程度前後します。例えば春分の日は2026年が3月20日、2027年が3月21日です。このページでは暦要項に基づく標準式で算出しています。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
+  <div class="tag">小さな便利ツールを、無料で。</div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 祝日一覧・次の祝日</nav>
+  <h1>祝日一覧・次の祝日カウンター</h1>
+  <p class="lead">次の祝日まであと何日かを数え、年ごとの国民の祝日・振替休日・国民の休日を曜日つきで一覧表示します。土日とつながる3連休以上もまとめて確認できます。</p>
+
+  <section class="card result show" id="next-card" aria-live="polite">
+    <div id="next-label" class="note"></div>
+    <div class="big" id="next-main" style="font-size:34px;">—</div>
+    <table class="facts" id="next-facts"></table>
+    <button class="btn" type="button" id="copy">結果をコピー</button>
+    <button class="btn" type="button" id="share">共有リンクをコピー</button>
+    <span id="copy-msg" class="note"></span>
+  </section>
+
+  <section class="card">
+    <label for="year">一覧を表示する年</label>
+    <select id="year" style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;"></select>
+    <p class="note" id="year-summary"></p>
+    <table class="facts" id="holiday-table"></table>
+    <p class="note">※「振替休日」は祝日が日曜にあたるときの休日、「国民の休日」は祝日に挟まれた平日の休日です。会社・学校独自の休業日（年末年始休暇など）は含まれません。</p>
+  </section>
+
+  <section class="card">
+    <h2 id="long-title">連休一覧（3連休以上）</h2>
+    <p class="note">土日と祝日が連続する3日以上の休みです。旅行や帰省の計画の目安にどうぞ。</p>
+    <table class="facts" id="long-table"></table>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <ul class="tool-list">
+      <li><a href="../business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。祝日は自動で除きます。</div></li>
+      <li><a href="../countdown/"><span class="t">あと何日カウンター</span></a><span class="badge">公開中</span><div class="d">目標日までの残り日数を数えます。URLで共有できます。</div></li>
+      <li><a href="../days/"><span class="t">日数計算ツール</span></a><span class="badge">公開中</span><div class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</div></li>
+      <li><a href="../add-days/"><span class="t">日付に日数を足す計算ツール</span></a><span class="badge">公開中</span><div class="d">○日後・○日前の日付と曜日を計算します。「○日目」との違いも表示します。</div></li>
+    </ul>
+  </section>
+
+  <section class="faq card">
+    <h2>よくある質問</h2>
+    <p><strong>2027年の祝日は何日ありますか？</strong><br>2027年は国民の祝日16日に、春分の日（3月21日・日曜）の振替休日である3月22日（月曜）を加えた全17日です。国民の休日はありません。年を選ぶ欄で2027年を指定すると、日付・曜日つきの一覧と連休の一覧を表示します。</p>
+    <p><strong>次の祝日はいつですか？あと何日ですか？</strong><br>このページの一番上に、今日から数えた次の祝日と「あと○日」を表示しています。今日自体が祝日の場合はその旨と、その次の祝日までの日数を表示します。</p>
+    <p><strong>振替休日とは何ですか？</strong><br>国民の祝日が日曜日にあたる場合、その後の最初の平日（祝日でない日）が休日になる制度です。例えば2027年は春分の日が3月21日（日曜）のため、翌3月22日（月曜）が振替休日になります。2026年は憲法記念日（5月3日・日曜）などの関係で5月6日（水曜）が振替休日です。</p>
+    <p><strong>国民の休日とは何ですか？</strong><br>前日と翌日の両方が国民の祝日である平日は、国民の休日として休日になります。2026年は敬老の日（9月21日）と秋分の日（9月23日）に挟まれた9月22日（火曜）が国民の休日で、土日と合わせて9月19日から23日まで5連休になります。2027年には国民の休日はありません。</p>
+    <p><strong>2027年のゴールデンウィークは何連休ですか？</strong><br>土日を含めると、2027年5月1日（土曜）から5月5日（水曜・こどもの日）までの5連休です。憲法記念日5月3日（月曜）・みどりの日5月4日（火曜）・こどもの日5月5日（水曜）が週末に続く並びです。会社独自の休業日は含まれません。</p>
+    <p><strong>春分の日・秋分の日は毎年同じ日ですか？</strong><br>同じではありません。国立天文台が公表する暦要項で決まり、年によって1日程度前後します。例えば春分の日は2026年が3月20日、2027年が3月21日です。このページでは暦要項に基づく標準式で算出しています。</p>
+  </section>
+</main>
+<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<script src="../../assets/jp-holidays.js"></script>
+<script>
+// PURE-START
+// 純粋計算：祝日一覧・次の祝日・連休判定（テスト可能）
+// H は jp-holidays.js のAPI（allHolidays / nationalHolidays を持つオブジェクト）。
+// 日付はすべてローカル日付の0時として扱い、日数差はUTC換算で数える。
+function startOfDay(d) {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+function addDays(d, n) {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+}
+function diffDays(from, to) {
+  var a = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+  var b = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
+  return Math.round((b - a) / 86400000);
+}
+function holidayKind(name) {
+  if (name === '振替休日') return 'substitute';
+  if (name === '国民の休日') return 'citizens';
+  return 'national';
+}
+// その年の休日一覧（国民の祝日＋振替休日＋国民の休日）と内訳
+function holidayListForYear(H, year) {
+  var list = H.allHolidays(year).map(function (h) {
+    return { date: startOfDay(h.date), name: h.name, kind: holidayKind(h.name), weekday: h.date.getDay() };
+  });
+  var summary = { year: year, total: list.length, national: 0, substitute: 0, citizens: 0, onWeekend: 0 };
+  list.forEach(function (h) {
+    summary[h.kind]++;
+    if (h.weekday === 0 || h.weekday === 6) summary.onWeekend++;
+  });
+  return { list: list, summary: summary };
+}
+// 今日以降で最初の祝日。今日が祝日なら isToday=true で、その次の祝日も返す。
+function nextHoliday(H, today) {
+  var t = startOfDay(today);
+  var pool = [];
+  [t.getFullYear(), t.getFullYear() + 1].forEach(function (y) {
+    H.allHolidays(y).forEach(function (h) {
+      pool.push({ date: startOfDay(h.date), name: h.name, kind: holidayKind(h.name), weekday: h.date.getDay() });
+    });
+  });
+  pool.sort(function (a, b) { return a.date - b.date; });
+  var upcoming = pool.filter(function (h) { return diffDays(t, h.date) >= 0; });
+  var first = upcoming[0] || null;
+  var isToday = !!first && diffDays(t, first.date) === 0;
+  var after = isToday ? (upcoming[1] || null) : first;
+  return {
+    today: t,
+    isToday: isToday,
+    todayHoliday: isToday ? first : null,
+    next: after,
+    daysUntilNext: after ? diffDays(t, after.date) : null,
+    remainingThisYear: pool.filter(function (h) {
+      return h.date.getFullYear() === t.getFullYear() && diffDays(t, h.date) > 0;
+    }).length
+  };
+}
+// その年にかかる連休（土日・祝日が3日以上連続）。年末年始のように年を跨ぐ連休も含む。
+function longWeekends(H, year) {
+  var holidayByTime = {};
+  [year - 1, year, year + 1].forEach(function (y) {
+    H.allHolidays(y).forEach(function (h) {
+      holidayByTime[startOfDay(h.date).getTime()] = h.name;
+    });
+  });
+  function isOff(d) {
+    var w = d.getDay();
+    return w === 0 || w === 6 || !!holidayByTime[d.getTime()];
+  }
+  var scanStart = new Date(year - 1, 11, 15);
+  var scanEnd = new Date(year + 1, 0, 15);
+  var runs = [];
+  var runStart = null;
+  for (var d = scanStart; d <= scanEnd; d = addDays(d, 1)) {
+    if (isOff(d)) {
+      if (!runStart) runStart = d;
+    } else if (runStart) {
+      runs.push({ start: runStart, end: addDays(d, -1) });
+      runStart = null;
+    }
+  }
+  if (runStart) runs.push({ start: runStart, end: scanEnd });
+  return runs
+    .map(function (r) {
+      var names = [];
+      for (var d = r.start; d <= r.end; d = addDays(d, 1)) {
+        var name = holidayByTime[d.getTime()];
+        if (name && names.indexOf(name) < 0) names.push(name);
+      }
+      return { start: r.start, end: r.end, days: diffDays(r.start, r.end) + 1, holidayNames: names };
+    })
+    .filter(function (r) {
+      var overlapsYear = r.end >= new Date(year, 0, 1) && r.start <= new Date(year, 11, 31);
+      return r.days >= 3 && overlapsYear;
+    });
+}
+// URLパラメータ ?y=2027 の解析（2000〜2099のみ有効）
+function parseYearParam(search) {
+  if (!search) return null;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var eq = parts[i].indexOf('=');
+    if (eq < 0) continue;
+    var key, val;
+    try {
+      key = decodeURIComponent(parts[i].slice(0, eq));
+      val = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, ' '));
+    } catch (e) { continue; }
+    if (key === 'y' && /^\d{4}$/.test(val)) {
+      var y = Number(val);
+      if (y >= 2000 && y <= 2099) return y;
+    }
+  }
+  return null;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.holidayListForYear = holidayListForYear;
+  window.nextHoliday = nextHoliday;
+  window.longWeekends = longWeekends;
+  window.parseYearParam = parseYearParam;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    holidayListForYear: holidayListForYear,
+    nextHoliday: nextHoliday,
+    longWeekends: longWeekends,
+    parseYearParam: parseYearParam,
+    diffDays: diffDays
+  };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  var KIND_LABEL = { national: '国民の祝日', substitute: '振替休日', citizens: '国民の休日' };
+  function $(id) { return document.getElementById(id); }
+  function fmtDate(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function fmtShort(d) {
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function sameDay(a, b) {
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+
+  var today = new Date();
+  var thisYear = today.getFullYear();
+  var paramYear = window.parseYearParam(window.location.search);
+  var selectedYear = paramYear || thisYear;
+
+  // 年の選択肢：前年〜翌々年（パラメータ指定年が範囲外ならそれも追加）
+  var years = [thisYear - 1, thisYear, thisYear + 1, thisYear + 2];
+  if (years.indexOf(selectedYear) < 0) years.push(selectedYear);
+  years.sort(function (a, b) { return a - b; });
+  var select = $('year');
+  years.forEach(function (y) {
+    var opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = y + '年' + (y === thisYear ? '（今年）' : (y === thisYear + 1 ? '（来年）' : ''));
+    if (y === selectedYear) opt.selected = true;
+    select.appendChild(opt);
+  });
+
+  function renderNext() {
+    var r = window.nextHoliday(window.JPHolidays, today);
+    var label, main, copyText;
+    var facts = [['今日', fmtDate(r.today) + (r.isToday ? '・' + r.todayHoliday.name : '')]];
+    if (r.isToday) {
+      label = '今日は祝日です';
+      main = r.todayHoliday.name;
+      copyText = '今日' + fmtDate(r.today) + 'は' + r.todayHoliday.name + 'です。';
+      if (r.next) {
+        facts.push(['次の祝日', fmtDate(r.next.date) + '・' + r.next.name]);
+        facts.push(['次の祝日まで', 'あと' + r.daysUntilNext + '日']);
+        copyText += '次の祝日は' + fmtDate(r.next.date) + 'の' + r.next.name + 'で、あと' + r.daysUntilNext + '日です。';
+      }
+    } else if (r.next) {
+      label = '次の祝日「' + r.next.name + '」まで';
+      main = 'あと' + r.daysUntilNext + '日';
+      facts.push(['次の祝日', fmtDate(r.next.date) + '・' + r.next.name]);
+      copyText = '次の祝日は' + fmtDate(r.next.date) + 'の' + r.next.name + 'で、あと' + r.daysUntilNext + '日です。';
+    }
+    facts.push(['今年残りの祝日', r.remainingThisYear + '日（今日を除く）']);
+    $('next-label').textContent = label;
+    $('next-main').textContent = main;
+    var html = '';
+    facts.forEach(function (f) {
+      html += '<tr><th>' + f[0] + '</th><td>' + f[1] + '</td></tr>';
+    });
+    $('next-facts').innerHTML = html;
+    window._nextCopyText = copyText;
+  }
+
+  function renderYear(year) {
+    var data = window.holidayListForYear(window.JPHolidays, year);
+    var s = data.summary;
+    $('year-summary').textContent =
+      year + '年の休日は全' + s.total + '日（国民の祝日' + s.national + '日' +
+      (s.substitute ? '・振替休日' + s.substitute + '日' : '') +
+      (s.citizens ? '・国民の休日' + s.citizens + '日' : '') +
+      '）。うち土日にあたる祝日は' + s.onWeekend + '日です。';
+    var html = '<tr><th>日付</th><td><strong>祝日名</strong></td></tr>';
+    var lines = [];
+    data.list.forEach(function (h) {
+      var isPast = h.date < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      var isToday = sameDay(h.date, today);
+      var style = isPast ? ' style="color:#999;"' : (isToday ? ' style="font-weight:700;color:#2f5d3a;"' : '');
+      var badge = h.kind === 'national' ? '' : '<span class="badge">' + KIND_LABEL[h.kind] + '</span>';
+      html += '<tr' + style + '><th>' + fmtShort(h.date) + (isToday ? '・今日' : '') + '</th><td>' + h.name + badge + '</td></tr>';
+      lines.push(fmtDate(h.date) + ' ' + h.name);
+    });
+    $('holiday-table').innerHTML = html;
+    window._listCopyText = year + '年の祝日一覧（全' + s.total + '日）\n' + lines.join('\n');
+
+    var longs = window.longWeekends(window.JPHolidays, year);
+    $('long-title').textContent = year + '年の連休一覧（3連休以上）';
+    var lhtml = '<tr><th>期間</th><td><strong>日数・含まれる祝日</strong></td></tr>';
+    if (!longs.length) {
+      lhtml += '<tr><th>—</th><td>3連休以上はありません。</td></tr>';
+    }
+    longs.forEach(function (r) {
+      var range = fmtShort(r.start) + '〜' +
+        (r.start.getFullYear() !== r.end.getFullYear()
+          ? r.end.getFullYear() + '年' + fmtShort(r.end)
+          : fmtShort(r.end));
+      lhtml += '<tr><th>' + range + '</th><td><strong>' + r.days + '連休</strong>（' +
+        r.holidayNames.join('・') + '）</td></tr>';
+    });
+    $('long-table').innerHTML = lhtml;
+
+    var shareUrl = window.location.pathname + '?y=' + year;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', shareUrl);
+    }
+    window._shareUrl = window.location.origin + shareUrl;
+  }
+
+  select.addEventListener('change', function () {
+    renderYear(Number(select.value));
+  });
+
+  function copyText(text, okMsg) {
+    var done = function () { $('copy-msg').textContent = okMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      $('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  }
+  $('copy').addEventListener('click', function () {
+    var text = (window._nextCopyText || '') + '\n' + (window._listCopyText || '');
+    copyText(text, 'コピーしました。');
+  });
+  $('share').addEventListener('click', function () {
+    copyText(window._shareUrl || window.location.href, '共有リンクをコピーしました。');
+  });
+
+  renderNext();
+  renderYear(selectedYear);
+})();
+</script>
+</body>
+</html>
