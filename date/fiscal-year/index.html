@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>年度・四半期計算ツール｜日付から年度・四半期、上半期・下半期と期間</title>
+<meta name="description" content="日付を入れると4月始まりの年度・四半期（第何四半期）・上半期／下半期・期首と期末・年度末まであと何日・経過率を表示します。年度から期間と四半期ごとの一覧表への逆算、開始月1〜12月の切替（3月決算・12月決算など）にも対応。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/fiscal-year/">
+<meta property="og:title" content="年度・四半期計算ツール｜日付から年度・四半期、上半期・下半期と期間">
+<meta property="og:description" content="日付から年度・四半期・上半期／下半期を判定。年度末までの残り日数と経過率、四半期一覧表、決算月の切替つき。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "年度・四半期計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "2026年12月23日は何年度の第何四半期ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "4月始まりでは2026年度の第3四半期（10〜12月）で、下半期にあたります。2026年度は2026年4月1日から2027年3月31日までで、この日は年度末まであと98日です。" } },
+    { "@type": "Question", "name": "年度と暦年（年）は何が違いますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "暦年は1月1日から12月31日までの1年です。年度は決算や予算のための1年で、日本では4月1日から翌年3月31日までが標準です。そのため2027年1〜3月は暦年では2027年でも、年度では2026年度に含まれます。" } },
+    { "@type": "Question", "name": "2026年度はいつからいつまでですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "4月始まりの2026年度は2026年4月1日から2027年3月31日までで、365日間です。うるう年の2月29日を含む年度は366日間になります。例えば2027年度（2027年4月1日〜2028年3月31日）は2028年2月29日を含むため366日間です。" } },
+    { "@type": "Question", "name": "四半期の区切りはどうなっていますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "4月始まりでは第1四半期が4〜6月、第2四半期が7〜9月、第3四半期が10〜12月、第4四半期が1〜3月です。開始月を変えると四半期の区切りもそれに連動して3か月ずつずれます。" } },
+    { "@type": "Question", "name": "上半期と下半期はいつですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "4月始まりでは上半期が4月1日から9月30日まで（第1・第2四半期）、下半期が10月1日から翌年3月31日まで（第3・第4四半期）です。上半期を「上期」、下半期を「下期」と呼ぶこともあります。" } },
+    { "@type": "Question", "name": "「3月決算」とは何ですか？会社によって決算月が違うのはなぜですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "3月決算は、年度が4月に始まって翌年3月に終わる（3月末で締める）会社を指します。決算月は会社が定款で自由に決められるため、12月決算や6月決算など会社ごとに異なります。このツールでは開始月を1〜12月から選んで切り替えられます。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
+  <div class="tag">小さな便利ツールを、無料で。</div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 年度・四半期計算</nav>
+  <h1>年度・四半期計算ツール</h1>
+  <p class="lead">日付から年度・四半期・上半期／下半期を判定し、年度末までの残り日数と経過率を表示します。年度から期間・四半期一覧への逆算と、決算月の切替もできます。</p>
+
+  <section class="card">
+    <div class="switch" role="group" aria-label="計算モード">
+      <button type="button" id="mode-date" aria-pressed="true">日付 → 年度・四半期</button>
+      <button type="button" id="mode-fy" aria-pressed="false">年度 → 期間</button>
+    </div>
+
+    <label for="start-month">開始月（期首月）</label>
+    <select id="start-month" style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <option value="1">1月始まり（12月決算）</option>
+      <option value="2">2月始まり（1月決算）</option>
+      <option value="3">3月始まり（2月決算）</option>
+      <option value="4" selected>4月始まり（3月決算・日本標準）</option>
+      <option value="5">5月始まり（4月決算）</option>
+      <option value="6">6月始まり（5月決算）</option>
+      <option value="7">7月始まり（6月決算）</option>
+      <option value="8">8月始まり（7月決算）</option>
+      <option value="9">9月始まり（8月決算）</option>
+      <option value="10">10月始まり（9月決算）</option>
+      <option value="11">11月始まり（10月決算）</option>
+      <option value="12">12月始まり（11月決算）</option>
+    </select>
+    <p class="note">四半期・上半期／下半期の区切りも開始月に連動します。</p>
+
+    <div id="panel-date">
+      <label for="date">日付</label>
+      <input type="date" id="date">
+      <p class="note">よく使う日付：
+        <button type="button" class="btn preset" data-preset="today">今日</button>
+        <button type="button" class="btn preset" data-preset="fy-start">今年度の期首</button>
+        <button type="button" class="btn preset" data-preset="fy-end">今年度の期末</button>
+      </p>
+    </div>
+
+    <div id="panel-fy" style="display:none;">
+      <label for="fy">年度</label>
+      <input type="number" id="fy" step="1" min="1900" max="2100" inputmode="numeric"
+        style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <p class="note">例えば「2026」と入れると、2026年度の期間と四半期ごとの一覧表を表示します。</p>
+    </div>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div id="out-label" class="note"></div>
+    <div class="big" id="out-main" style="font-size:32px;">—</div>
+    <table class="facts" id="out-facts"></table>
+    <button class="btn" type="button" id="copy">結果をコピー</button>
+    <button class="btn" type="button" id="share">共有リンクをコピー</button>
+    <span id="copy-msg" class="note"></span>
+  </section>
+
+  <section class="card">
+    <h2 id="quarters-title">四半期一覧</h2>
+    <div id="quarters"></div>
+    <p class="note">各四半期の最終日が土曜・日曜・祝日の場合は、その旨を表示します。締め日の前倒し確認にお使いください。</p>
+  </section>
+
+  <section class="card">
+    <h2>年度・四半期・上半期／下半期の考え方</h2>
+    <p>暦年は1月1日から12月31日までの1年ですが、年度は決算・予算・学校などのための1年で、日本では4月1日から翌年3月31日までが標準です。そのため2027年1〜3月は暦年では2027年でも、年度では2026年度に含まれます。「今年度」と言うときは、暦年ではなくこの区切りを指していることがほとんどです。</p>
+    <p>四半期は年度を3か月ずつ4つに分けたもので、4月始まりでは第1四半期が4〜6月、第2四半期が7〜9月、第3四半期が10〜12月、第4四半期が1〜3月です。前半2つ（4〜9月）が上半期、後半2つ（10〜3月）が下半期で、それぞれ「上期」「下期」とも呼ばれます。決算の発表や予算の執行状況は、この四半期・半期単位で語られることが多い区切りです。</p>
+    <p>決算月は会社が定款で自由に決められるため、会社ごとに異なります。4月に始まって3月に締める会社は「3月決算」、1月に始まって12月に締める会社は「12月決算」です。海外の親会社に合わせたり、繁忙期を避けたりする理由で、6月決算や9月決算の会社もあります。取引先や勤務先の決算月に合わせて確認したい場合は、上の開始月を切り替えてください。</p>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <ul class="tool-list">
+      <li><a href="../business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。支払サイト計算つき。</div></li>
+      <li><a href="../holidays/"><span class="t">祝日一覧・次の祝日カウンター</span></a><span class="badge">公開中</span><div class="d">次の祝日まであと何日か、その年の祝日・振替休日と3連休以上を一覧表示します。</div></li>
+      <li><a href="../weekday/"><span class="t">曜日計算ツール</span></a><span class="badge">公開中</span><div class="d">日付から曜日・祝日名・和暦を判定し、「第3月曜日は何日？」の逆算と月間カレンダーも表示します。</div></li>
+      <li><a href="../countdown/"><span class="t">あと何日カウンター</span></a><span class="badge">公開中</span><div class="d">目標日までの残り日数を数えます。URLで共有できます。</div></li>
+    </ul>
+  </section>
+
+  <section class="faq card">
+    <h2>よくある質問</h2>
+    <p><strong>2026年12月23日は何年度の第何四半期ですか？</strong><br>4月始まりでは2026年度の第3四半期（10〜12月）で、下半期にあたります。2026年度は2026年4月1日から2027年3月31日までで、この日は年度末まであと98日です。</p>
+    <p><strong>年度と暦年（年）は何が違いますか？</strong><br>暦年は1月1日から12月31日までの1年です。年度は決算や予算のための1年で、日本では4月1日から翌年3月31日までが標準です。そのため2027年1〜3月は暦年では2027年でも、年度では2026年度に含まれます。</p>
+    <p><strong>2026年度はいつからいつまでですか？</strong><br>4月始まりの2026年度は2026年4月1日から2027年3月31日までで、365日間です。うるう年の2月29日を含む年度は366日間になります。例えば2027年度（2027年4月1日〜2028年3月31日）は2028年2月29日を含むため366日間です。</p>
+    <p><strong>四半期の区切りはどうなっていますか？</strong><br>4月始まりでは第1四半期が4〜6月、第2四半期が7〜9月、第3四半期が10〜12月、第4四半期が1〜3月です。開始月を変えると四半期の区切りもそれに連動して3か月ずつずれます。</p>
+    <p><strong>上半期と下半期はいつですか？</strong><br>4月始まりでは上半期が4月1日から9月30日まで（第1・第2四半期）、下半期が10月1日から翌年3月31日まで（第3・第4四半期）です。上半期を「上期」、下半期を「下期」と呼ぶこともあります。</p>
+    <p><strong>「3月決算」とは何ですか？会社によって決算月が違うのはなぜですか？</strong><br>3月決算は、年度が4月に始まって翌年3月に終わる（3月末で締める）会社を指します。決算月は会社が定款で自由に決められるため、12月決算や6月決算など会社ごとに異なります。このツールでは開始月を1〜12月から選んで切り替えられます。</p>
+  </section>
+</main>
+<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<script src="../../assets/jp-holidays.js"></script>
+<script>
+// PURE-START
+// 純粋計算：年度・四半期・上半期／下半期（テスト可能）
+// H は jp-holidays.js のAPI（holidayName を持つオブジェクト）。null なら祝日判定なし。
+// 日付はすべてローカル日付の0時として扱い、日数差はUTC換算で数える。
+// 年度の定義：開始月 startMonth の1日に始まり、翌年の開始月の前日に終わる1年を、
+// 開始した年の年度とする（例 4月始まりの2026年度＝2026-04-01〜2027-03-31）。
+function startOfDay(d) {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+function diffDays(from, to) {
+  var a = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+  var b = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
+  return Math.round((b - a) / 86400000);
+}
+function parseISODate(text) {
+  if (typeof text !== 'string') return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!m) return null;
+  var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  var date = new Date(y, mo - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d) return null;
+  return date;
+}
+function isValidStartMonth(startMonth) {
+  return typeof startMonth === 'number' && startMonth >= 1 && startMonth <= 12 &&
+    Math.floor(startMonth) === startMonth;
+}
+// その日付が属する年度
+function fiscalYearOf(date, startMonth) {
+  var d = startOfDay(date);
+  return (d.getMonth() + 1 >= startMonth) ? d.getFullYear() : d.getFullYear() - 1;
+}
+// 年度の期間（期首・期末・日数）
+function fiscalPeriod(fiscalYear, startMonth) {
+  var start = new Date(fiscalYear, startMonth - 1, 1);
+  var end = new Date(fiscalYear + 1, startMonth - 1, 0);
+  return {
+    fiscalYear: fiscalYear,
+    startMonth: startMonth,
+    start: start,
+    end: end,
+    totalDays: diffDays(start, end) + 1
+  };
+}
+// 年度内の月位置（1〜12）から四半期・半期を出す
+function quarterOfMonthInFiscal(monthInFiscal) {
+  return Math.floor((monthInFiscal - 1) / 3) + 1;
+}
+function addMonthsToFirst(year, month, add) {
+  return new Date(year, month - 1 + add, 1);
+}
+function dayKind(H, date) {
+  var weekday = date.getDay();
+  return {
+    weekday: weekday,
+    isSaturday: weekday === 6,
+    isSunday: weekday === 0,
+    isWeekend: weekday === 0 || weekday === 6,
+    holidayName: H ? H.holidayName(date) : null
+  };
+}
+// 年度の四半期一覧（Q1〜Q4）。各四半期の最終日の土日祝判定つき。
+function quartersOf(H, fiscalYear, startMonth) {
+  var quarters = [];
+  for (var q = 1; q <= 4; q++) {
+    var start = addMonthsToFirst(fiscalYear, startMonth, (q - 1) * 3);
+    var nextStart = addMonthsToFirst(fiscalYear, startMonth, q * 3);
+    var end = new Date(nextStart.getFullYear(), nextStart.getMonth(), nextStart.getDate() - 1);
+    quarters.push({
+      quarter: q,
+      start: start,
+      end: end,
+      days: diffDays(start, end) + 1,
+      startMonthLabel: start.getMonth() + 1,
+      endMonthLabel: end.getMonth() + 1,
+      endKind: dayKind(H, end)
+    });
+  }
+  return quarters;
+}
+// 上半期・下半期の期間
+function halvesOf(fiscalYear, startMonth) {
+  var period = fiscalPeriod(fiscalYear, startMonth);
+  var secondHalfStart = addMonthsToFirst(fiscalYear, startMonth, 6);
+  var firstHalfEnd = new Date(secondHalfStart.getFullYear(), secondHalfStart.getMonth(),
+    secondHalfStart.getDate() - 1);
+  return [
+    { half: 1, label: '上半期', start: period.start, end: firstHalfEnd,
+      days: diffDays(period.start, firstHalfEnd) + 1 },
+    { half: 2, label: '下半期', start: secondHalfStart, end: period.end,
+      days: diffDays(secondHalfStart, period.end) + 1 }
+  ];
+}
+// モード1：日付 → 年度・四半期・半期・残り日数・経過率
+function fiscalInfo(H, date, startMonth) {
+  var d = startOfDay(date);
+  var fy = fiscalYearOf(d, startMonth);
+  var period = fiscalPeriod(fy, startMonth);
+  var monthInFiscal = ((d.getMonth() + 1 - startMonth + 12) % 12) + 1;
+  var quarter = quarterOfMonthInFiscal(monthInFiscal);
+  var half = quarter <= 2 ? 1 : 2;
+  var elapsedDays = diffDays(period.start, d) + 1;
+  var remainingDays = diffDays(d, period.end);
+  var quarters = quartersOf(H, fy, startMonth);
+  var halves = halvesOf(fy, startMonth);
+  return {
+    date: d,
+    startMonth: startMonth,
+    fiscalYear: fy,
+    period: period,
+    monthInFiscal: monthInFiscal,
+    quarter: quarter,
+    quarterPeriod: quarters[quarter - 1],
+    half: half,
+    halfLabel: half === 1 ? '上半期' : '下半期',
+    halfPeriod: halves[half - 1],
+    elapsedDays: elapsedDays,
+    remainingDays: remainingDays,
+    totalDays: period.totalDays,
+    progressPercent: Math.round(elapsedDays / period.totalDays * 1000) / 10,
+    isFirstDay: remainingDays === period.totalDays - 1,
+    isLastDay: remainingDays === 0
+  };
+}
+// モード2：年度 → 期間・四半期一覧・半期・期末日の土日祝判定
+function fiscalYearInfo(H, fiscalYear, startMonth) {
+  var period = fiscalPeriod(fiscalYear, startMonth);
+  return {
+    fiscalYear: fiscalYear,
+    startMonth: startMonth,
+    period: period,
+    totalDays: period.totalDays,
+    quarters: quartersOf(H, fiscalYear, startMonth),
+    halves: halvesOf(fiscalYear, startMonth),
+    endKind: dayKind(H, period.end),
+    startKind: dayKind(H, period.start)
+  };
+}
+// 決算月（期末の月）。4月始まり→3月決算、1月始まり→12月決算。
+function closingMonth(startMonth) {
+  return startMonth === 1 ? 12 : startMonth - 1;
+}
+// URL共有パラメータの解析（テスト可能）
+// ?mode=date&date=YYYY-MM-DD&start=4 ／ ?mode=fy&fy=2026&start=4
+function parseShareParams(search) {
+  var out = {};
+  if (!search) return out;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var eq = parts[i].indexOf('=');
+    if (eq < 0) continue;
+    var key, val;
+    try {
+      key = decodeURIComponent(parts[i].slice(0, eq));
+      val = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, ' '));
+    } catch (e) { continue; }
+    if (key === 'mode' && (val === 'date' || val === 'fy')) out.mode = val;
+    if (key === 'date' && parseISODate(val)) out.date = val;
+    if (key === 'fy' && /^\d{4}$/.test(val)) {
+      var fy = Number(val);
+      if (fy >= 1900 && fy <= 2100) out.fiscalYear = fy;
+    }
+    if (key === 'start' && /^\d{1,2}$/.test(val)) {
+      var s = Number(val);
+      if (isValidStartMonth(s)) out.startMonth = s;
+    }
+  }
+  return out;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.fiscalInfo = fiscalInfo;
+  window.fiscalYearInfo = fiscalYearInfo;
+  window.fiscalYearOf = fiscalYearOf;
+  window.fiscalPeriod = fiscalPeriod;
+  window.quartersOf = quartersOf;
+  window.halvesOf = halvesOf;
+  window.closingMonth = closingMonth;
+  window.parseShareParams = parseShareParams;
+  window.parseISODate = parseISODate;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    fiscalInfo: fiscalInfo,
+    fiscalYearInfo: fiscalYearInfo,
+    fiscalYearOf: fiscalYearOf,
+    fiscalPeriod: fiscalPeriod,
+    quartersOf: quartersOf,
+    halvesOf: halvesOf,
+    closingMonth: closingMonth,
+    parseShareParams: parseShareParams,
+    parseISODate: parseISODate,
+    diffDays: diffDays
+  };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDate(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function fmtShort(d) {
+    return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + '（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function toISODate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function kindText(kind) {
+    if (kind.holidayName) return '祝日・休日（' + kind.holidayName + '）';
+    if (kind.isSaturday) return '土曜日';
+    if (kind.isSunday) return '日曜日';
+    return '平日';
+  }
+  function startLabel(startMonth) {
+    return startMonth + '月始まり（' + window.closingMonth(startMonth) + '月決算）';
+  }
+
+  var today = new Date();
+  var params = window.parseShareParams(window.location.search);
+  var mode = params.mode || 'date';
+  var startMonth = params.startMonth || 4;
+
+  $('start-month').value = String(startMonth);
+  $('date').value = params.date || toISODate(today);
+  $('fy').value = params.fiscalYear ||
+    window.fiscalYearOf(today, startMonth);
+
+  function setResult(label, main, facts, copyTextValue, shareQuery) {
+    $('result').classList.add('show');
+    $('out-label').textContent = label;
+    $('out-main').textContent = main;
+    var html = '';
+    for (var i = 0; i < facts.length; i++) {
+      html += '<tr><th>' + facts[i][0] + '</th><td>' + facts[i][1] + '</td></tr>';
+    }
+    $('out-facts').innerHTML = html;
+    window._copyText = copyTextValue;
+    var shareUrl = window.location.pathname + '?' + shareQuery;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', shareUrl);
+    }
+    window._shareUrl = window.location.origin + shareUrl;
+  }
+
+  function renderQuarters(info) {
+    $('quarters-title').textContent =
+      info.fiscalYear + '年度（' + startLabel(info.startMonth) + '）の四半期一覧';
+    var cell = 'border-bottom:1px solid #eee;padding:8px 4px;text-align:left;vertical-align:top;';
+    var html = '<table style="width:100%;border-collapse:collapse;font-size:15px;">' +
+      '<tr><th style="' + cell + 'color:#555;">四半期</th>' +
+      '<th style="' + cell + 'color:#555;">期間</th>' +
+      '<th style="' + cell + 'color:#555;">日数</th>' +
+      '<th style="' + cell + 'color:#555;">最終日の区分</th></tr>';
+    info.quarters.forEach(function (q) {
+      html += '<tr><td style="' + cell + 'font-weight:700;">第' + q.quarter + '四半期' +
+        '<div class="note">' + q.startMonthLabel + '〜' + q.endMonthLabel + '月</div></td>' +
+        '<td style="' + cell + '">' + fmtShort(q.start) + '〜' + fmtShort(q.end) + '</td>' +
+        '<td style="' + cell + '">' + q.days + '日</td>' +
+        '<td style="' + cell + '">' + kindText(q.endKind) + '</td></tr>';
+    });
+    html += '</table>';
+    $('quarters').innerHTML = html;
+  }
+
+  function renderDate() {
+    var date = window.parseISODate($('date').value);
+    if (!date) return;
+    var sm = Number($('start-month').value);
+    var info = window.fiscalInfo(window.JPHolidays, date, sm);
+    var main = info.fiscalYear + '年度 第' + info.quarter + '四半期';
+    var remainingText = info.isLastDay
+      ? '今日が年度末です（残り0日）'
+      : '年度末まであと' + info.remainingDays + '日';
+    var facts = [
+      ['日付', fmtDate(info.date)],
+      ['年度', info.fiscalYear + '年度（' + startLabel(sm) + '）'],
+      ['四半期', '第' + info.quarter + '四半期（' +
+        info.quarterPeriod.startMonthLabel + '〜' + info.quarterPeriod.endMonthLabel + '月）'],
+      ['半期', info.halfLabel + '（' + fmtShort(info.halfPeriod.start) + '〜' +
+        fmtShort(info.halfPeriod.end) + '）'],
+      ['年度の期間', fmtDate(info.period.start) + '〜' + fmtDate(info.period.end) +
+        '（全' + info.totalDays + '日）'],
+      ['年度末まで', remainingText],
+      ['経過', '期首から' + info.elapsedDays + '日目／全' + info.totalDays +
+        '日（経過率 ' + info.progressPercent.toFixed(1) + '%）']
+    ];
+    setResult(
+      fmtDate(info.date) + 'は',
+      main + '・' + info.halfLabel,
+      facts,
+      fmtDate(info.date) + 'は' + info.fiscalYear + '年度（' + startLabel(sm) + '）の第' +
+        info.quarter + '四半期・' + info.halfLabel + 'です。年度の期間は' +
+        fmtDate(info.period.start) + '〜' + fmtDate(info.period.end) + 'で、' +
+        remainingText + '、経過率は' + info.progressPercent.toFixed(1) + '%です。',
+      'mode=date&date=' + toISODate(info.date) + '&start=' + sm
+    );
+    renderQuarters(window.fiscalYearInfo(window.JPHolidays, info.fiscalYear, sm));
+  }
+
+  function renderFy() {
+    var fy = Number($('fy').value);
+    if (!fy || fy < 1900 || fy > 2100) return;
+    var sm = Number($('start-month').value);
+    var info = window.fiscalYearInfo(window.JPHolidays, fy, sm);
+    var facts = [
+      ['年度', fy + '年度（' + startLabel(sm) + '）'],
+      ['期間', fmtDate(info.period.start) + '〜' + fmtDate(info.period.end)],
+      ['日数', '全' + info.totalDays + '日'],
+      ['上半期', fmtShort(info.halves[0].start) + '〜' + fmtShort(info.halves[0].end) +
+        '（' + info.halves[0].days + '日）'],
+      ['下半期', fmtShort(info.halves[1].start) + '〜' + fmtShort(info.halves[1].end) +
+        '（' + info.halves[1].days + '日）'],
+      ['期首日の区分', kindText(info.startKind)],
+      ['期末日の区分', kindText(info.endKind)]
+    ];
+    setResult(
+      fy + '年度（' + startLabel(sm) + '）は',
+      fmtShort(info.period.start) + '〜' + fmtShort(info.period.end),
+      facts,
+      fy + '年度（' + startLabel(sm) + '）は' + fmtDate(info.period.start) + '〜' +
+        fmtDate(info.period.end) + 'の全' + info.totalDays + '日です。',
+      'mode=fy&fy=' + fy + '&start=' + sm
+    );
+    renderQuarters(info);
+  }
+
+  function render() {
+    if (mode === 'date') renderDate();
+    else renderFy();
+  }
+  function setMode(next) {
+    mode = next;
+    $('mode-date').setAttribute('aria-pressed', String(mode === 'date'));
+    $('mode-fy').setAttribute('aria-pressed', String(mode === 'fy'));
+    $('panel-date').style.display = mode === 'date' ? '' : 'none';
+    $('panel-fy').style.display = mode === 'fy' ? '' : 'none';
+    render();
+  }
+  $('mode-date').addEventListener('click', function () { setMode('date'); });
+  $('mode-fy').addEventListener('click', function () { setMode('fy'); });
+
+  var presets = document.querySelectorAll('.preset');
+  for (var p = 0; p < presets.length; p++) {
+    presets[p].addEventListener('click', function () {
+      var kind = this.getAttribute('data-preset');
+      var sm = Number($('start-month').value);
+      var period = window.fiscalPeriod(window.fiscalYearOf(today, sm), sm);
+      var d = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      if (kind === 'fy-start') d = period.start;
+      if (kind === 'fy-end') d = period.end;
+      $('date').value = toISODate(d);
+      render();
+    });
+  }
+
+  var watched = ['date', 'fy', 'start-month'];
+  for (var w = 0; w < watched.length; w++) {
+    $(watched[w]).addEventListener('input', render);
+    $(watched[w]).addEventListener('change', render);
+  }
+
+  function copyText(text, okMsg) {
+    var done = function () { $('copy-msg').textContent = okMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      $('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  }
+  $('copy').addEventListener('click', function () {
+    if (window._copyText) copyText(window._copyText, 'コピーしました。');
+  });
+  $('share').addEventListener('click', function () {
+    copyText(window._shareUrl || window.location.href, '共有リンクをコピーしました。');
+  });
+  setMode(mode);
+})();
+</script>
+</body>
+</html>
