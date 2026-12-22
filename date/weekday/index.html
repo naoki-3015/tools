@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曜日計算ツール｜日付から曜日・第○曜日の日付・月間カレンダー</title>
+<meta name="description" content="日付を入れると曜日・祝日名・土日判定・和暦・今日から何日後かを表示します。「2026年9月の第3月曜日」のような第○曜日から日付の逆算（ハッピーマンデーの祝日判定つき）と、その月のカレンダー表示にも対応。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/weekday/">
+<meta property="og:title" content="曜日計算ツール｜日付から曜日・第○曜日の日付・月間カレンダー">
+<meta property="og:description" content="日付から曜日・祝日名・和暦を判定。「第3月曜日は何日？」の逆算と月間カレンダー表示つき。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "曜日計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "2027年1月1日（元日）は何曜日ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "金曜日です。日付の欄に2027年1月1日を入れると、曜日とあわせて祝日名「元日」、和暦、今日から何日後かを表示します。" } },
+    { "@type": "Question", "name": "「第3月曜日」とはどういう意味ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "その月で3回目に来る月曜日のことです。例えば2026年9月の月曜日は7日・14日・21日・28日で、第3月曜日は9月21日です。この日は敬老の日（9月の第3月曜日）でもあります。" } },
+    { "@type": "Question", "name": "第5曜日がない月はありますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "あります。同じ曜日は1か月に4回か5回現れるため、第5曜日は月によって存在しないことがあります。例えば2026年2月の月曜日は2日・9日・16日・23日の4回だけで、第5月曜日はありません。このツールではその旨を表示します。" } },
+    { "@type": "Question", "name": "ハッピーマンデーで決まる祝日はどれですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "成人の日（1月の第2月曜日）、海の日（7月の第3月曜日）、敬老の日（9月の第3月曜日）、スポーツの日（10月の第2月曜日）の4つです。土日とつながって3連休になるよう、月曜日に置かれています。" } },
+    { "@type": "Question", "name": "うるう年の2月29日は何曜日ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "年によって変わります。直近では2024年2月29日が木曜日でした。曜日は7日周期で進むため、翌年の同じ日付の曜日は通常1つ進み、間に2月29日を挟む場合は2つ進みます。" } },
+    { "@type": "Question", "name": "過去や未来の日付の曜日も調べられますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "調べられます。例えば2000年1月1日は土曜日でした。祝日名の判定は日本の現在の祝日法に基づくため、昔の日付では当時の祝日と異なる場合があります。和暦は明治（1868年9月8日）以降に対応しています。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
+  <div class="tag">小さな便利ツールを、無料で。</div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 曜日計算</nav>
+  <h1>曜日計算ツール</h1>
+  <p class="lead">日付から曜日・祝日名・和暦を判定し、「第3月曜日は何日？」という逆算もできます。その月のカレンダーも一緒に表示します。</p>
+
+  <section class="card">
+    <div class="switch" role="group" aria-label="計算モード">
+      <button type="button" id="mode-date" aria-pressed="true">日付 → 曜日</button>
+      <button type="button" id="mode-nth" aria-pressed="false">第○曜日 → 日付</button>
+    </div>
+
+    <div id="panel-date">
+      <label for="date">日付</label>
+      <input type="date" id="date">
+      <p class="note">よく使う日付：
+        <button type="button" class="btn preset" data-preset="today">今日</button>
+        <button type="button" class="btn preset" data-preset="tomorrow">明日</button>
+        <button type="button" class="btn preset" data-preset="newyear">今年の元日</button>
+        <button type="button" class="btn preset" data-preset="next-newyear">来年の元日</button>
+      </p>
+    </div>
+
+    <div id="panel-nth" style="display:none;">
+      <label for="nth-year">年</label>
+      <input type="number" id="nth-year" step="1" min="1900" max="2100" inputmode="numeric"
+        style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <label for="nth-month">月</label>
+      <select id="nth-month" style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+        <option value="1">1月</option><option value="2">2月</option><option value="3">3月</option>
+        <option value="4">4月</option><option value="5">5月</option><option value="6">6月</option>
+        <option value="7">7月</option><option value="8">8月</option><option value="9">9月</option>
+        <option value="10">10月</option><option value="11">11月</option><option value="12">12月</option>
+      </select>
+      <label for="nth-n">第何曜日</label>
+      <select id="nth-n" style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+        <option value="1">第1</option><option value="2">第2</option><option value="3">第3</option>
+        <option value="4">第4</option><option value="5">第5</option>
+      </select>
+      <label for="nth-weekday">曜日</label>
+      <select id="nth-weekday" style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+        <option value="0">日曜日</option><option value="1">月曜日</option><option value="2">火曜日</option>
+        <option value="3">水曜日</option><option value="4">木曜日</option><option value="5">金曜日</option>
+        <option value="6">土曜日</option>
+      </select>
+      <p class="note">「毎月第3月曜日に定例会議」「敬老の日（9月の第3月曜日）は何日？」といった確認にどうぞ。第5曜日は、月によっては存在しないことがあります。</p>
+    </div>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div id="out-label" class="note"></div>
+    <div class="big" id="out-main" style="font-size:32px;">—</div>
+    <table class="facts" id="out-facts"></table>
+    <button class="btn" type="button" id="copy">結果をコピー</button>
+    <button class="btn" type="button" id="share">共有リンクをコピー</button>
+    <span id="copy-msg" class="note"></span>
+  </section>
+
+  <section class="card">
+    <h2 id="cal-title">カレンダー</h2>
+    <div id="calendar"></div>
+    <p class="note">色つきの日は結果の日付です。赤は日曜・祝日、青は土曜です。祝日名は日付の下に小さく表示します。</p>
+  </section>
+
+  <section class="card">
+    <h2>曜日の決まり方と「第○曜日」の使い道</h2>
+    <p>曜日は日付によらず7日周期で回り続けます。そのため、翌年の同じ日付の曜日は通常1つ進み（365日＝52週と1日）、間にうるう年の2月29日を挟む場合は2つ進みます。誕生日や記念日が来年は何曜日になるかは、このずれで決まります。</p>
+    <p>「第○曜日」は、毎月決まった曜日に行う予定の指定に使われます。例えば「毎月第3月曜日に定例会議」と決めれば、月によって日付が変わっても曜日のリズムは保てます。日本の祝日でも、成人の日（1月の第2月曜日）・海の日（7月の第3月曜日）・敬老の日（9月の第3月曜日）・スポーツの日（10月の第2月曜日）はこの方式で決まり、土日とつながる3連休になります（いわゆるハッピーマンデー）。</p>
+    <p>注意点は第5曜日です。同じ曜日は1か月に4回か5回現れるため、第5曜日は月によって存在しません。「最終○曜日」のつもりで第5を指定すると、ない月に予定が消えてしまいます。最終週に固定したい場合は、第4曜日か月末日を基準にするのが安全です。</p>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <ul class="tool-list">
+      <li><a href="../holidays/"><span class="t">祝日一覧・次の祝日カウンター</span></a><span class="badge">公開中</span><div class="d">次の祝日まであと何日か、その年の祝日・振替休日と3連休以上を一覧表示します。</div></li>
+      <li><a href="../days/"><span class="t">日数計算ツール</span></a><span class="badge">公開中</span><div class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</div></li>
+      <li><a href="../add-days/"><span class="t">日付に日数を足す計算ツール</span></a><span class="badge">公開中</span><div class="d">○日後・○日前の日付と曜日を計算します。「○日目」との違いも表示します。</div></li>
+      <li><a href="../wareki/"><span class="t">西暦・和暦変換ツール</span></a><span class="badge">公開中</span><div class="d">西暦と和暦を相互に変換します。改元日の境界も日単位で判定します。</div></li>
+    </ul>
+  </section>
+
+  <section class="faq card">
+    <h2>よくある質問</h2>
+    <p><strong>2027年1月1日（元日）は何曜日ですか？</strong><br>金曜日です。日付の欄に2027年1月1日を入れると、曜日とあわせて祝日名「元日」、和暦、今日から何日後かを表示します。</p>
+    <p><strong>「第3月曜日」とはどういう意味ですか？</strong><br>その月で3回目に来る月曜日のことです。例えば2026年9月の月曜日は7日・14日・21日・28日で、第3月曜日は9月21日です。この日は敬老の日（9月の第3月曜日）でもあります。</p>
+    <p><strong>第5曜日がない月はありますか？</strong><br>あります。同じ曜日は1か月に4回か5回現れるため、第5曜日は月によって存在しないことがあります。例えば2026年2月の月曜日は2日・9日・16日・23日の4回だけで、第5月曜日はありません。このツールではその旨を表示します。</p>
+    <p><strong>ハッピーマンデーで決まる祝日はどれですか？</strong><br>成人の日（1月の第2月曜日）、海の日（7月の第3月曜日）、敬老の日（9月の第3月曜日）、スポーツの日（10月の第2月曜日）の4つです。土日とつながって3連休になるよう、月曜日に置かれています。</p>
+    <p><strong>うるう年の2月29日は何曜日ですか？</strong><br>年によって変わります。直近では2024年2月29日が木曜日でした。曜日は7日周期で進むため、翌年の同じ日付の曜日は通常1つ進み、間に2月29日を挟む場合は2つ進みます。</p>
+    <p><strong>過去や未来の日付の曜日も調べられますか？</strong><br>調べられます。例えば2000年1月1日は土曜日でした。祝日名の判定は日本の現在の祝日法に基づくため、昔の日付では当時の祝日と異なる場合があります。和暦は明治（1868年9月8日）以降に対応しています。</p>
+  </section>
+</main>
+<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<script src="../../assets/jp-holidays.js"></script>
+<script>
+// PURE-START
+// 純粋計算：曜日判定・第○曜日の逆算・月間カレンダー（テスト可能）
+// H は jp-holidays.js のAPI（holidayName を持つオブジェクト）。null なら祝日判定なし。
+// 日付はすべてローカル日付の0時として扱い、日数差はUTC換算で数える。
+function startOfDay(d) {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+function diffDays(from, to) {
+  var a = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+  var b = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
+  return Math.round((b - a) / 86400000);
+}
+function parseISODate(text) {
+  if (typeof text !== 'string') return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!m) return null;
+  var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  var date = new Date(y, mo - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d) return null;
+  return date;
+}
+// 元号（西暦・和暦変換ツールと同じ境界。明治以前は null）
+var ERAS = [
+  { name: '明治', start: new Date(1868, 8, 8) },
+  { name: '大正', start: new Date(1912, 6, 30) },
+  { name: '昭和', start: new Date(1926, 11, 25) },
+  { name: '平成', start: new Date(1989, 0, 8) },
+  { name: '令和', start: new Date(2019, 4, 1) }
+];
+function warekiOf(date) {
+  var d = startOfDay(date);
+  var era = null;
+  for (var i = 0; i < ERAS.length; i++) {
+    if (d.getTime() >= ERAS[i].start.getTime()) era = ERAS[i];
+  }
+  if (!era) return null;
+  var y = d.getFullYear() - era.start.getFullYear() + 1;
+  return { era: era.name, year: y, label: era.name + (y === 1 ? '元年' : y + '年') };
+}
+// 日付 → 曜日などの情報。today は「今日から何日後/前か」の基準。
+function weekdayInfo(H, date, today) {
+  var d = startOfDay(date);
+  var weekday = d.getDay();
+  return {
+    date: d,
+    weekday: weekday,
+    isSaturday: weekday === 6,
+    isSunday: weekday === 0,
+    isWeekend: weekday === 0 || weekday === 6,
+    holidayName: H ? H.holidayName(d) : null,
+    diffFromToday: today ? diffDays(startOfDay(today), d) : null,
+    nthInMonth: Math.ceil(d.getDate() / 7),
+    wareki: warekiOf(d)
+  };
+}
+// その月の指定曜日の日付一覧（4件か5件）
+function weekdayDatesInMonth(year, month, weekday) {
+  var first = new Date(year, month - 1, 1);
+  var offset = (weekday - first.getDay() + 7) % 7;
+  var dates = [];
+  for (var day = 1 + offset; ; day += 7) {
+    var d = new Date(year, month - 1, day);
+    if (d.getMonth() !== month - 1) break;
+    dates.push(d);
+  }
+  return dates;
+}
+// 第○曜日 → 日付。第5が存在しない月は exists=false（date は null）。
+function nthWeekdayDate(H, year, month, weekday, n, today) {
+  var dates = weekdayDatesInMonth(year, month, weekday);
+  var exists = n >= 1 && n <= dates.length;
+  return {
+    year: year,
+    month: month,
+    weekday: weekday,
+    n: n,
+    exists: exists,
+    date: exists ? dates[n - 1] : null,
+    allDates: dates,
+    holidayName: exists && H ? H.holidayName(dates[n - 1]) : null,
+    happyMondayName: happyMondayName(month, weekday, n),
+    diffFromToday: exists && today ? diffDays(startOfDay(today), dates[n - 1]) : null,
+    wareki: exists ? warekiOf(dates[n - 1]) : null
+  };
+}
+// ハッピーマンデーで決まる祝日（月・曜日・第○が一致するときだけ名前を返す）
+function happyMondayName(month, weekday, n) {
+  if (weekday !== 1) return null;
+  if (month === 1 && n === 2) return '成人の日';
+  if (month === 7 && n === 3) return '海の日';
+  if (month === 9 && n === 3) return '敬老の日';
+  if (month === 10 && n === 2) return 'スポーツの日';
+  return null;
+}
+// 月間カレンダー：日曜始まりの週配列。各セルは前後月の日も含む。
+function monthCalendar(H, year, month, highlight, today) {
+  var first = new Date(year, month - 1, 1);
+  var start = new Date(year, month - 1, 1 - first.getDay());
+  var daysInMonth = new Date(year, month, 0).getDate();
+  var weekCount = Math.ceil((first.getDay() + daysInMonth) / 7);
+  var weeks = [];
+  for (var w = 0; w < weekCount; w++) {
+    var week = [];
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + i);
+      week.push({
+        date: d,
+        day: d.getDate(),
+        weekday: d.getDay(),
+        inMonth: d.getMonth() === month - 1,
+        isWeekend: d.getDay() === 0 || d.getDay() === 6,
+        holidayName: H ? H.holidayName(d) : null,
+        isHighlight: !!highlight && diffDays(d, highlight) === 0,
+        isToday: !!today && diffDays(d, today) === 0
+      });
+    }
+    weeks.push(week);
+  }
+  return { year: year, month: month, daysInMonth: daysInMonth, weeks: weeks };
+}
+// URL共有パラメータの解析（テスト可能）
+// ?mode=date&date=YYYY-MM-DD ／ ?mode=nth&y=2026&m=9&n=3&wd=1
+function parseShareParams(search) {
+  var out = {};
+  if (!search) return out;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var eq = parts[i].indexOf('=');
+    if (eq < 0) continue;
+    var key, val;
+    try {
+      key = decodeURIComponent(parts[i].slice(0, eq));
+      val = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, ' '));
+    } catch (e) { continue; }
+    if (key === 'mode' && (val === 'date' || val === 'nth')) out.mode = val;
+    if (key === 'date' && parseISODate(val)) out.date = val;
+    if (key === 'y' && /^\d{4}$/.test(val)) {
+      var y = Number(val);
+      if (y >= 1900 && y <= 2100) out.year = y;
+    }
+    if (key === 'm' && /^\d{1,2}$/.test(val)) {
+      var mo = Number(val);
+      if (mo >= 1 && mo <= 12) out.month = mo;
+    }
+    if (key === 'n' && /^[1-5]$/.test(val)) out.n = Number(val);
+    if (key === 'wd' && /^[0-6]$/.test(val)) out.weekday = Number(val);
+  }
+  return out;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.weekdayInfo = weekdayInfo;
+  window.nthWeekdayDate = nthWeekdayDate;
+  window.weekdayDatesInMonth = weekdayDatesInMonth;
+  window.happyMondayName = happyMondayName;
+  window.monthCalendar = monthCalendar;
+  window.parseShareParams = parseShareParams;
+  window.parseISODate = parseISODate;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    weekdayInfo: weekdayInfo,
+    nthWeekdayDate: nthWeekdayDate,
+    weekdayDatesInMonth: weekdayDatesInMonth,
+    happyMondayName: happyMondayName,
+    monthCalendar: monthCalendar,
+    parseShareParams: parseShareParams,
+    parseISODate: parseISODate,
+    warekiOf: warekiOf,
+    diffDays: diffDays
+  };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDate(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function toISODate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function diffText(diff) {
+    if (diff === 0) return '今日です';
+    return diff > 0 ? '今日から' + diff + '日後' : '今日から' + Math.abs(diff) + '日前';
+  }
+  function dayKindText(info) {
+    if (info.holidayName) return '祝日・休日（' + info.holidayName + '）';
+    if (info.isSaturday) return '土曜日（週末）';
+    if (info.isSunday) return '日曜日（週末）';
+    return '平日';
+  }
+
+  var today = new Date();
+  var params = window.parseShareParams(window.location.search);
+  var mode = params.mode || 'date';
+
+  $('date').value = params.date || toISODate(today);
+  $('nth-year').value = params.year || today.getFullYear();
+  $('nth-month').value = String(params.month || (today.getMonth() + 1));
+  $('nth-n').value = String(params.n || 3);
+  $('nth-weekday').value = String(typeof params.weekday === 'number' ? params.weekday : 1);
+
+  function setResult(label, main, facts, copyTextValue, shareQuery) {
+    $('result').classList.add('show');
+    $('out-label').textContent = label;
+    $('out-main').textContent = main;
+    var html = '';
+    for (var i = 0; i < facts.length; i++) {
+      html += '<tr><th>' + facts[i][0] + '</th><td>' + facts[i][1] + '</td></tr>';
+    }
+    $('out-facts').innerHTML = html;
+    window._copyText = copyTextValue;
+    var shareUrl = window.location.pathname + '?' + shareQuery;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', shareUrl);
+    }
+    window._shareUrl = window.location.origin + shareUrl;
+  }
+
+  function renderCalendar(year, month, highlight) {
+    var cal = window.monthCalendar(window.JPHolidays, year, month, highlight, today);
+    $('cal-title').textContent = year + '年' + month + '月のカレンダー';
+    var cell = 'border:1px solid #eee;padding:6px 2px;text-align:center;vertical-align:top;width:14.28%;';
+    var html = '<table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;"><tr>';
+    for (var i = 0; i < 7; i++) {
+      var headColor = i === 0 ? '#c0392b' : (i === 6 ? '#2471a3' : '#555');
+      html += '<th style="' + cell + 'color:' + headColor + ';">' + WEEKDAYS[i] + '</th>';
+    }
+    html += '</tr>';
+    cal.weeks.forEach(function (week) {
+      html += '<tr>';
+      week.forEach(function (c) {
+        var color = !c.inMonth ? '#bbb'
+          : (c.weekday === 0 || c.holidayName ? '#c0392b' : (c.weekday === 6 ? '#2471a3' : '#222'));
+        var style = cell + 'color:' + color + ';';
+        if (c.isHighlight) style += 'background:#e7f0e7;font-weight:700;outline:2px solid #2f5d3a;outline-offset:-2px;';
+        else if (c.isToday) style += 'background:#fdf6e3;';
+        html += '<td style="' + style + '">' + c.day +
+          (c.holidayName && c.inMonth
+            ? '<div style="font-size:10px;line-height:1.3;">' + c.holidayName + '</div>' : '') +
+          '</td>';
+      });
+      html += '</tr>';
+    });
+    html += '</table>';
+    $('calendar').innerHTML = html;
+  }
+
+  function renderDate() {
+    var date = window.parseISODate($('date').value);
+    if (!date) return;
+    var info = window.weekdayInfo(window.JPHolidays, date, today);
+    var main = WEEKDAYS[info.weekday] + '曜日' +
+      (info.holidayName ? '・' + info.holidayName : '');
+    var facts = [
+      ['日付', fmtDate(info.date)],
+      ['曜日', WEEKDAYS[info.weekday] + '曜日（その月の第' + info.nthInMonth + WEEKDAYS[info.weekday] + '曜日）'],
+      ['区分', dayKindText(info)],
+      ['今日との差', diffText(info.diffFromToday)]
+    ];
+    if (info.wareki) {
+      facts.push(['和暦', info.wareki.label + (info.date.getMonth() + 1) + '月' + info.date.getDate() + '日']);
+    }
+    setResult(
+      fmtDate(info.date) + 'は',
+      main,
+      facts,
+      fmtDate(info.date) + 'は' + main + 'です（' + diffText(info.diffFromToday) + '）。',
+      'mode=date&date=' + toISODate(info.date)
+    );
+    renderCalendar(info.date.getFullYear(), info.date.getMonth() + 1, info.date);
+  }
+
+  function renderNth() {
+    var year = Number($('nth-year').value);
+    var month = Number($('nth-month').value);
+    var n = Number($('nth-n').value);
+    var weekday = Number($('nth-weekday').value);
+    if (!year || year < 1900 || year > 2100 || !month || !n) return;
+    var r = window.nthWeekdayDate(window.JPHolidays, year, month, weekday, n, today);
+    var label = year + '年' + month + '月の第' + n + WEEKDAYS[weekday] + '曜日は';
+    var allText = r.allDates.map(function (d) { return d.getDate() + '日'; }).join('・');
+    var query = 'mode=nth&y=' + year + '&m=' + month + '&n=' + n + '&wd=' + weekday;
+    if (!r.exists) {
+      var msg = year + '年' + month + '月に第' + n + WEEKDAYS[weekday] + '曜日はありません' +
+        '（' + WEEKDAYS[weekday] + '曜日は' + allText + 'の' + r.allDates.length + '回だけです）。';
+      setResult(label, 'ありません', [
+        ['その月の' + WEEKDAYS[weekday] + '曜日', allText + '（全' + r.allDates.length + '回）'],
+        ['最終の' + WEEKDAYS[weekday] + '曜日', fmtDate(r.allDates[r.allDates.length - 1])]
+      ], msg, query);
+      renderCalendar(year, month, null);
+      return;
+    }
+    var info = window.weekdayInfo(window.JPHolidays, r.date, today);
+    var facts = [
+      ['日付', fmtDate(r.date)],
+      ['区分', dayKindText(info)],
+      ['今日との差', diffText(r.diffFromToday)],
+      ['その月の' + WEEKDAYS[weekday] + '曜日', allText + '（全' + r.allDates.length + '回）']
+    ];
+    if (r.happyMondayName) {
+      facts.push(['祝日', r.happyMondayName + '（ハッピーマンデー）']);
+    } else if (r.holidayName) {
+      facts.push(['祝日', r.holidayName]);
+    }
+    if (r.wareki) {
+      facts.push(['和暦', r.wareki.label + month + '月' + r.date.getDate() + '日']);
+    }
+    setResult(
+      label,
+      fmtDate(r.date) + (r.holidayName ? '・' + r.holidayName : ''),
+      facts,
+      label + fmtDate(r.date) +
+        (r.holidayName ? '（' + r.holidayName + '）' : '') +
+        'です（' + diffText(r.diffFromToday) + '）。',
+      query
+    );
+    renderCalendar(year, month, r.date);
+  }
+
+  function render() {
+    if (mode === 'date') renderDate();
+    else renderNth();
+  }
+  function setMode(next) {
+    mode = next;
+    $('mode-date').setAttribute('aria-pressed', String(mode === 'date'));
+    $('mode-nth').setAttribute('aria-pressed', String(mode === 'nth'));
+    $('panel-date').style.display = mode === 'date' ? '' : 'none';
+    $('panel-nth').style.display = mode === 'nth' ? '' : 'none';
+    render();
+  }
+  $('mode-date').addEventListener('click', function () { setMode('date'); });
+  $('mode-nth').addEventListener('click', function () { setMode('nth'); });
+
+  var presets = document.querySelectorAll('.preset');
+  for (var p = 0; p < presets.length; p++) {
+    presets[p].addEventListener('click', function () {
+      var kind = this.getAttribute('data-preset');
+      var d = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      if (kind === 'tomorrow') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+      if (kind === 'newyear') d = new Date(today.getFullYear(), 0, 1);
+      if (kind === 'next-newyear') d = new Date(today.getFullYear() + 1, 0, 1);
+      $('date').value = toISODate(d);
+      render();
+    });
+  }
+
+  var watched = ['date', 'nth-year', 'nth-month', 'nth-n', 'nth-weekday'];
+  for (var w = 0; w < watched.length; w++) {
+    $(watched[w]).addEventListener('input', render);
+    $(watched[w]).addEventListener('change', render);
+  }
+
+  function copyText(text, okMsg) {
+    var done = function () { $('copy-msg').textContent = okMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      $('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  }
+  $('copy').addEventListener('click', function () {
+    if (window._copyText) copyText(window._copyText, 'コピーしました。');
+  });
+  $('share').addEventListener('click', function () {
+    copyText(window._shareUrl || window.location.href, '共有リンクをコピーしました。');
+  });
+  setMode(mode);
+})();
+</script>
+</body>
+</html>
