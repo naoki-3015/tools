@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>週番号計算ツール｜日付からISO週番号（YYYY-Www）と週の期間を逆算</title>
+<meta name="description" content="日付を入れるとISO週番号（例：2026-W52）、その週の月曜〜日曜の期間、ISO週年とその年の総週数（52週／53週）を表示します。ISO週年＋週番号からその週の日付一覧（祝日名つき）への逆算にも対応。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/week-number/">
+<meta property="og:title" content="週番号計算ツール｜日付からISO週番号（YYYY-Www）と週の期間を逆算">
+<meta property="og:description" content="日付からISO週番号と週の月曜〜日曜を判定。週番号から日付一覧への逆算、53週ある年の判定つき。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "週番号計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "2026年12月24日は何週目ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "ISO週番号では2026-W52、つまり2026年の第52週です。その週は2026年12月21日（月）から12月27日（日）までで、2026年は全53週あるため、翌週が2026年の最終週（2026-W53）になります。" } },
+    { "@type": "Question", "name": "ISO週番号の第1週はどう決まりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "ISO 8601の週番号は月曜始まりで、その年の1月4日を含む週が第1週です。言い換えると、1月の最初の木曜日を含む週が第1週になります。そのため第1週の月曜日が前年の12月29〜31日になることもあります。" } },
+    { "@type": "Question", "name": "2027年1月1日が2026-W53になるのはなぜですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "2027年1月1日（金）は、2026年12月28日（月）から2027年1月3日（日）までの週に含まれます。この週の木曜日は2026年12月31日なので、ISO週年は2026年となり、2026年の第53週、つまり2026-W53と表します。暦年とISO週年がずれる典型例です。" } },
+    { "@type": "Question", "name": "2026年は何週ありますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026年は53週あります。第1週（2026-W01）は2025年12月29日（月）から2026年1月4日（日）まで、最終週（2026-W53）は2026年12月28日（月）から2027年1月3日（日）までです。" } },
+    { "@type": "Question", "name": "53週ある年と52週の年は何が違いますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "ISO週年は52週か53週のどちらかです。1月1日が木曜日の年と、うるう年で1月1日が水曜日の年は53週になります。それ以外の年は52週です。例えば2026年は1月1日が木曜日なので53週、2027年は52週です。" } },
+    { "@type": "Question", "name": "週番号からその週の日付を調べられますか？存在しない第53週を指定したらどうなりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "「週番号 → 日付」モードでISO週年と週番号を入れると、その週の月曜から日曜までの日付一覧を祝日名つきで表示します。52週しかない年に第53週を指定した場合は存在しない旨を表示し、その年の最終週を案内します。例えば2027年は52週なので、最終週は2027-W52（2027年12月27日〜2028年1月2日）です。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
+  <div class="tag">小さな便利ツールを、無料で。</div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 週番号計算</nav>
+  <h1>週番号計算ツール</h1>
+  <p class="lead">日付からISO週番号（YYYY-Www形式）と、その週の月曜〜日曜の期間を表示します。ISO週年＋週番号から日付一覧への逆算もできます。</p>
+
+  <section class="card">
+    <div class="switch" role="group" aria-label="計算モード">
+      <button type="button" id="mode-date" aria-pressed="true">日付 → 週番号</button>
+      <button type="button" id="mode-week" aria-pressed="false">週番号 → 日付</button>
+    </div>
+
+    <div id="panel-date">
+      <label for="date">日付</label>
+      <input type="date" id="date">
+      <p class="note">よく使う日付：
+        <button type="button" class="btn preset" data-preset="today">今日</button>
+        <button type="button" class="btn preset" data-preset="this-w01">今年の第1週の月曜</button>
+        <button type="button" class="btn preset" data-preset="next-w01">来年の第1週の月曜</button>
+      </p>
+    </div>
+
+    <div id="panel-week" style="display:none;">
+      <label for="iso-year">ISO週年</label>
+      <input type="number" id="iso-year" step="1" min="1900" max="2100" inputmode="numeric"
+        style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <label for="week">週番号（1〜53）</label>
+      <input type="number" id="week" step="1" min="1" max="53" inputmode="numeric"
+        style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <p class="note">よく使う週：
+        <button type="button" class="btn preset-week" data-preset="current">今週</button>
+        <button type="button" class="btn preset-week" data-preset="this-w01">今年の第1週</button>
+        <button type="button" class="btn preset-week" data-preset="next-w01">来年の第1週</button>
+        <button type="button" class="btn preset-week" data-preset="this-last">今年の最終週</button>
+      </p>
+      <p class="note">例えばISO週年「2026」・週番号「52」と入れると、2026-W52の月曜〜日曜を表示します。</p>
+    </div>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div id="out-label" class="note"></div>
+    <div class="big" id="out-main" style="font-size:32px;">—</div>
+    <table class="facts" id="out-facts"></table>
+    <button class="btn" type="button" id="copy">結果をコピー</button>
+    <button class="btn" type="button" id="share">共有リンクをコピー</button>
+    <span id="copy-msg" class="note"></span>
+  </section>
+
+  <section class="card">
+    <h2 id="week-days-title">その週の日付一覧</h2>
+    <div id="week-days"></div>
+    <p class="note">祝日・振替休日・国民の休日には祝日名を表示します。</p>
+  </section>
+
+  <section class="card">
+    <h2>ISO週番号の決まり</h2>
+    <p>ISO週番号（ISO 8601）は、1年を月曜始まりの週に区切り、「第何週」と数える方法です。製造業の生産週、物流・納期、海外との週次レポートなどで広く使われ、「2026-W52」のようにISO週年と週番号を組み合わせて表します。日本のカレンダーでよく見る日曜始まりの数え方とは別物です。</p>
+    <p>第1週の決まりは「その年の1月4日を含む週」です。同じことですが、「1月の最初の木曜日を含む週」とも言えます。この決まりのため、第1週の月曜日が前年の12月29〜31日になることがあり、逆に12月29〜31日が翌年の第1週に入ることもあります。週の所属する年（ISO週年）は、その週の木曜日が属する暦年で決まります。</p>
+    <p>暦年とのずれに注意が必要です。例えば2027年1月1日（金）は暦年では2027年ですが、週としては2026年12月28日（月）〜2027年1月3日（日）の週に含まれ、ISO週年は2026年、つまり2026-W53です。また、ISO週年は52週か53週のどちらかで、1月1日が木曜日の年とうるう年で1月1日が水曜日の年だけが53週になります。2026年は1月1日が木曜日なので53週、2027年は52週です。</p>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <ul class="tool-list">
+      <li><a href="../weekday/"><span class="t">曜日計算ツール</span></a><span class="badge">公開中</span><div class="d">日付から曜日・祝日名・和暦を判定し、「第3月曜日は何日？」の逆算と月間カレンダーも表示します。</div></li>
+      <li><a href="../fiscal-year/"><span class="t">年度・四半期計算ツール</span></a><span class="badge">公開中</span><div class="d">日付から年度・四半期・上半期／下半期を判定し、年度末までの残り日数と経過率、四半期一覧を表示します。決算月の切替つき。</div></li>
+      <li><a href="../business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。支払サイト計算つき。</div></li>
+      <li><a href="../holidays/"><span class="t">祝日一覧・次の祝日カウンター</span></a><span class="badge">公開中</span><div class="d">次の祝日まであと何日か、その年の祝日・振替休日と3連休以上を一覧表示します。</div></li>
+    </ul>
+  </section>
+
+  <section class="faq card">
+    <h2>よくある質問</h2>
+    <p><strong>2026年12月24日は何週目ですか？</strong><br>ISO週番号では2026-W52、つまり2026年の第52週です。その週は2026年12月21日（月）から12月27日（日）までで、2026年は全53週あるため、翌週が2026年の最終週（2026-W53）になります。</p>
+    <p><strong>ISO週番号の第1週はどう決まりますか？</strong><br>ISO 8601の週番号は月曜始まりで、その年の1月4日を含む週が第1週です。言い換えると、1月の最初の木曜日を含む週が第1週になります。そのため第1週の月曜日が前年の12月29〜31日になることもあります。</p>
+    <p><strong>2027年1月1日が2026-W53になるのはなぜですか？</strong><br>2027年1月1日（金）は、2026年12月28日（月）から2027年1月3日（日）までの週に含まれます。この週の木曜日は2026年12月31日なので、ISO週年は2026年となり、2026年の第53週、つまり2026-W53と表します。暦年とISO週年がずれる典型例です。</p>
+    <p><strong>2026年は何週ありますか？</strong><br>2026年は53週あります。第1週（2026-W01）は2025年12月29日（月）から2026年1月4日（日）まで、最終週（2026-W53）は2026年12月28日（月）から2027年1月3日（日）までです。</p>
+    <p><strong>53週ある年と52週の年は何が違いますか？</strong><br>ISO週年は52週か53週のどちらかです。1月1日が木曜日の年と、うるう年で1月1日が水曜日の年は53週になります。それ以外の年は52週です。例えば2026年は1月1日が木曜日なので53週、2027年は52週です。</p>
+    <p><strong>週番号からその週の日付を調べられますか？存在しない第53週を指定したらどうなりますか？</strong><br>「週番号 → 日付」モードでISO週年と週番号を入れると、その週の月曜から日曜までの日付一覧を祝日名つきで表示します。52週しかない年に第53週を指定した場合は存在しない旨を表示し、その年の最終週を案内します。例えば2027年は52週なので、最終週は2027-W52（2027年12月27日〜2028年1月2日）です。</p>
+  </section>
+</main>
+<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<script src="../../assets/jp-holidays.js"></script>
+<script>
+// PURE-START
+// 純粋計算：ISO週番号（ISO 8601、テスト可能）
+// H は jp-holidays.js のAPI（holidayName を持つオブジェクト）。null なら祝日判定なし。
+// 日付はすべてローカル日付の0時として扱い、日数差はUTC換算で数える。
+// 定義：週は月曜始まり。その年の1月4日を含む週が第1週。
+//       ISO週年は、その週の木曜日が属する暦年。
+function startOfDay(d) {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+function diffDays(from, to) {
+  var a = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+  var b = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
+  return Math.round((b - a) / 86400000);
+}
+function addDays(date, n) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
+}
+function parseISODate(text) {
+  if (typeof text !== 'string') return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!m) return null;
+  var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  var date = new Date(y, mo - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d) return null;
+  return date;
+}
+// ISO曜日：月=1 … 日=7
+function isoWeekday(date) {
+  var wd = date.getDay();
+  return wd === 0 ? 7 : wd;
+}
+function mondayOfWeek(date) {
+  var d = startOfDay(date);
+  return addDays(d, -(isoWeekday(d) - 1));
+}
+// そのISO週年の第1週の月曜日（1月4日を含む週の月曜日）
+function mondayOfIsoWeek1(isoYear) {
+  return mondayOfWeek(new Date(isoYear, 0, 4));
+}
+// そのISO週年の総週数（52 または 53）
+function weeksInIsoYear(isoYear) {
+  return diffDays(mondayOfIsoWeek1(isoYear), mondayOfIsoWeek1(isoYear + 1)) / 7;
+}
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function weekLabel(isoYear, week) {
+  return isoYear + '-W' + pad2(week);
+}
+function dayKind(H, date) {
+  var weekday = date.getDay();
+  return {
+    weekday: weekday,
+    isoWeekday: isoWeekday(date),
+    isSaturday: weekday === 6,
+    isSunday: weekday === 0,
+    isWeekend: weekday === 0 || weekday === 6,
+    holidayName: H ? H.holidayName(date) : null
+  };
+}
+// 月曜日から始まる7日分の一覧（祝日名つき）
+function weekDaysOf(H, monday) {
+  var days = [];
+  for (var i = 0; i < 7; i++) {
+    var date = addDays(monday, i);
+    days.push({ date: date, kind: dayKind(H, date) });
+  }
+  return days;
+}
+// モード1：日付 → ISO週番号・期間・ISO週年・総週数
+function isoWeekInfo(H, date) {
+  var d = startOfDay(date);
+  var monday = mondayOfWeek(d);
+  var thursday = addDays(monday, 3);
+  var isoYear = thursday.getFullYear();
+  var week = Math.floor(diffDays(mondayOfIsoWeek1(isoYear), monday) / 7) + 1;
+  var totalWeeks = weeksInIsoYear(isoYear);
+  var sunday = addDays(monday, 6);
+  return {
+    date: d,
+    calendarYear: d.getFullYear(),
+    isoYear: isoYear,
+    week: week,
+    label: weekLabel(isoYear, week),
+    isoWeekday: isoWeekday(d),
+    monday: monday,
+    sunday: sunday,
+    totalWeeks: totalWeeks,
+    remainingWeeks: totalWeeks - week,
+    isFirstWeek: week === 1,
+    isLastWeek: week === totalWeeks,
+    yearDiffers: isoYear !== d.getFullYear(),
+    days: weekDaysOf(H, monday)
+  };
+}
+// モード2：ISO週年＋週番号 → その週の月曜〜日曜。存在しない週は ok:false。
+function isoWeekDates(H, isoYear, week) {
+  var totalWeeks = weeksInIsoYear(isoYear);
+  if (typeof week !== 'number' || Math.floor(week) !== week || week < 1 || week > totalWeeks) {
+    var lastMonday = addDays(mondayOfIsoWeek1(isoYear), (totalWeeks - 1) * 7);
+    return {
+      ok: false,
+      isoYear: isoYear,
+      week: week,
+      totalWeeks: totalWeeks,
+      lastWeek: totalWeeks,
+      lastLabel: weekLabel(isoYear, totalWeeks),
+      lastMonday: lastMonday,
+      lastSunday: addDays(lastMonday, 6),
+      days: weekDaysOf(H, lastMonday)
+    };
+  }
+  var monday = addDays(mondayOfIsoWeek1(isoYear), (week - 1) * 7);
+  var sunday = addDays(monday, 6);
+  return {
+    ok: true,
+    isoYear: isoYear,
+    week: week,
+    label: weekLabel(isoYear, week),
+    monday: monday,
+    sunday: sunday,
+    totalWeeks: totalWeeks,
+    remainingWeeks: totalWeeks - week,
+    isFirstWeek: week === 1,
+    isLastWeek: week === totalWeeks,
+    days: weekDaysOf(H, monday)
+  };
+}
+// URL共有パラメータの解析（テスト可能）
+// ?mode=date&date=YYYY-MM-DD ／ ?mode=week&y=2026&w=52
+function parseShareParams(search) {
+  var out = {};
+  if (!search) return out;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var eq = parts[i].indexOf('=');
+    if (eq < 0) continue;
+    var key, val;
+    try {
+      key = decodeURIComponent(parts[i].slice(0, eq));
+      val = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, ' '));
+    } catch (e) { continue; }
+    if (key === 'mode' && (val === 'date' || val === 'week')) out.mode = val;
+    if (key === 'date' && parseISODate(val)) out.date = val;
+    if (key === 'y' && /^\d{4}$/.test(val)) {
+      var y = Number(val);
+      if (y >= 1900 && y <= 2100) out.isoYear = y;
+    }
+    if (key === 'w' && /^\d{1,2}$/.test(val)) {
+      var w = Number(val);
+      if (w >= 1 && w <= 53) out.week = w;
+    }
+  }
+  return out;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.isoWeekInfo = isoWeekInfo;
+  window.isoWeekDates = isoWeekDates;
+  window.weeksInIsoYear = weeksInIsoYear;
+  window.mondayOfIsoWeek1 = mondayOfIsoWeek1;
+  window.mondayOfWeek = mondayOfWeek;
+  window.parseShareParams = parseShareParams;
+  window.parseISODate = parseISODate;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    isoWeekInfo: isoWeekInfo,
+    isoWeekDates: isoWeekDates,
+    weeksInIsoYear: weeksInIsoYear,
+    mondayOfIsoWeek1: mondayOfIsoWeek1,
+    mondayOfWeek: mondayOfWeek,
+    isoWeekday: isoWeekday,
+    weekLabel: weekLabel,
+    parseShareParams: parseShareParams,
+    parseISODate: parseISODate,
+    diffDays: diffDays
+  };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDate(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function fmtShort(d) {
+    return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + '（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function toISODate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function sameDay(a, b) {
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() &&
+      a.getDate() === b.getDate();
+  }
+
+  var today = new Date();
+  var params = window.parseShareParams(window.location.search);
+  var mode = params.mode || 'date';
+  var todayInfo = window.isoWeekInfo(window.JPHolidays, today);
+
+  $('date').value = params.date || toISODate(today);
+  $('iso-year').value = params.isoYear || todayInfo.isoYear;
+  $('week').value = params.week || todayInfo.week;
+
+  function setResult(label, main, facts, copyTextValue, shareQuery) {
+    $('result').classList.add('show');
+    $('out-label').textContent = label;
+    $('out-main').textContent = main;
+    var html = '';
+    for (var i = 0; i < facts.length; i++) {
+      html += '<tr><th>' + facts[i][0] + '</th><td>' + facts[i][1] + '</td></tr>';
+    }
+    $('out-facts').innerHTML = html;
+    window._copyText = copyTextValue;
+    var shareUrl = window.location.pathname + '?' + shareQuery;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', shareUrl);
+    }
+    window._shareUrl = window.location.origin + shareUrl;
+  }
+
+  function renderWeekDays(title, days, highlight) {
+    $('week-days-title').textContent = title;
+    var cell = 'border-bottom:1px solid #eee;padding:8px 4px;text-align:left;vertical-align:top;';
+    var html = '<table style="width:100%;border-collapse:collapse;font-size:15px;">' +
+      '<tr><th style="' + cell + 'color:#555;">日付</th>' +
+      '<th style="' + cell + 'color:#555;">曜日</th>' +
+      '<th style="' + cell + 'color:#555;">区分</th></tr>';
+    days.forEach(function (day) {
+      var kind = day.kind.holidayName ? '祝日・休日（' + day.kind.holidayName + '）'
+        : day.kind.isSaturday ? '土曜日'
+        : day.kind.isSunday ? '日曜日' : '平日';
+      var mark = '';
+      if (highlight && sameDay(day.date, highlight)) mark = ' ← 対象日';
+      if (sameDay(day.date, today)) mark += '（今日）';
+      var bold = mark ? 'font-weight:700;' : '';
+      html += '<tr><td style="' + cell + bold + '">' + fmtShort(day.date) + mark + '</td>' +
+        '<td style="' + cell + bold + '">' + WEEKDAYS[day.date.getDay()] + '曜日</td>' +
+        '<td style="' + cell + '">' + kind + '</td></tr>';
+    });
+    html += '</table>';
+    $('week-days').innerHTML = html;
+  }
+
+  function renderDate() {
+    var date = window.parseISODate($('date').value);
+    if (!date) return;
+    var info = window.isoWeekInfo(window.JPHolidays, date);
+    var yearNote = info.yearDiffers
+      ? info.isoYear + '年（暦年は' + info.calendarYear + '年ですが、ISO週年は' + info.isoYear + '年です）'
+      : info.isoYear + '年（暦年と同じ）';
+    var position = info.isLastWeek
+      ? '第' + info.week + '週／全' + info.totalWeeks + '週（この年の最終週です）'
+      : '第' + info.week + '週／全' + info.totalWeeks + '週（年始から' + info.week +
+        '週目、残り' + info.remainingWeeks + '週）';
+    var facts = [
+      ['日付', fmtDate(info.date)],
+      ['ISO週番号', info.label + '（' + info.isoYear + '年の第' + info.week + '週）'],
+      ['その週の期間', fmtDate(info.monday) + '〜' + fmtDate(info.sunday)],
+      ['ISO週年', yearNote],
+      ['年始からの経過週', position],
+      ['その年の総週数', info.isoYear + '年は全' + info.totalWeeks + '週']
+    ];
+    setResult(
+      fmtDate(info.date) + 'は',
+      info.label + '（第' + info.week + '週）',
+      facts,
+      fmtDate(info.date) + 'はISO週番号' + info.label + '（' + info.isoYear + '年の第' +
+        info.week + '週／全' + info.totalWeeks + '週）です。その週は' +
+        fmtDate(info.monday) + '〜' + fmtDate(info.sunday) + 'です。',
+      'mode=date&date=' + toISODate(info.date)
+    );
+    renderWeekDays(info.label + 'の日付一覧', info.days, info.date);
+  }
+
+  function renderWeek() {
+    var isoYear = Number($('iso-year').value);
+    var week = Number($('week').value);
+    if (!isoYear || isoYear < 1900 || isoYear > 2100 || !week) return;
+    var info = window.isoWeekDates(window.JPHolidays, isoYear, week);
+    if (!info.ok) {
+      var facts = [
+        ['指定', isoYear + '年の第' + week + '週'],
+        ['その年の総週数', isoYear + '年は全' + info.totalWeeks + '週'],
+        ['最終週の案内', '最終週は' + info.lastLabel + '（' + fmtDate(info.lastMonday) +
+          '〜' + fmtDate(info.lastSunday) + '）です']
+      ];
+      setResult(
+        isoYear + '年の第' + week + '週は',
+        '存在しません（全' + info.totalWeeks + '週）',
+        facts,
+        isoYear + '年は全' + info.totalWeeks + '週のため、第' + week + '週は存在しません。' +
+          '最終週は' + info.lastLabel + '（' + fmtDate(info.lastMonday) + '〜' +
+          fmtDate(info.lastSunday) + '）です。',
+        'mode=week&y=' + isoYear + '&w=' + week
+      );
+      renderWeekDays('最終週 ' + info.lastLabel + ' の日付一覧', info.days, null);
+      return;
+    }
+    var facts2 = [
+      ['ISO週番号', info.label + '（' + isoYear + '年の第' + week + '週）'],
+      ['その週の期間', fmtDate(info.monday) + '〜' + fmtDate(info.sunday)],
+      ['その年の総週数', isoYear + '年は全' + info.totalWeeks + '週'],
+      ['年始からの経過週', info.isLastWeek
+        ? '第' + week + '週／全' + info.totalWeeks + '週（この年の最終週です）'
+        : '第' + week + '週／全' + info.totalWeeks + '週（残り' + info.remainingWeeks + '週）']
+    ];
+    setResult(
+      info.label + '（' + isoYear + '年の第' + week + '週）は',
+      fmtShort(info.monday) + '〜' + fmtShort(info.sunday),
+      facts2,
+      info.label + '（' + isoYear + '年の第' + week + '週／全' + info.totalWeeks + '週）は' +
+        fmtDate(info.monday) + '〜' + fmtDate(info.sunday) + 'です。',
+      'mode=week&y=' + isoYear + '&w=' + week
+    );
+    renderWeekDays(info.label + 'の日付一覧', info.days, null);
+  }
+
+  function render() {
+    if (mode === 'date') renderDate();
+    else renderWeek();
+  }
+  function setMode(next) {
+    mode = next;
+    $('mode-date').setAttribute('aria-pressed', String(mode === 'date'));
+    $('mode-week').setAttribute('aria-pressed', String(mode === 'week'));
+    $('panel-date').style.display = mode === 'date' ? '' : 'none';
+    $('panel-week').style.display = mode === 'week' ? '' : 'none';
+    render();
+  }
+  $('mode-date').addEventListener('click', function () { setMode('date'); });
+  $('mode-week').addEventListener('click', function () { setMode('week'); });
+
+  var presets = document.querySelectorAll('.preset');
+  for (var p = 0; p < presets.length; p++) {
+    presets[p].addEventListener('click', function () {
+      var kind = this.getAttribute('data-preset');
+      var d = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      if (kind === 'this-w01') d = window.mondayOfIsoWeek1(today.getFullYear());
+      if (kind === 'next-w01') d = window.mondayOfIsoWeek1(today.getFullYear() + 1);
+      $('date').value = toISODate(d);
+      render();
+    });
+  }
+  var weekPresets = document.querySelectorAll('.preset-week');
+  for (var q = 0; q < weekPresets.length; q++) {
+    weekPresets[q].addEventListener('click', function () {
+      var kind = this.getAttribute('data-preset');
+      var y = today.getFullYear(), w = 1;
+      if (kind === 'current') { y = todayInfo.isoYear; w = todayInfo.week; }
+      if (kind === 'this-w01') { y = today.getFullYear(); w = 1; }
+      if (kind === 'next-w01') { y = today.getFullYear() + 1; w = 1; }
+      if (kind === 'this-last') { y = today.getFullYear(); w = window.weeksInIsoYear(y); }
+      $('iso-year').value = y;
+      $('week').value = w;
+      render();
+    });
+  }
+
+  var watched = ['date', 'iso-year', 'week'];
+  for (var w2 = 0; w2 < watched.length; w2++) {
+    $(watched[w2]).addEventListener('input', render);
+    $(watched[w2]).addEventListener('change', render);
+  }
+
+  function copyText(text, okMsg) {
+    var done = function () { $('copy-msg').textContent = okMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      $('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  }
+  $('copy').addEventListener('click', function () {
+    if (window._copyText) copyText(window._copyText, 'コピーしました。');
+  });
+  $('share').addEventListener('click', function () {
+    copyText(window._shareUrl || window.location.href, '共有リンクをコピーしました。');
+  });
+  setMode(mode);
+})();
+</script>
+</body>
+</html>
