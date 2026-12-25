@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月末・月初計算ツール｜その月の月末日・月初日と○ヶ月後の月末（支払日）を計算</title>
+<meta name="description" content="日付を入れるとその月の月初日・月末日（曜日つき）、月の日数、月末まであと何日かを表示します。月末が土日祝なら直前・直後の平日も判定。1年分の月初・月末一覧と、「翌月末払い」のような○ヶ月後の月末日の計算にも対応。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/month-end/">
+<meta property="og:title" content="月末・月初計算ツール｜その月の月末日・月初日と○ヶ月後の月末（支払日）を計算">
+<meta property="og:description" content="日付から月初日・月末日・月の日数・月末までの残り日数を判定。土日祝の平日調整、1年分の一覧、○ヶ月後の月末日（支払日）計算つき。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "月末・月初計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "2026年12月の月初と月末は何日で、何曜日ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026年12月は31日まであり、月初日は12月1日（火）、月末日は12月31日（木）です。例えば12月25日は月初から25日目で、月末まであと6日です。" } },
+    { "@type": "Question", "name": "2月は何日までありますか？うるう年はどう決まりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "2月は通常28日までで、うるう年だけ29日まであります。うるう年は「4で割り切れる年」ですが、100で割り切れる年は例外で平年、ただし400で割り切れる年はうるう年です。例えば2024年はうるう年で2月29日まで、2026年は平年で2月28日まで、2100年は平年で2月28日まで、2000年はうるう年で2月29日まであります。" } },
+    { "@type": "Question", "name": "月末日が土日祝だったら、支払日はどうなりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "契約や会社のルール次第で、直前の平日に前倒しする場合と、直後の平日（翌営業日）に繰り延べる場合があります。このツールでは両方を表示します。例えば2027年1月31日は日曜日なので、直前の平日は1月29日（金）、直後の平日は2月1日（月）です。なお12月31日や1月2日・3日のような年末年始休業は祝日ではないため、平日判定には含まれません。" } },
+    { "@type": "Question", "name": "「翌月末払い」の支払日を調べられますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "「○ヶ月後の月末」モードで基準日と月数を入れると、その月数の月末日を表示します。例えば2026年12月分の翌月末払いなら、基準日を2026年12月の日付、月数を「1」にすると、支払日は2027年1月31日（日）で、土日祝調整として直前の平日2027年1月29日（金）も併記します。" } },
+    { "@type": "Question", "name": "1年分の月初・月末をまとめて見られますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "「年 → 12ヶ月一覧」モードで年を入れると、1月から12月までの月初日・月末日を曜日と日数つきで一覧表示します。年間日数も表示し、例えば2027年は365日、うるう年の2028年は366日です。" } },
+    { "@type": "Question", "name": "30日までの月と31日までの月はどう見分けますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "30日までの月は4月・6月・9月・11月の4つで、2月は28日（うるう年は29日）まで、それ以外の1月・3月・5月・7月・8月・10月・12月は31日まであります。「西向く侍（にしむくさむらい）」＝2・4・6・9・11月が31日までない月、という覚え方があります。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
+  <div class="tag">小さな便利ツールを、無料で。</div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 月末・月初計算</nav>
+  <h1>月末・月初計算ツール</h1>
+  <p class="lead">日付からその月の月初日・月末日と月の日数、月末までの残り日数を表示します。1年分の一覧と、「翌月末払い」のような○ヶ月後の月末日も計算できます。</p>
+
+  <section class="card">
+    <div class="switch" role="group" aria-label="計算モード">
+      <button type="button" id="mode-date" aria-pressed="true">日付 → 月初・月末</button>
+      <button type="button" id="mode-year" aria-pressed="false">年 → 12ヶ月一覧</button>
+      <button type="button" id="mode-pay" aria-pressed="false">○ヶ月後の月末</button>
+    </div>
+
+    <div id="panel-date">
+      <label for="date">日付</label>
+      <input type="date" id="date">
+      <p class="note">よく使う日付：
+        <button type="button" class="btn preset" data-preset="today">今日</button>
+        <button type="button" class="btn preset" data-preset="this-start">今月の月初</button>
+        <button type="button" class="btn preset" data-preset="this-end">今月の月末</button>
+        <button type="button" class="btn preset" data-preset="next-end">来月の月末</button>
+      </p>
+    </div>
+
+    <div id="panel-year" style="display:none;">
+      <label for="year">年</label>
+      <input type="number" id="year" step="1" min="1900" max="2100" inputmode="numeric"
+        style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <p class="note">よく使う年：
+        <button type="button" class="btn preset-year" data-preset="this">今年</button>
+        <button type="button" class="btn preset-year" data-preset="next">来年</button>
+        <button type="button" class="btn preset-year" data-preset="leap">次のうるう年</button>
+      </p>
+      <p class="note">その年の1月〜12月の月初日・月末日を、曜日と日数つきで一覧表示します。</p>
+    </div>
+
+    <div id="panel-pay" style="display:none;">
+      <label for="base-date">基準日（締日など）</label>
+      <input type="date" id="base-date">
+      <label for="months">何ヶ月後の月末か（0＝当月末、1＝翌月末、マイナスは○ヶ月前）</label>
+      <input type="number" id="months" step="1" min="-120" max="120" inputmode="numeric"
+        style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <p class="note">よく使う月数：
+        <button type="button" class="btn preset-pay" data-months="0">当月末払い</button>
+        <button type="button" class="btn preset-pay" data-months="1">翌月末払い</button>
+        <button type="button" class="btn preset-pay" data-months="2">翌々月末払い</button>
+        <button type="button" class="btn preset-pay" data-months="3">3ヶ月後の月末</button>
+      </p>
+      <p class="note">例えば12月分の請求を翌月末に払う場合は、基準日に12月の日付、月数に「1」を入れます。</p>
+    </div>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div id="out-label" class="note"></div>
+    <div class="big" id="out-main" style="font-size:32px;">—</div>
+    <table class="facts" id="out-facts"></table>
+    <button class="btn" type="button" id="copy">結果をコピー</button>
+    <button class="btn" type="button" id="share">共有リンクをコピー</button>
+    <span id="copy-msg" class="note"></span>
+  </section>
+
+  <section class="card">
+    <h2 id="table-title">月初・月末一覧</h2>
+    <div id="month-table"></div>
+    <p class="note">月末日が土日祝の月は、直前の平日を併記します。年末年始休業（12月29日〜1月3日など）は祝日ではないため、平日判定には含みません。</p>
+  </section>
+
+  <section class="card">
+    <h2>月末・月初の決まりと使いどころ</h2>
+    <p>月の日数は月ごとに決まっていて、31日までの月（1・3・5・7・8・10・12月）、30日までの月（4・6・9・11月）、そして2月だけが28日（うるう年は29日）までです。「西向く侍（にしむくさむらい）」＝2・4・6・9・11月が31日までない月、と覚えるのが定番です。うるう年は「4で割り切れる年」が原則で、100で割り切れる年は平年、400で割り切れる年はうるう年という例外があります。そのため2100年は平年で2月は28日まで、2000年はうるう年で2月29日までありました。</p>
+    <p>月末日は、請求の締日・支払日、家賃やサブスクの引き落とし、月次レポートの区切りなど、生活と仕事のあちこちで基準になります。とくに「月末締め翌月末払い」のような支払サイトでは、基準月から何ヶ月後の月末かで支払日が決まるため、このツールの「○ヶ月後の月末」モードでそのまま調べられます。</p>
+    <p>月末日が土曜・日曜・祝日にあたる場合の扱いは、契約や会社のルールで決まります。直前の平日に前倒しする会社もあれば、直後の平日（翌営業日）に繰り延べる会社もあります。このツールでは両方を表示するので、契約書や請求書の条件と照らして選んでください。なお、12月31日や1月2日・3日のような年末年始休業は国民の祝日ではないため、ここでの平日判定には含まれません。年末年始の支払いは、取引先の休業日もあわせて確認してください。</p>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <ul class="tool-list">
+      <li><a href="../add-months/"><span class="t">○ヶ月後・○年前計算ツール</span></a><span class="badge">公開中</span><div class="d">○ヶ月後・○ヶ月前・○年後の日付と曜日を計算します。月末日の繰り下げも表示します。</div></li>
+      <li><a href="../business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。支払サイト計算つき。</div></li>
+      <li><a href="../fiscal-year/"><span class="t">年度・四半期計算ツール</span></a><span class="badge">公開中</span><div class="d">日付から年度・四半期・上半期／下半期を判定し、年度末までの残り日数と経過率、四半期一覧を表示します。決算月の切替つき。</div></li>
+      <li><a href="../holidays/"><span class="t">祝日一覧・次の祝日カウンター</span></a><span class="badge">公開中</span><div class="d">次の祝日まであと何日か、その年の祝日・振替休日と3連休以上を一覧表示します。</div></li>
+    </ul>
+  </section>
+
+  <section class="faq card">
+    <h2>よくある質問</h2>
+    <p><strong>2026年12月の月初と月末は何日で、何曜日ですか？</strong><br>2026年12月は31日まであり、月初日は12月1日（火）、月末日は12月31日（木）です。例えば12月25日は月初から25日目で、月末まであと6日です。</p>
+    <p><strong>2月は何日までありますか？うるう年はどう決まりますか？</strong><br>2月は通常28日までで、うるう年だけ29日まであります。うるう年は「4で割り切れる年」ですが、100で割り切れる年は例外で平年、ただし400で割り切れる年はうるう年です。例えば2024年はうるう年で2月29日まで、2026年は平年で2月28日まで、2100年は平年で2月28日まで、2000年はうるう年で2月29日まであります。</p>
+    <p><strong>月末日が土日祝だったら、支払日はどうなりますか？</strong><br>契約や会社のルール次第で、直前の平日に前倒しする場合と、直後の平日（翌営業日）に繰り延べる場合があります。このツールでは両方を表示します。例えば2027年1月31日は日曜日なので、直前の平日は1月29日（金）、直後の平日は2月1日（月）です。なお12月31日や1月2日・3日のような年末年始休業は祝日ではないため、平日判定には含まれません。</p>
+    <p><strong>「翌月末払い」の支払日を調べられますか？</strong><br>「○ヶ月後の月末」モードで基準日と月数を入れると、その月数の月末日を表示します。例えば2026年12月分の翌月末払いなら、基準日を2026年12月の日付、月数を「1」にすると、支払日は2027年1月31日（日）で、土日祝調整として直前の平日2027年1月29日（金）も併記します。</p>
+    <p><strong>1年分の月初・月末をまとめて見られますか？</strong><br>「年 → 12ヶ月一覧」モードで年を入れると、1月から12月までの月初日・月末日を曜日と日数つきで一覧表示します。年間日数も表示し、例えば2027年は365日、うるう年の2028年は366日です。</p>
+    <p><strong>30日までの月と31日までの月はどう見分けますか？</strong><br>30日までの月は4月・6月・9月・11月の4つで、2月は28日（うるう年は29日）まで、それ以外の1月・3月・5月・7月・8月・10月・12月は31日まであります。「西向く侍（にしむくさむらい）」＝2・4・6・9・11月が31日までない月、という覚え方があります。</p>
+  </section>
+</main>
+<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<script src="../../assets/jp-holidays.js"></script>
+<script>
+// PURE-START
+// 純粋計算：月末・月初（テスト可能）
+// H は jp-holidays.js のAPI（holidayName を持つオブジェクト）。null なら祝日判定なし。
+// 日付はすべてローカル日付の0時として扱い、日数差はUTC換算で数える。
+// 平日＝土曜・日曜・祝日（振替休日・国民の休日を含む）のいずれでもない日。
+// 年末年始休業は祝日ではないため平日に含める。
+function startOfDay(d) {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+function diffDays(from, to) {
+  var a = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+  var b = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
+  return Math.round((b - a) / 86400000);
+}
+function addDays(date, n) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
+}
+function parseISODate(text) {
+  if (typeof text !== 'string') return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!m) return null;
+  var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  var date = new Date(y, mo - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d) return null;
+  return date;
+}
+// うるう年：4で割り切れる年。ただし100で割り切れる年は平年、400で割り切れる年はうるう年。
+function isLeapYear(year) {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+// その月の日数（month は1〜12）
+function daysInMonth(year, month) {
+  return new Date(year, month, 0).getDate();
+}
+function monthStart(year, month) {
+  return new Date(year, month - 1, 1);
+}
+function monthEnd(year, month) {
+  return new Date(year, month - 1, daysInMonth(year, month));
+}
+function dayKind(H, date) {
+  var weekday = date.getDay();
+  return {
+    weekday: weekday,
+    isSaturday: weekday === 6,
+    isSunday: weekday === 0,
+    isWeekend: weekday === 0 || weekday === 6,
+    holidayName: H ? H.holidayName(date) : null
+  };
+}
+function isBusinessDay(H, date) {
+  var kind = dayKind(H, date);
+  return !kind.isWeekend && !kind.holidayName;
+}
+// 直前の平日（その日自身が平日ならその日）
+function prevBusinessDay(H, date) {
+  var d = startOfDay(date);
+  while (!isBusinessDay(H, d)) d = addDays(d, -1);
+  return d;
+}
+// 直後の平日（その日自身が平日ならその日）
+function nextBusinessDay(H, date) {
+  var d = startOfDay(date);
+  while (!isBusinessDay(H, d)) d = addDays(d, 1);
+  return d;
+}
+// 1ヶ月分の情報（月初・月末・日数・月末の平日調整）
+function monthRow(H, year, month) {
+  var start = monthStart(year, month);
+  var end = monthEnd(year, month);
+  var endKind = dayKind(H, end);
+  var endIsBusiness = !endKind.isWeekend && !endKind.holidayName;
+  return {
+    year: year,
+    month: month,
+    start: start,
+    end: end,
+    days: daysInMonth(year, month),
+    startKind: dayKind(H, start),
+    endKind: endKind,
+    endIsBusinessDay: endIsBusiness,
+    // 月末が土日祝のときだけ、直前／直後の平日を持つ（平日なら null）
+    prevBusinessDay: endIsBusiness ? null : prevBusinessDay(H, end),
+    nextBusinessDay: endIsBusiness ? null : nextBusinessDay(H, end)
+  };
+}
+// モード1：日付 → その月の月初・月末・日数・残り日数
+function monthInfo(H, date) {
+  var d = startOfDay(date);
+  var row = monthRow(H, d.getFullYear(), d.getMonth() + 1);
+  row.date = d;
+  row.dayOfMonth = d.getDate();
+  row.remainingDays = diffDays(d, row.end);
+  row.isFirstDay = d.getDate() === 1;
+  row.isLastDay = d.getDate() === row.days;
+  row.isLeapYear = isLeapYear(row.year);
+  return row;
+}
+// モード2：年 → 12ヶ月分の月初・月末一覧と年間日数
+function yearMonths(H, year) {
+  var months = [];
+  var totalDays = 0;
+  for (var m = 1; m <= 12; m++) {
+    var row = monthRow(H, year, m);
+    months.push(row);
+    totalDays += row.days;
+  }
+  return {
+    year: year,
+    isLeapYear: isLeapYear(year),
+    totalDays: totalDays,
+    months: months
+  };
+}
+// モード3：基準日＋○ヶ月後の月末日（支払日向け）。months は整数（負も可）。
+function monthEndAfter(H, date, months) {
+  var d = startOfDay(date);
+  var total = d.getFullYear() * 12 + d.getMonth() + months;
+  var year = Math.floor(total / 12);
+  var month = total - year * 12 + 1;
+  var row = monthRow(H, year, month);
+  row.baseDate = d;
+  row.months = months;
+  row.baseYear = d.getFullYear();
+  row.baseMonth = d.getMonth() + 1;
+  row.daysFromBase = diffDays(d, row.end);
+  return row;
+}
+// URL共有パラメータの解析（テスト可能）
+// ?mode=date&date=YYYY-MM-DD ／ ?mode=year&y=2027 ／ ?mode=pay&date=YYYY-MM-DD&months=1
+function parseShareParams(search) {
+  var out = {};
+  if (!search) return out;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var eq = parts[i].indexOf('=');
+    if (eq < 0) continue;
+    var key, val;
+    try {
+      key = decodeURIComponent(parts[i].slice(0, eq));
+      val = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, ' '));
+    } catch (e) { continue; }
+    if (key === 'mode' && (val === 'date' || val === 'year' || val === 'pay')) out.mode = val;
+    if (key === 'date' && parseISODate(val)) out.date = val;
+    if (key === 'y' && /^\d{4}$/.test(val)) {
+      var y = Number(val);
+      if (y >= 1900 && y <= 2100) out.year = y;
+    }
+    if (key === 'months' && /^-?\d{1,3}$/.test(val)) {
+      var n = Number(val);
+      if (n >= -120 && n <= 120) out.months = n;
+    }
+  }
+  return out;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.monthInfo = monthInfo;
+  window.yearMonths = yearMonths;
+  window.monthEndAfter = monthEndAfter;
+  window.monthRow = monthRow;
+  window.isLeapYear = isLeapYear;
+  window.daysInMonth = daysInMonth;
+  window.parseShareParams = parseShareParams;
+  window.parseISODate = parseISODate;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    monthInfo: monthInfo,
+    yearMonths: yearMonths,
+    monthEndAfter: monthEndAfter,
+    monthRow: monthRow,
+    isLeapYear: isLeapYear,
+    daysInMonth: daysInMonth,
+    monthStart: monthStart,
+    monthEnd: monthEnd,
+    isBusinessDay: isBusinessDay,
+    prevBusinessDay: prevBusinessDay,
+    nextBusinessDay: nextBusinessDay,
+    parseShareParams: parseShareParams,
+    parseISODate: parseISODate,
+    diffDays: diffDays
+  };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDate(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function fmtShort(d) {
+    return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + '（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function toISODate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function kindLabel(kind) {
+    if (kind.holidayName) return '祝日・休日（' + kind.holidayName + '）';
+    if (kind.isSaturday) return '土曜日';
+    if (kind.isSunday) return '日曜日';
+    return '平日';
+  }
+  function monthsLabel(months) {
+    if (months === 0) return '当月末';
+    if (months === 1) return '翌月末';
+    if (months === 2) return '翌々月末';
+    if (months > 0) return months + 'ヶ月後の月末';
+    if (months === -1) return '前月末';
+    return (-months) + 'ヶ月前の月末';
+  }
+
+  var today = new Date();
+  var params = window.parseShareParams(window.location.search);
+  var mode = params.mode || 'date';
+
+  $('date').value = params.date || toISODate(today);
+  $('base-date').value = params.date || toISODate(today);
+  $('year').value = params.year || today.getFullYear();
+  $('months').value = (params.months !== undefined) ? params.months : 1;
+
+  function setResult(label, main, facts, copyTextValue, shareQuery) {
+    $('result').classList.add('show');
+    $('out-label').textContent = label;
+    $('out-main').textContent = main;
+    var html = '';
+    for (var i = 0; i < facts.length; i++) {
+      html += '<tr><th>' + facts[i][0] + '</th><td>' + facts[i][1] + '</td></tr>';
+    }
+    $('out-facts').innerHTML = html;
+    window._copyText = copyTextValue;
+    var shareUrl = window.location.pathname + '?' + shareQuery;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', shareUrl);
+    }
+    window._shareUrl = window.location.origin + shareUrl;
+  }
+
+  function renderTable(title, rows, highlightKey) {
+    $('table-title').textContent = title;
+    var cell = 'border-bottom:1px solid #eee;padding:8px 4px;text-align:left;vertical-align:top;';
+    var html = '<table style="width:100%;border-collapse:collapse;font-size:15px;">' +
+      '<tr><th style="' + cell + 'color:#555;">月</th>' +
+      '<th style="' + cell + 'color:#555;">月初日</th>' +
+      '<th style="' + cell + 'color:#555;">月末日</th>' +
+      '<th style="' + cell + 'color:#555;">日数</th></tr>';
+    rows.forEach(function (row) {
+      var key = row.year + '-' + row.month;
+      var mark = (key === highlightKey) ? ' ← 対象月' : '';
+      var bold = mark ? 'font-weight:700;' : '';
+      var endNote = row.endIsBusinessDay ? ''
+        : '<br><span style="color:#777;font-size:13px;">' + kindLabel(row.endKind) +
+          'のため直前の平日は' + fmtShort(row.prevBusinessDay) + '</span>';
+      html += '<tr><td style="' + cell + bold + '">' + row.year + '年' + row.month + '月' + mark + '</td>' +
+        '<td style="' + cell + '">' + fmtShort(row.start) + '</td>' +
+        '<td style="' + cell + bold + '">' + fmtShort(row.end) + endNote + '</td>' +
+        '<td style="' + cell + '">' + row.days + '日</td></tr>';
+    });
+    html += '</table>';
+    $('month-table').innerHTML = html;
+  }
+
+  function adjustmentFacts(row) {
+    if (row.endIsBusinessDay) {
+      return [['月末日の区分', kindLabel(row.endKind) + 'です（平日調整は不要です）']];
+    }
+    return [
+      ['月末日の区分', kindLabel(row.endKind) + 'です'],
+      ['直前の平日（前倒し）', fmtDate(row.prevBusinessDay)],
+      ['直後の平日（翌営業日）', fmtDate(row.nextBusinessDay)]
+    ];
+  }
+  function adjustmentText(row) {
+    if (row.endIsBusinessDay) return '';
+    return '月末日は' + kindLabel(row.endKind) + 'のため、直前の平日は' +
+      fmtDate(row.prevBusinessDay) + '、直後の平日は' + fmtDate(row.nextBusinessDay) + 'です。';
+  }
+
+  function renderDate() {
+    var date = window.parseISODate($('date').value);
+    if (!date) return;
+    var info = window.monthInfo(window.JPHolidays, date);
+    var remaining = info.isLastDay
+      ? '今日が月末日です（あと0日）'
+      : '月末まであと' + info.remainingDays + '日';
+    var facts = [
+      ['対象日', fmtDate(info.date) + '（月初から' + info.dayOfMonth + '日目）'],
+      ['月初日', fmtDate(info.start)],
+      ['月末日', fmtDate(info.end)],
+      ['その月の日数', info.year + '年' + info.month + '月は' + info.days + '日まで'],
+      ['月末までの残り', remaining]
+    ];
+    if (info.month === 2) {
+      facts.push(['うるう年判定', info.year + '年は' +
+        (info.isLeapYear ? 'うるう年です（2月は29日まで）' : '平年です（2月は28日まで）')]);
+    }
+    facts = facts.concat(adjustmentFacts(info));
+    setResult(
+      info.year + '年' + info.month + '月の月末日は',
+      fmtShort(info.end),
+      facts,
+      info.year + '年' + info.month + '月は' + info.days + '日までで、月初日は' +
+        fmtDate(info.start) + '、月末日は' + fmtDate(info.end) + 'です。' +
+        fmtDate(info.date) + 'は月初から' + info.dayOfMonth + '日目で、' + remaining + 'です。' +
+        adjustmentText(info),
+      'mode=date&date=' + toISODate(info.date)
+    );
+    var year = window.yearMonths(window.JPHolidays, info.year);
+    renderTable(info.year + '年の月初・月末一覧（全' + year.totalDays + '日）',
+      year.months, info.year + '-' + info.month);
+  }
+
+  function renderYear() {
+    var year = Number($('year').value);
+    if (!year || year < 1900 || year > 2100) return;
+    var info = window.yearMonths(window.JPHolidays, year);
+    var weekendEnds = info.months.filter(function (row) { return !row.endIsBusinessDay; });
+    var weekendText = weekendEnds.length
+      ? weekendEnds.map(function (row) { return row.month + '月'; }).join('・') +
+        '（計' + weekendEnds.length + 'ヶ月）'
+      : 'ありません';
+    var facts = [
+      ['対象年', year + '年（' + (info.isLeapYear ? 'うるう年' : '平年') + '）'],
+      ['年間日数', '全' + info.totalDays + '日'],
+      ['2月の日数', info.months[1].days + '日まで（月末日は' + fmtDate(info.months[1].end) + '）'],
+      ['月末日が土日祝の月', weekendText]
+    ];
+    setResult(
+      year + '年の月初・月末一覧（全' + info.totalDays + '日）',
+      year + '年は全' + info.totalDays + '日',
+      facts,
+      year + '年は' + (info.isLeapYear ? 'うるう年' : '平年') + 'で全' + info.totalDays +
+        '日です。月末日が土日祝の月は' + weekendText + 'です。',
+      'mode=year&y=' + year
+    );
+    var highlight = (year === today.getFullYear()) ? year + '-' + (today.getMonth() + 1) : null;
+    renderTable(year + '年の月初・月末一覧', info.months, highlight);
+  }
+
+  function renderPay() {
+    var base = window.parseISODate($('base-date').value);
+    var months = Number($('months').value);
+    if (!base || $('months').value === '' || Math.floor(months) !== months ||
+        months < -120 || months > 120) return;
+    var info = window.monthEndAfter(window.JPHolidays, base, months);
+    var label = monthsLabel(months);
+    var facts = [
+      ['基準日', fmtDate(info.baseDate) + '（' + info.baseYear + '年' + info.baseMonth + '月分）'],
+      ['対象月', info.year + '年' + info.month + '月（' + label + '）'],
+      ['月末日（支払日）', fmtDate(info.end)],
+      ['基準日から', info.daysFromBase >= 0
+        ? info.daysFromBase + '日後です'
+        : (-info.daysFromBase) + '日前です']
+    ].concat(adjustmentFacts(info));
+    setResult(
+      info.baseYear + '年' + info.baseMonth + '月分の' + label + 'は',
+      fmtShort(info.end),
+      facts,
+      info.baseYear + '年' + info.baseMonth + '月分の' + label + '（' + info.year + '年' +
+        info.month + '月の月末日）は' + fmtDate(info.end) + 'です。' + adjustmentText(info),
+      'mode=pay&date=' + toISODate(info.baseDate) + '&months=' + months
+    );
+    if (Math.abs(months) <= 24) {
+      var rows = [];
+      var step = months >= 0 ? 1 : -1;
+      for (var i = 0; ; i += step) {
+        rows.push(window.monthEndAfter(window.JPHolidays, base, i));
+        if (i === months) break;
+      }
+      renderTable('基準月から対象月までの月末一覧', rows, info.year + '-' + info.month);
+    } else {
+      var year = window.yearMonths(window.JPHolidays, info.year);
+      renderTable(info.year + '年の月初・月末一覧（全' + year.totalDays + '日）',
+        year.months, info.year + '-' + info.month);
+    }
+  }
+
+  function render() {
+    if (mode === 'date') renderDate();
+    else if (mode === 'year') renderYear();
+    else renderPay();
+  }
+  function setMode(next) {
+    mode = next;
+    var modes = ['date', 'year', 'pay'];
+    for (var i = 0; i < modes.length; i++) {
+      $('mode-' + modes[i]).setAttribute('aria-pressed', String(modes[i] === mode));
+      $('panel-' + modes[i]).style.display = modes[i] === mode ? '' : 'none';
+    }
+    render();
+  }
+  $('mode-date').addEventListener('click', function () { setMode('date'); });
+  $('mode-year').addEventListener('click', function () { setMode('year'); });
+  $('mode-pay').addEventListener('click', function () { setMode('pay'); });
+
+  var presets = document.querySelectorAll('.preset');
+  for (var p = 0; p < presets.length; p++) {
+    presets[p].addEventListener('click', function () {
+      var kind = this.getAttribute('data-preset');
+      var info = window.monthInfo(window.JPHolidays, today);
+      var d = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      if (kind === 'this-start') d = info.start;
+      if (kind === 'this-end') d = info.end;
+      if (kind === 'next-end') d = window.monthEndAfter(window.JPHolidays, today, 1).end;
+      $('date').value = toISODate(d);
+      render();
+    });
+  }
+  var yearPresets = document.querySelectorAll('.preset-year');
+  for (var q = 0; q < yearPresets.length; q++) {
+    yearPresets[q].addEventListener('click', function () {
+      var kind = this.getAttribute('data-preset');
+      var y = today.getFullYear();
+      if (kind === 'next') y += 1;
+      if (kind === 'leap') { while (!window.isLeapYear(y)) y++; }
+      $('year').value = y;
+      render();
+    });
+  }
+  var payPresets = document.querySelectorAll('.preset-pay');
+  for (var r = 0; r < payPresets.length; r++) {
+    payPresets[r].addEventListener('click', function () {
+      $('months').value = this.getAttribute('data-months');
+      render();
+    });
+  }
+
+  var watched = ['date', 'year', 'base-date', 'months'];
+  for (var w = 0; w < watched.length; w++) {
+    $(watched[w]).addEventListener('input', render);
+    $(watched[w]).addEventListener('change', render);
+  }
+
+  function copyText(text, okMsg) {
+    var done = function () { $('copy-msg').textContent = okMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      $('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  }
+  $('copy').addEventListener('click', function () {
+    if (window._copyText) copyText(window._copyText, 'コピーしました。');
+  });
+  $('share').addEventListener('click', function () {
+    copyText(window._shareUrl || window.location.href, '共有リンクをコピーしました。');
+  });
+  setMode(mode);
+})();
+</script>
+</body>
+</html>
