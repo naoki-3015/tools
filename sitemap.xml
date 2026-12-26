@@ -15,4 +15,5 @@
   <url><loc>https://naoki-3015.github.io/tools/date/fiscal-year/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://naoki-3015.github.io/tools/date/week-number/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://naoki-3015.github.io/tools/date/month-end/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://naoki-3015.github.io/tools/date/elapsed/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
