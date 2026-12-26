@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>経過年月日・勤続年数計算ツール｜入社日から○年○ヶ月、周年日と節目を計算</title>
+<meta name="description" content="開始日と終了日を入れると、経過期間を○年○ヶ月○日で表示します。総日数・総週数・総月数、勤続年数表記（○年○ヶ月）、次の周年日まであと何日か、1・3・5・10・15・20・25・30年の節目到達日一覧つき。「開始日＋○年○ヶ月○日後」の到達日計算にも対応。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/elapsed/">
+<meta property="og:title" content="経過年月日・勤続年数計算ツール｜入社日から○年○ヶ月、周年日と節目を計算">
+<meta property="og:description" content="開始日から終了日までの経過を○年○ヶ月○日・総日数・総週数・総月数で表示。勤続年数表記、次の周年日、節目到達日一覧と、○年○ヶ月○日後の到達日計算つき。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "経過年月日・勤続年数計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "勤続年数はどう数えますか？例えば2020年4月1日入社で2026年12月26日時点では何年何ヶ月ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "このツールでは、入社日（開始日）を起点に、同じ日付を迎えるごとに1ヶ月・1年が経過したものとして数えます。2020年4月1日から2026年12月26日までは6年8ヶ月25日で、勤続年数表記は端数の日を切り捨てて「6年8ヶ月」、総日数は2,460日です。次の周年日は入社7周年の2027年4月1日（木）で、あと96日です。" } },
+    { "@type": "Question", "name": "「○年○ヶ月」の月末はどう繰り下げますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "開始日が月末日で、翌月に同じ日付がない場合は、その月の月末日に繰り下げます。例えば2026年1月31日の1ヶ月後は2026年2月28日（土）で、1月31日から2月28日までの経過はちょうど1ヶ月0日と数えます。逆算の「○年○ヶ月○日後」でも同じ繰り下げを使い、年・月を先に加算してから日数を足します。" } },
+    { "@type": "Question", "name": "2月29日入社の周年日は、うるう年でない年は何日ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "このツールでは月末繰り下げで統一し、2月28日を周年日として扱います。例えば2024年2月29日入社なら、入社1周年は2025年2月28日（金）、入社4周年はうるう年の2028年2月29日（火）です。会社によっては3月1日扱いの規定もあるため、勤続表彰や制度の判定では勤務先の規定も確認してください。" } },
+    { "@type": "Question", "name": "退職金や有給休暇の勤続年数も、この計算でそのまま使えますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "目安にはなりますが、そのまま使えるとは限りません。退職金・有給休暇・勤続表彰などの勤続年数は、起算日、休職期間の算入、端数の切り捨て・切り上げ、基準日（退職日や付与日）の扱いが会社の就業規則や制度の規定で決まります。このツールは暦の経過期間を計算するものなので、制度上の判定は勤務先の規定と照らして確認してください。" } },
+    { "@type": "Question", "name": "開始日と終了日が同じ日なら経過はどうなりますか？終了日は含みますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "同じ日なら0年0ヶ月0日で、総日数も0日です。入社日当日は勤続0年0ヶ月0日、翌日が1日経過という数え方で、終了日そのものを1日として数える「両端を含む」数え方ではありません。終了日が開始日より前の場合はエラーとして表示します。" } },
+    { "@type": "Question", "name": "「○年○ヶ月○日後」の到達日を調べられますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "「○年○ヶ月○日後」モードで開始日と年・月・日を入れると到達日を表示します。例えば2026年12月26日の3年6ヶ月15日後は、まず3年6ヶ月を加算して2030年6月26日、そこへ15日を足して2030年7月11日（木）です。月末繰り下げが起きた場合は、その旨も表示します。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
+  <div class="tag">小さな便利ツールを、無料で。</div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 経過年月日・勤続年数計算</nav>
+  <h1>経過年月日・勤続年数計算ツール</h1>
+  <p class="lead">開始日（入社日など）から終了日までの経過を、○年○ヶ月○日で表示します。総日数・総週数・総月数、勤続年数表記、次の周年日と節目の到達日も一緒に分かります。</p>
+
+  <section class="card">
+    <div class="switch" role="group" aria-label="計算モード">
+      <button type="button" id="mode-elapsed" aria-pressed="true">開始日 → 終了日の経過</button>
+      <button type="button" id="mode-add" aria-pressed="false">開始日 ＋ ○年○ヶ月○日後</button>
+    </div>
+
+    <div id="panel-elapsed">
+      <label for="from-date">開始日（入社日など）</label>
+      <input type="date" id="from-date">
+      <label for="to-date">終了日（いつの時点か）</label>
+      <input type="date" id="to-date">
+      <p class="note">よく使う開始日：
+        <button type="button" class="btn preset-from" data-preset="this-april">今年の4月1日</button>
+        <button type="button" class="btn preset-from" data-preset="last-april">昨年の4月1日</button>
+        <button type="button" class="btn preset-from" data-preset="five-years-ago">5年前の今日</button>
+        <button type="button" class="btn preset-from" data-preset="today">今日</button>
+      </p>
+      <p class="note">終了日の初期値は今日です。開始日当日は0年0ヶ月0日、翌日が1日経過という数え方です。</p>
+    </div>
+
+    <div id="panel-add" style="display:none;">
+      <label for="add-from">開始日</label>
+      <input type="date" id="add-from">
+      <label for="add-y">年</label>
+      <input type="number" id="add-y" step="1" min="0" max="100" inputmode="numeric"
+        style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <label for="add-m">ヶ月</label>
+      <input type="number" id="add-m" step="1" min="0" max="120" inputmode="numeric"
+        style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <label for="add-d">日</label>
+      <input type="number" id="add-d" step="1" min="0" max="10000" inputmode="numeric"
+        style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <p class="note">よく使う年数：
+        <button type="button" class="btn preset-add" data-years="1">1年後</button>
+        <button type="button" class="btn preset-add" data-years="3">3年後</button>
+        <button type="button" class="btn preset-add" data-years="5">5年後</button>
+        <button type="button" class="btn preset-add" data-years="10">10年後</button>
+      </p>
+      <p class="note">年・月を先に加算し（月末日はその月の月末日に繰り下げ）、そのあと日数を足します。2月29日開始の周年は、うるう年でない年は2月28日扱いです。</p>
+    </div>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div id="out-label" class="note"></div>
+    <div class="big" id="out-main" style="font-size:32px;">—</div>
+    <table class="facts" id="out-facts"></table>
+    <button class="btn" type="button" id="copy">結果をコピー</button>
+    <button class="btn" type="button" id="share">共有リンクをコピー</button>
+    <span id="copy-msg" class="note"></span>
+  </section>
+
+  <section class="card">
+    <h2 id="table-title">節目の到達日</h2>
+    <div id="milestone-table"></div>
+    <p class="note">節目は開始日から1・3・5・10・15・20・25・30年です。2月29日開始の場合、うるう年でない年の周年日・節目日は2月28日として表示します。</p>
+  </section>
+
+  <section class="card">
+    <h2>経過年月日・勤続年数の数え方</h2>
+    <p>経過期間の「○年○ヶ月○日」は、開始日と同じ日付を迎えるごとに1ヶ月・1年が経過したものとして数えるのが自然な方法です。例えば4月1日入社なら、翌年の4月1日でちょうど1年、5月1日で1年1ヶ月になります。このツールでも、開始日に年月を加算した日が終了日を超えない範囲で最大の年月を取り、残りを日数として表示します。勤続年数表記「○年○ヶ月」は、この内訳から端数の日を切り捨てた表示です。</p>
+    <p>月末日が開始日の場合は繰り下げが必要です。1月31日の1ヶ月後は、2月に31日がないため2月28日（うるう年は2月29日）とし、1月31日から2月28日まではちょうど1ヶ月0日と数えます。2月29日開始の周年も同じ考え方で統一し、うるう年でない年は2月28日を周年日とします。逆算の「○年○ヶ月○日後」でも、年・月を先に加算して繰り下げてから日数を足すため、経過の計算と往復が一致します。</p>
+    <p>ただし、退職金・有給休暇・勤続表彰といった制度上の勤続年数は、起算日や休職期間の算入、端数の扱い、基準日の取り方が会社の就業規則や制度の規定で決まります。このツールは暦の経過期間を正確に数えるためのものなので、制度上の判定に使う場合は勤務先の規定と照らして確認してください。</p>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <ul class="tool-list">
+      <li><a href="../age/"><span class="t">年齢計算ツール</span></a><span class="badge">公開中</span><div class="d">生年月日から満年齢・数え年・干支・次の誕生日までの日数を表示します。</div></li>
+      <li><a href="../days/"><span class="t">日数計算ツール</span></a><span class="badge">公開中</span><div class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</div></li>
+      <li><a href="../add-months/"><span class="t">○ヶ月後・○年前計算ツール</span></a><span class="badge">公開中</span><div class="d">○ヶ月後・○ヶ月前・○年後の日付と曜日を計算します。月末日の繰り下げも表示します。</div></li>
+      <li><a href="../countdown/"><span class="t">あと何日カウンター</span></a><span class="badge">公開中</span><div class="d">目標日までの残り日数を数えます。URLで共有できます。</div></li>
+    </ul>
+  </section>
+
+  <section class="faq card">
+    <h2>よくある質問</h2>
+    <p><strong>勤続年数はどう数えますか？例えば2020年4月1日入社で2026年12月26日時点では何年何ヶ月ですか？</strong><br>このツールでは、入社日（開始日）を起点に、同じ日付を迎えるごとに1ヶ月・1年が経過したものとして数えます。2020年4月1日から2026年12月26日までは6年8ヶ月25日で、勤続年数表記は端数の日を切り捨てて「6年8ヶ月」、総日数は2,460日です。次の周年日は入社7周年の2027年4月1日（木）で、あと96日です。</p>
+    <p><strong>「○年○ヶ月」の月末はどう繰り下げますか？</strong><br>開始日が月末日で、翌月に同じ日付がない場合は、その月の月末日に繰り下げます。例えば2026年1月31日の1ヶ月後は2026年2月28日（土）で、1月31日から2月28日までの経過はちょうど1ヶ月0日と数えます。逆算の「○年○ヶ月○日後」でも同じ繰り下げを使い、年・月を先に加算してから日数を足します。</p>
+    <p><strong>2月29日入社の周年日は、うるう年でない年は何日ですか？</strong><br>このツールでは月末繰り下げで統一し、2月28日を周年日として扱います。例えば2024年2月29日入社なら、入社1周年は2025年2月28日（金）、入社4周年はうるう年の2028年2月29日（火）です。会社によっては3月1日扱いの規定もあるため、勤続表彰や制度の判定では勤務先の規定も確認してください。</p>
+    <p><strong>退職金や有給休暇の勤続年数も、この計算でそのまま使えますか？</strong><br>目安にはなりますが、そのまま使えるとは限りません。退職金・有給休暇・勤続表彰などの勤続年数は、起算日、休職期間の算入、端数の切り捨て・切り上げ、基準日（退職日や付与日）の扱いが会社の就業規則や制度の規定で決まります。このツールは暦の経過期間を計算するものなので、制度上の判定は勤務先の規定と照らして確認してください。</p>
+    <p><strong>開始日と終了日が同じ日なら経過はどうなりますか？終了日は含みますか？</strong><br>同じ日なら0年0ヶ月0日で、総日数も0日です。入社日当日は勤続0年0ヶ月0日、翌日が1日経過という数え方で、終了日そのものを1日として数える「両端を含む」数え方ではありません。終了日が開始日より前の場合はエラーとして表示します。</p>
+    <p><strong>「○年○ヶ月○日後」の到達日を調べられますか？</strong><br>「○年○ヶ月○日後」モードで開始日と年・月・日を入れると到達日を表示します。例えば2026年12月26日の3年6ヶ月15日後は、まず3年6ヶ月を加算して2030年6月26日、そこへ15日を足して2030年7月11日（木）です。月末繰り下げが起きた場合は、その旨も表示します。</p>
+  </section>
+</main>
+<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<script src="../../assets/jp-holidays.js"></script>
+<script>
+// PURE-START
+// 純粋計算：経過年月日・勤続年数（テスト可能）
+// H は jp-holidays.js のAPI（holidayName を持つオブジェクト）。null なら祝日判定なし。
+// 日付はすべてローカル日付の0時として扱い、日数差はUTC換算で数える。
+// 年月加算は月末繰り下げ：対象月に同じ日付がなければその月の月末日。
+// 例）1/31+1ヶ月=2/28、2024-02-29+1年=2025-02-28（周年は2/28扱いで統一）。
+// 経過の内訳は、開始日に年月を加算した日が終了日を超えない最大の年月＋残り日数。
+// 開始日当日は0年0ヶ月0日（両端を含めない）。
+var MILESTONE_YEARS = [1, 3, 5, 10, 15, 20, 25, 30];
+function startOfDay(d) {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+function diffDays(from, to) {
+  var a = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+  var b = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
+  return Math.round((b - a) / 86400000);
+}
+function addDays(date, n) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
+}
+function parseISODate(text) {
+  if (typeof text !== 'string') return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!m) return null;
+  var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  var date = new Date(y, mo - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d) return null;
+  return date;
+}
+function isLeapYear(year) {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+function daysInMonth(year, month) {
+  return new Date(year, month, 0).getDate();
+}
+// 年月加算（月末繰り下げ）。totalMonths は整数（負も可）。
+// 戻り値：{ date, clamped（繰り下げが起きたか）, requestedDay }
+function addMonthsClamped(date, totalMonths) {
+  var d = startOfDay(date);
+  var total = d.getFullYear() * 12 + d.getMonth() + totalMonths;
+  var year = Math.floor(total / 12);
+  var month = total - year * 12 + 1;
+  var dim = daysInMonth(year, month);
+  var day = Math.min(d.getDate(), dim);
+  return {
+    date: new Date(year, month - 1, day),
+    clamped: day !== d.getDate(),
+    requestedDay: d.getDate()
+  };
+}
+// 開始日から years 年後の周年日（2/29開始は平年2/28）
+function anniversaryDate(from, years) {
+  return addMonthsClamped(from, years * 12).date;
+}
+function holidayNameOf(H, date) {
+  return H ? H.holidayName(date) : null;
+}
+// 節目一覧：1・3・5・10・15・20・25・30年の到達日と到達状況
+function milestoneList(H, from, to) {
+  return MILESTONE_YEARS.map(function (years) {
+    var date = anniversaryDate(from, years);
+    var diff = diffDays(to, date);
+    return {
+      years: years,
+      date: date,
+      reached: diff <= 0,
+      daysUntil: diff > 0 ? diff : 0,
+      daysSince: diff < 0 ? -diff : 0,
+      isToday: diff === 0,
+      holidayName: holidayNameOf(H, date)
+    };
+  });
+}
+function formatYMD(years, months, days) {
+  return years + '年' + months + 'ヶ月' + days + '日';
+}
+// 勤続年数表記：端数の日を切り捨てた○年○ヶ月
+function tenureLabel(years, months) {
+  return years + '年' + months + 'ヶ月';
+}
+// モード1：開始日→終了日の経過。終了日<開始日は { error } を返す。
+function elapsedInfo(H, from, to) {
+  var f = startOfDay(from);
+  var t = startOfDay(to);
+  if (t.getTime() < f.getTime()) {
+    return { error: '終了日が開始日より前です。終了日は開始日以降の日付を入れてください。' };
+  }
+  // 開始日に年月を加算した日が終了日を超えない最大の総月数
+  var totalMonths = (t.getFullYear() - f.getFullYear()) * 12 + (t.getMonth() - f.getMonth());
+  while (addMonthsClamped(f, totalMonths).date.getTime() > t.getTime()) totalMonths--;
+  while (addMonthsClamped(f, totalMonths + 1).date.getTime() <= t.getTime()) totalMonths++;
+  var base = addMonthsClamped(f, totalMonths).date;
+  var years = Math.floor(totalMonths / 12);
+  var months = totalMonths - years * 12;
+  var days = diffDays(base, t);
+  var totalDays = diffDays(f, t);
+  // 総月数の端数：次の1ヶ月の長さに対する残り日数の割合
+  var nextBase = addMonthsClamped(f, totalMonths + 1).date;
+  var monthSpan = diffDays(base, nextBase);
+  // 次の周年日：ちょうど周年日ならその日（あと0日）、それ以外は次の周年
+  var isAnniversaryToday = months === 0 && days === 0 && years > 0;
+  var nextYears = isAnniversaryToday ? years : years + 1;
+  var nextDate = anniversaryDate(f, nextYears);
+  return {
+    from: f,
+    to: t,
+    years: years,
+    months: months,
+    days: days,
+    label: formatYMD(years, months, days),
+    tenure: tenureLabel(years, months),
+    totalMonths: totalMonths,
+    totalMonthsDecimal: totalMonths + (monthSpan > 0 ? days / monthSpan : 0),
+    totalDays: totalDays,
+    totalWeeks: Math.floor(totalDays / 7),
+    totalWeeksRemainder: totalDays % 7,
+    totalWeeksDecimal: totalDays / 7,
+    isSameDay: totalDays === 0,
+    isAnniversaryToday: isAnniversaryToday,
+    nextAnniversary: {
+      years: nextYears,
+      date: nextDate,
+      daysUntil: diffDays(t, nextDate),
+      holidayName: holidayNameOf(H, nextDate)
+    },
+    milestones: milestoneList(H, f, t),
+    fromHolidayName: holidayNameOf(H, f),
+    toHolidayName: holidayNameOf(H, t)
+  };
+}
+// モード2：開始日＋○年○ヶ月○日後 → 到達日。
+// 年・月を先に加算（月末繰り下げ）してから日数を足す。不正な入力は { error }。
+function addPeriod(H, from, years, months, days) {
+  var parts = [years, months, days];
+  for (var i = 0; i < parts.length; i++) {
+    if (typeof parts[i] !== 'number' || Math.floor(parts[i]) !== parts[i] || parts[i] < 0) {
+      return { error: '年・月・日は0以上の整数を入れてください。' };
+    }
+  }
+  if (years > 100 || months > 120 || days > 10000) {
+    return { error: '年は100まで、月は120まで、日は10000までで入れてください。' };
+  }
+  var f = startOfDay(from);
+  var step = addMonthsClamped(f, years * 12 + months);
+  var date = addDays(step.date, days);
+  return {
+    from: f,
+    years: years,
+    months: months,
+    days: days,
+    label: formatYMD(years, months, days),
+    monthStepDate: step.date,
+    clamped: step.clamped,
+    requestedDay: step.requestedDay,
+    date: date,
+    totalDays: diffDays(f, date),
+    holidayName: holidayNameOf(H, date),
+    milestones: milestoneList(H, f, date)
+  };
+}
+// URL共有パラメータの解析（テスト可能）
+// ?mode=elapsed&from=YYYY-MM-DD&to=YYYY-MM-DD ／ ?mode=add&from=YYYY-MM-DD&y=3&m=6&d=15
+function parseShareParams(search) {
+  var out = {};
+  if (!search) return out;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var eq = parts[i].indexOf('=');
+    if (eq < 0) continue;
+    var key, val;
+    try {
+      key = decodeURIComponent(parts[i].slice(0, eq));
+      val = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, ' '));
+    } catch (e) { continue; }
+    if (key === 'mode' && (val === 'elapsed' || val === 'add')) out.mode = val;
+    if (key === 'from' && parseISODate(val)) out.from = val;
+    if (key === 'to' && parseISODate(val)) out.to = val;
+    if (key === 'y' && /^\d{1,3}$/.test(val) && Number(val) <= 100) out.y = Number(val);
+    if (key === 'm' && /^\d{1,3}$/.test(val) && Number(val) <= 120) out.m = Number(val);
+    if (key === 'd' && /^\d{1,5}$/.test(val) && Number(val) <= 10000) out.d = Number(val);
+  }
+  return out;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.elapsedInfo = elapsedInfo;
+  window.addPeriod = addPeriod;
+  window.addMonthsClamped = addMonthsClamped;
+  window.anniversaryDate = anniversaryDate;
+  window.milestoneList = milestoneList;
+  window.parseShareParams = parseShareParams;
+  window.parseISODate = parseISODate;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    elapsedInfo: elapsedInfo,
+    addPeriod: addPeriod,
+    addMonthsClamped: addMonthsClamped,
+    anniversaryDate: anniversaryDate,
+    milestoneList: milestoneList,
+    formatYMD: formatYMD,
+    tenureLabel: tenureLabel,
+    isLeapYear: isLeapYear,
+    daysInMonth: daysInMonth,
+    parseShareParams: parseShareParams,
+    parseISODate: parseISODate,
+    diffDays: diffDays,
+    MILESTONE_YEARS: MILESTONE_YEARS
+  };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDate(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function fmtShort(d) {
+    return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + '（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function toISODate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function num(n) { return n.toLocaleString('ja-JP'); }
+  function holidaySuffix(name) { return name ? '・' + name : ''; }
+
+  var today = new Date();
+  var params = window.parseShareParams(window.location.search);
+  var mode = params.mode || 'elapsed';
+
+  $('from-date').value = params.from || '2020-04-01';
+  $('to-date').value = params.to || toISODate(today);
+  $('add-from').value = params.from || toISODate(today);
+  $('add-y').value = (params.y !== undefined) ? params.y : 3;
+  $('add-m').value = (params.m !== undefined) ? params.m : 0;
+  $('add-d').value = (params.d !== undefined) ? params.d : 0;
+
+  function setResult(label, main, facts, copyTextValue, shareQuery) {
+    $('result').classList.add('show');
+    $('out-label').textContent = label;
+    $('out-main').textContent = main;
+    var html = '';
+    for (var i = 0; i < facts.length; i++) {
+      html += '<tr><th>' + facts[i][0] + '</th><td>' + facts[i][1] + '</td></tr>';
+    }
+    $('out-facts').innerHTML = html;
+    window._copyText = copyTextValue;
+    var shareUrl = window.location.pathname + '?' + shareQuery;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', shareUrl);
+    }
+    window._shareUrl = window.location.origin + shareUrl;
+  }
+
+  function renderMilestones(title, milestones) {
+    $('table-title').textContent = title;
+    var cell = 'border-bottom:1px solid #eee;padding:8px 4px;text-align:left;vertical-align:top;';
+    var html = '<table style="width:100%;border-collapse:collapse;font-size:15px;">' +
+      '<tr><th style="' + cell + 'color:#555;">節目</th>' +
+      '<th style="' + cell + 'color:#555;">到達日</th>' +
+      '<th style="' + cell + 'color:#555;">状況</th></tr>';
+    milestones.forEach(function (ms) {
+      var status = ms.isToday ? '本日到達'
+        : ms.reached ? '到達済み（' + num(ms.daysSince) + '日前）'
+        : 'あと' + num(ms.daysUntil) + '日';
+      html += '<tr><td style="' + cell + '">' + ms.years + '年</td>' +
+        '<td style="' + cell + '">' + fmtShort(ms.date) + holidaySuffix(ms.holidayName) + '</td>' +
+        '<td style="' + cell + '">' + status + '</td></tr>';
+    });
+    html += '</table>';
+    $('milestone-table').innerHTML = html;
+  }
+
+  function renderElapsed() {
+    var from = window.parseISODate($('from-date').value);
+    var to = window.parseISODate($('to-date').value);
+    if (!from || !to) return;
+    var info = window.elapsedInfo(window.JPHolidays, from, to);
+    if (info.error) {
+      setResult('入力エラー', '終了日が開始日より前です',
+        [['エラー', info.error]], info.error,
+        'mode=elapsed&from=' + toISODate(from) + '&to=' + toISODate(to));
+      renderMilestones('節目の到達日', window.milestoneList(window.JPHolidays, from, to));
+      return;
+    }
+    var next = info.nextAnniversary;
+    var nextText = info.isAnniversaryToday
+      ? '本日が' + next.years + '周年です（あと0日）'
+      : next.years + '周年は' + fmtDate(next.date) + holidaySuffix(next.holidayName) +
+        'で、あと' + num(next.daysUntil) + '日';
+    var facts = [
+      ['開始日', fmtDate(info.from) + holidaySuffix(info.fromHolidayName)],
+      ['終了日', fmtDate(info.to) + holidaySuffix(info.toHolidayName)],
+      ['経過年月日', info.label],
+      ['勤続年数表記', info.tenure + '（端数の' + info.days + '日を切り捨て）'],
+      ['総日数', num(info.totalDays) + '日'],
+      ['総週数', num(info.totalWeeks) + '週' + info.totalWeeksRemainder + '日（約' +
+        info.totalWeeksDecimal.toFixed(1) + '週）'],
+      ['総月数', num(info.totalMonths) + 'ヶ月と' + info.days + '日（約' +
+        info.totalMonthsDecimal.toFixed(1) + 'ヶ月）'],
+      ['次の周年日', nextText]
+    ];
+    setResult(
+      fmtShort(info.from) + 'から' + fmtShort(info.to) + 'までの経過は',
+      info.label,
+      facts,
+      fmtDate(info.from) + 'から' + fmtDate(info.to) + 'までの経過は' + info.label +
+        '（勤続年数表記' + info.tenure + '、総日数' + num(info.totalDays) + '日）です。' +
+        '次の周年日は' + next.years + '周年の' + fmtDate(next.date) + 'で、あと' +
+        num(next.daysUntil) + '日です。',
+      'mode=elapsed&from=' + toISODate(info.from) + '&to=' + toISODate(info.to)
+    );
+    renderMilestones('節目の到達日（開始日から）', info.milestones);
+  }
+
+  function renderAdd() {
+    var from = window.parseISODate($('add-from').value);
+    if (!from) return;
+    if ($('add-y').value === '' || $('add-m').value === '' || $('add-d').value === '') return;
+    var y = Number($('add-y').value), m = Number($('add-m').value), d = Number($('add-d').value);
+    var info = window.addPeriod(window.JPHolidays, from, y, m, d);
+    if (info.error) {
+      setResult('入力エラー', '年・月・日を確認してください',
+        [['エラー', info.error]], info.error,
+        'mode=add&from=' + toISODate(from) + '&y=' + y + '&m=' + m + '&d=' + d);
+      return;
+    }
+    var facts = [
+      ['開始日', fmtDate(info.from)],
+      ['加算する期間', info.label],
+      ['年月加算後', fmtDate(info.monthStepDate) +
+        (info.clamped ? '（' + info.requestedDay + '日がない月なので月末日に繰り下げ）' : '')],
+      ['到達日', fmtDate(info.date) + holidaySuffix(info.holidayName)],
+      ['開始日から', num(info.totalDays) + '日後です']
+    ];
+    setResult(
+      fmtShort(info.from) + 'の' + info.label + '後は',
+      fmtShort(info.date),
+      facts,
+      fmtDate(info.from) + 'の' + info.label + '後は' + fmtDate(info.date) +
+        '（開始日から' + num(info.totalDays) + '日後）です。' +
+        (info.clamped ? '年月加算では' + info.requestedDay + '日がない月なので、' +
+          fmtDate(info.monthStepDate) + 'へ月末繰り下げしています。' : ''),
+      'mode=add&from=' + toISODate(info.from) + '&y=' + y + '&m=' + m + '&d=' + d
+    );
+    renderMilestones('節目の到達日（開始日から・到達日時点）', info.milestones);
+  }
+
+  function render() {
+    if (mode === 'elapsed') renderElapsed();
+    else renderAdd();
+  }
+  function setMode(next) {
+    mode = next;
+    var modes = ['elapsed', 'add'];
+    for (var i = 0; i < modes.length; i++) {
+      $('mode-' + modes[i]).setAttribute('aria-pressed', String(modes[i] === mode));
+      $('panel-' + modes[i]).style.display = modes[i] === mode ? '' : 'none';
+    }
+    render();
+  }
+  $('mode-elapsed').addEventListener('click', function () { setMode('elapsed'); });
+  $('mode-add').addEventListener('click', function () { setMode('add'); });
+
+  var fromPresets = document.querySelectorAll('.preset-from');
+  for (var p = 0; p < fromPresets.length; p++) {
+    fromPresets[p].addEventListener('click', function () {
+      var kind = this.getAttribute('data-preset');
+      var d = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      if (kind === 'this-april') d = new Date(today.getFullYear(), 3, 1);
+      if (kind === 'last-april') d = new Date(today.getFullYear() - 1, 3, 1);
+      if (kind === 'five-years-ago') {
+        d = window.addMonthsClamped(today, -60).date;
+      }
+      $('from-date').value = toISODate(d);
+      $('to-date').value = toISODate(today);
+      render();
+    });
+  }
+  var addPresets = document.querySelectorAll('.preset-add');
+  for (var q = 0; q < addPresets.length; q++) {
+    addPresets[q].addEventListener('click', function () {
+      $('add-y').value = this.getAttribute('data-years');
+      $('add-m').value = 0;
+      $('add-d').value = 0;
+      render();
+    });
+  }
+
+  var watched = ['from-date', 'to-date', 'add-from', 'add-y', 'add-m', 'add-d'];
+  for (var w = 0; w < watched.length; w++) {
+    $(watched[w]).addEventListener('input', render);
+    $(watched[w]).addEventListener('change', render);
+  }
+
+  function copyText(text, okMsg) {
+    var done = function () { $('copy-msg').textContent = okMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      $('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  }
+  $('copy').addEventListener('click', function () {
+    if (window._copyText) copyText(window._copyText, 'コピーしました。');
+  });
+  $('share').addEventListener('click', function () {
+    copyText(window._shareUrl || window.location.href, '共有リンクをコピーしました。');
+  });
+  setMode(mode);
+})();
+</script>
+</body>
+</html>
