@@ -44,11 +44,26 @@
 </head>
 <body>
 <header class="site">
-  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
-  <div class="tag">小さな便利ツールを、無料で。</div>
+  <div class="bar">
+    <a class="brand-link" href="../../">
+      <span class="logo-tile" aria-hidden="true">
+        <svg width="27" height="27" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="14" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="15" r="8.5" fill="#fff"/>
+          <circle cx="34" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="23" r="9.5" fill="#fff"/>
+          <ellipse cx="10.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(-18 10.5 27)"/>
+          <ellipse cx="37.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(18 37.5 27)"/>
+          <ellipse cx="24" cy="28.5" rx="7" ry="6" fill="#33503a"/>
+          <path d="M19.8 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M25 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand">ねむひつじ道具箱<small>nemuhitsuji toolbox</small></span>
+    </a>
+    <span class="count-pill">14ツール公開中</span>
+  </div>
 </header>
 <main>
-  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 週番号計算</nav>
+  <nav class="crumb"><a href="../../">トップ</a> › <a href="../">日付・暦の計算ツール</a> › 週番号計算</nav>
   <h1>週番号計算ツール</h1>
   <p class="lead">日付からISO週番号（YYYY-Www形式）と、その週の月曜〜日曜の期間を表示します。ISO週年＋週番号から日付一覧への逆算もできます。</p>
 
@@ -59,8 +74,8 @@
     </div>
 
     <div id="panel-date">
-      <label for="date">日付</label>
-      <input type="date" id="date">
+      <div class="field"><label for="date">日付</label>
+      <input type="date" id="date"></div>
       <p class="note">よく使う日付：
         <button type="button" class="btn preset" data-preset="today">今日</button>
         <button type="button" class="btn preset" data-preset="this-w01">今年の第1週の月曜</button>
@@ -69,12 +84,10 @@
     </div>
 
     <div id="panel-week" style="display:none;">
-      <label for="iso-year">ISO週年</label>
-      <input type="number" id="iso-year" step="1" min="1900" max="2100" inputmode="numeric"
-        style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
-      <label for="week">週番号（1〜53）</label>
-      <input type="number" id="week" step="1" min="1" max="53" inputmode="numeric"
-        style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <div class="field"><label for="iso-year">ISO週年</label>
+      <input type="number" id="iso-year" step="1" min="1900" max="2100" inputmode="numeric"></div>
+      <div class="field"><label for="week">週番号（1〜53）</label>
+      <input type="number" id="week" step="1" min="1" max="53" inputmode="numeric"></div>
       <p class="note">よく使う週：
         <button type="button" class="btn preset-week" data-preset="current">今週</button>
         <button type="button" class="btn preset-week" data-preset="this-w01">今年の第1週</button>
@@ -86,12 +99,16 @@
   </section>
 
   <section class="card result" id="result" aria-live="polite">
-    <div id="out-label" class="note"></div>
-    <div class="big" id="out-main" style="font-size:32px;">—</div>
-    <table class="facts" id="out-facts"></table>
-    <button class="btn" type="button" id="copy">結果をコピー</button>
-    <button class="btn" type="button" id="share">共有リンクをコピー</button>
-    <span id="copy-msg" class="note"></span>
+    <div class="result-hero">
+          <div class="cap" id="out-label"></div>
+          <div class="big text-result" id="out-main">—</div>
+        </div>
+    <div class="result-body">
+      <table class="facts" id="out-facts"></table>
+      <button class="btn" type="button" id="copy">結果をコピー</button>
+      <button class="btn" type="button" id="share">共有リンクをコピー</button>
+      <span id="copy-msg" class="copy-msg"></span>
+    </div>
   </section>
 
   <section class="card">
@@ -109,25 +126,50 @@
 
   <section class="card">
     <h2>関連ツール</h2>
-    <ul class="tool-list">
-      <li><a href="../weekday/"><span class="t">曜日計算ツール</span></a><span class="badge">公開中</span><div class="d">日付から曜日・祝日名・和暦を判定し、「第3月曜日は何日？」の逆算と月間カレンダーも表示します。</div></li>
-      <li><a href="../fiscal-year/"><span class="t">年度・四半期計算ツール</span></a><span class="badge">公開中</span><div class="d">日付から年度・四半期・上半期／下半期を判定し、年度末までの残り日数と経過率、四半期一覧を表示します。決算月の切替つき。</div></li>
-      <li><a href="../business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。支払サイト計算つき。</div></li>
-      <li><a href="../holidays/"><span class="t">祝日一覧・次の祝日カウンター</span></a><span class="badge">公開中</span><div class="d">次の祝日まであと何日か、その年の祝日・振替休日と3連休以上を一覧表示します。</div></li>
-    </ul>
+    <div class="mini-list">
+      <a class="mini-card" href="../weekday/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15.2" r="1.7" fill="currentColor" stroke="none"/></svg></span>
+        <span class="txt"><span class="t">曜日計算ツール</span><span class="d">日付から曜日・祝日名・和暦を判定し、「第3月曜日は何日？」の逆算と月間カレンダーも表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../fiscal-year/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5h16.5M7.5 20.5v-5.5M12 20.5V8.5M16.5 20.5v-8.5"/></svg></span>
+        <span class="txt"><span class="t">年度・四半期計算ツール</span><span class="d">日付から年度・四半期・上半期／下半期を判定し、年度末までの残り日数と経過率、四半期一覧を表示します。決算月の切替つき。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../business-days/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 12.8h18"/></svg></span>
+        <span class="txt"><span class="t">営業日計算ツール</span><span class="d">○営業日後の日付や、期間内の営業日数を計算します。支払サイト計算つき。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../holidays/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21.5v-17M5.5 5.2c3.8-2 6.3 1.8 12-.2v7.8c-5.7 2-8.2-1.8-12 .2"/></svg></span>
+        <span class="txt"><span class="t">祝日一覧・次の祝日カウンター</span><span class="d">次の祝日まであと何日か、その年の祝日・振替休日と3連休以上を一覧表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
   </section>
 
-  <section class="faq card">
+  <section class="card faq">
     <h2>よくある質問</h2>
-    <p><strong>2026年12月24日は何週目ですか？</strong><br>ISO週番号では2026-W52、つまり2026年の第52週です。その週は2026年12月21日（月）から12月27日（日）までで、2026年は全53週あるため、翌週が2026年の最終週（2026-W53）になります。</p>
-    <p><strong>ISO週番号の第1週はどう決まりますか？</strong><br>ISO 8601の週番号は月曜始まりで、その年の1月4日を含む週が第1週です。言い換えると、1月の最初の木曜日を含む週が第1週になります。そのため第1週の月曜日が前年の12月29〜31日になることもあります。</p>
-    <p><strong>2027年1月1日が2026-W53になるのはなぜですか？</strong><br>2027年1月1日（金）は、2026年12月28日（月）から2027年1月3日（日）までの週に含まれます。この週の木曜日は2026年12月31日なので、ISO週年は2026年となり、2026年の第53週、つまり2026-W53と表します。暦年とISO週年がずれる典型例です。</p>
-    <p><strong>2026年は何週ありますか？</strong><br>2026年は53週あります。第1週（2026-W01）は2025年12月29日（月）から2026年1月4日（日）まで、最終週（2026-W53）は2026年12月28日（月）から2027年1月3日（日）までです。</p>
-    <p><strong>53週ある年と52週の年は何が違いますか？</strong><br>ISO週年は52週か53週のどちらかです。1月1日が木曜日の年と、うるう年で1月1日が水曜日の年は53週になります。それ以外の年は52週です。例えば2026年は1月1日が木曜日なので53週、2027年は52週です。</p>
-    <p><strong>週番号からその週の日付を調べられますか？存在しない第53週を指定したらどうなりますか？</strong><br>「週番号 → 日付」モードでISO週年と週番号を入れると、その週の月曜から日曜までの日付一覧を祝日名つきで表示します。52週しかない年に第53週を指定した場合は存在しない旨を表示し、その年の最終週を案内します。例えば2027年は52週なので、最終週は2027-W52（2027年12月27日〜2028年1月2日）です。</p>
+    <p class="q">2026年12月24日は何週目ですか？</p>
+    <p>ISO週番号では2026-W52、つまり2026年の第52週です。その週は2026年12月21日（月）から12月27日（日）までで、2026年は全53週あるため、翌週が2026年の最終週（2026-W53）になります。</p>
+    <p class="q">ISO週番号の第1週はどう決まりますか？</p>
+    <p>ISO 8601の週番号は月曜始まりで、その年の1月4日を含む週が第1週です。言い換えると、1月の最初の木曜日を含む週が第1週になります。そのため第1週の月曜日が前年の12月29〜31日になることもあります。</p>
+    <p class="q">2027年1月1日が2026-W53になるのはなぜですか？</p>
+    <p>2027年1月1日（金）は、2026年12月28日（月）から2027年1月3日（日）までの週に含まれます。この週の木曜日は2026年12月31日なので、ISO週年は2026年となり、2026年の第53週、つまり2026-W53と表します。暦年とISO週年がずれる典型例です。</p>
+    <p class="q">2026年は何週ありますか？</p>
+    <p>2026年は53週あります。第1週（2026-W01）は2025年12月29日（月）から2026年1月4日（日）まで、最終週（2026-W53）は2026年12月28日（月）から2027年1月3日（日）までです。</p>
+    <p class="q">53週ある年と52週の年は何が違いますか？</p>
+    <p>ISO週年は52週か53週のどちらかです。1月1日が木曜日の年と、うるう年で1月1日が水曜日の年は53週になります。それ以外の年は52週です。例えば2026年は1月1日が木曜日なので53週、2027年は52週です。</p>
+    <p class="q">週番号からその週の日付を調べられますか？存在しない第53週を指定したらどうなりますか？</p>
+    <p>「週番号 → 日付」モードでISO週年と週番号を入れると、その週の月曜から日曜までの日付一覧を祝日名つきで表示します。52週しかない年に第53週を指定した場合は存在しない旨を表示し、その年の最終週を案内します。例えば2027年は52週なので、最終週は2027-W52（2027年12月27日〜2028年1月2日）です。</p>
   </section>
 </main>
-<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<footer class="site">
+  <div class="foot-brand">ねむひつじ道具箱</div>
+  小さな便利ツールを、無料で。
+</footer>
 <script src="../../assets/jp-holidays.js"></script>
 <script>
 // PURE-START
