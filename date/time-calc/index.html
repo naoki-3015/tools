@@ -42,11 +42,26 @@
 </head>
 <body>
 <header class="site">
-  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
-  <div class="tag">小さな便利ツールを、無料で。</div>
+  <div class="bar">
+    <a class="brand-link" href="../../">
+      <span class="logo-tile" aria-hidden="true">
+        <svg width="27" height="27" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="14" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="15" r="8.5" fill="#fff"/>
+          <circle cx="34" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="23" r="9.5" fill="#fff"/>
+          <ellipse cx="10.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(-18 10.5 27)"/>
+          <ellipse cx="37.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(18 37.5 27)"/>
+          <ellipse cx="24" cy="28.5" rx="7" ry="6" fill="#33503a"/>
+          <path d="M19.8 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M25 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand">ねむひつじ道具箱<small>nemuhitsuji toolbox</small></span>
+    </a>
+    <span class="count-pill">14ツール公開中</span>
+  </div>
 </header>
 <main>
-  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 時間計算</nav>
+  <nav class="crumb"><a href="../../">トップ</a> › <a href="../">日付・暦の計算ツール</a> › 時間計算</nav>
   <h1>時間計算ツール</h1>
   <p class="lead">○時間後・○時間前の日時、休憩を引いた勤務時間、複数の時間の足し算を計算します。小数時間（7時間30分＝7.5時間）や日跨ぎにも対応しています。</p>
 
@@ -58,17 +73,15 @@
     </div>
 
     <div id="panel-after">
-      <label for="base-date">基準日</label>
-      <input type="date" id="base-date">
-      <label for="base-time">基準時刻</label>
-      <input type="time" id="base-time" style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
-      <label>足す時間（マイナスで○時間前。例：1時間30分前は「-1」時間「-30」分）</label>
+      <div class="field"><label for="base-date">基準日</label>
+      <input type="date" id="base-date"></div>
+      <div class="field"><label for="base-time">基準時刻</label>
+      <input type="time" id="base-time"></div>
+      <div class="field"><label>足す時間（マイナスで○時間前。例：1時間30分前は「-1」時間「-30」分）</label>
       <div style="display:flex;gap:8px;align-items:center;">
-        <input type="number" id="add-h" value="8" step="1" min="-10000" max="10000" inputmode="numeric" aria-label="足す時間（時間）"
-          style="flex:1;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+        <input type="number" id="add-h" value="8" step="1" min="-10000" max="10000" inputmode="numeric" aria-label="足す時間（時間）">
         <span>時間</span>
-        <input type="number" id="add-m" value="0" step="1" min="-10000" max="10000" inputmode="numeric" aria-label="足す時間（分）"
-          style="flex:1;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+        <input type="number" id="add-m" value="0" step="1" min="-10000" max="10000" inputmode="numeric" aria-label="足す時間（分）">
         <span>分</span>
       </div>
       <p class="note">よく使う時間：
@@ -83,12 +96,11 @@
 
     <div id="panel-work" style="display:none;">
       <label for="work-start">開始時刻</label>
-      <input type="time" id="work-start" value="09:00" style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
-      <label for="work-end">終了時刻（開始より前なら翌日として扱います。深夜0時は00:00）</label>
-      <input type="time" id="work-end" value="18:00" style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
-      <label for="work-break">休憩（分）</label>
-      <input type="number" id="work-break" value="60" step="1" min="0" max="10000" inputmode="numeric"
-        style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <input type="time" id="work-start" value="09:00"></div>
+      <div class="field"><label for="work-end">終了時刻（開始より前なら翌日として扱います。深夜0時は00:00）</label>
+      <input type="time" id="work-end" value="18:00"></div>
+      <div class="field"><label for="work-break">休憩（分）</label>
+      <input type="number" id="work-break" value="60" step="1" min="0" max="10000" inputmode="numeric"></div>
     </div>
 
     <div id="panel-sum" style="display:none;">
@@ -99,34 +111,62 @@
   </section>
 
   <section class="card result" id="result" aria-live="polite">
-    <div id="out-label" class="note"></div>
-    <div class="big" id="out-main" style="font-size:30px;">—</div>
-    <table class="facts" id="out-facts"></table>
-    <button class="btn" type="button" id="copy">結果をコピー</button>
-    <button class="btn" type="button" id="share">共有リンクをコピー</button>
-    <span id="copy-msg" class="note"></span>
+    <div class="result-hero">
+          <div class="cap" id="out-label"></div>
+          <div class="big text-result" id="out-main">—</div>
+        </div>
+    <div class="result-body">
+      <table class="facts" id="out-facts"></table>
+      <button class="btn" type="button" id="copy">結果をコピー</button>
+      <button class="btn" type="button" id="share">共有リンクをコピー</button>
+      <span id="copy-msg" class="copy-msg"></span>
+    </div>
   </section>
 
   <section class="card">
     <h2>関連ツール</h2>
-    <ul class="tool-list">
-      <li><a href="../add-days/"><span class="t">日付に日数を足す計算ツール</span></a><span class="badge">公開中</span><div class="d">○日後・○日前の日付と曜日を計算します。「○日目」との違いも表示します。</div></li>
-      <li><a href="../days/"><span class="t">日数計算ツール</span></a><span class="badge">公開中</span><div class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</div></li>
-      <li><a href="../business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。</div></li>
-      <li><a href="../countdown/"><span class="t">あと何日カウンター</span></a><span class="badge">公開中</span><div class="d">目標日までの残り日数を数えます。URLで共有できます。</div></li>
-    </ul>
+    <div class="mini-list">
+      <a class="mini-card" href="../add-days/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 12.5v6M9 15.5h6"/></svg></span>
+        <span class="txt"><span class="t">日付に日数を足す計算ツール</span><span class="d">○日後・○日前の日付と曜日を計算します。「○日目」との違いも表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../days/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 15.5h7.5M13.2 13l2.6 2.5-2.6 2.5"/></svg></span>
+        <span class="txt"><span class="t">日数計算ツール</span><span class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../business-days/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 12.8h18"/></svg></span>
+        <span class="txt"><span class="t">営業日計算ツール</span><span class="d">○営業日後の日付や、期間内の営業日数を計算します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../countdown/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5v2.8c0 2.9 8 2.9 8 0V3.5M8 20.5v-2.8c0-2.9 8-2.9 8 0v2.8"/></svg></span>
+        <span class="txt"><span class="t">あと何日カウンター</span><span class="d">目標日までの残り日数を数えます。URLで共有できます。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
   </section>
 
-  <section class="faq card">
+  <section class="card faq">
     <h2>よくある質問</h2>
-    <p><strong>今から8時間後が翌日になる場合はどう表示されますか？</strong><br>日付が1日進んだ状態で表示し、「翌日」と明記します。例えば12月21日20:00の8時間後は12月22日（翌日）4:00です。月末や年末を跨ぐ場合も日付・曜日まで正しく計算します。</p>
-    <p><strong>勤務時間の7時間30分は小数で何時間ですか？</strong><br>7.5時間です。分を60で割ると小数時間になります（30分＝0.5時間、15分＝0.25時間、45分＝0.75時間）。このツールの「時間の差（勤務時間）」では実働時間を○時間○分と小数時間の両方で表示します。</p>
-    <p><strong>22:00から翌朝6:00までのような日跨ぎ勤務も計算できますか？</strong><br>できます。終了時刻が開始時刻より前の場合、翌日の時刻として扱い、その旨を表示します。22:00〜6:00で休憩60分なら、拘束8時間・実働7時間です。深夜0時ちょうどに終わる場合は終了時刻に00:00を入れてください。</p>
-    <p><strong>時間の足し算で合計が24時間を超えたらどうなりますか？</strong><br>合計を○時間○分のまま表示し、あわせて日数換算（○日と○時間○分）も表示します。例えば7時間30分を4日分足すと30時間0分（1日と6時間0分）です。</p>
-    <p><strong>入力した時刻はサーバーに送信されますか？</strong><br>送信されません。計算はすべてお使いのブラウザの中で行われます。共有リンクには入力値がURLのパラメータとして含まれますので、共有する相手にだけ送ってください。</p>
+    <p class="q">今から8時間後が翌日になる場合はどう表示されますか？</p>
+    <p>日付が1日進んだ状態で表示し、「翌日」と明記します。例えば12月21日20:00の8時間後は12月22日（翌日）4:00です。月末や年末を跨ぐ場合も日付・曜日まで正しく計算します。</p>
+    <p class="q">勤務時間の7時間30分は小数で何時間ですか？</p>
+    <p>7.5時間です。分を60で割ると小数時間になります（30分＝0.5時間、15分＝0.25時間、45分＝0.75時間）。このツールの「時間の差（勤務時間）」では実働時間を○時間○分と小数時間の両方で表示します。</p>
+    <p class="q">22:00から翌朝6:00までのような日跨ぎ勤務も計算できますか？</p>
+    <p>できます。終了時刻が開始時刻より前の場合、翌日の時刻として扱い、その旨を表示します。22:00〜6:00で休憩60分なら、拘束8時間・実働7時間です。深夜0時ちょうどに終わる場合は終了時刻に00:00を入れてください。</p>
+    <p class="q">時間の足し算で合計が24時間を超えたらどうなりますか？</p>
+    <p>合計を○時間○分のまま表示し、あわせて日数換算（○日と○時間○分）も表示します。例えば7時間30分を4日分足すと30時間0分（1日と6時間0分）です。</p>
+    <p class="q">入力した時刻はサーバーに送信されますか？</p>
+    <p>送信されません。計算はすべてお使いのブラウザの中で行われます。共有リンクには入力値がURLのパラメータとして含まれますので、共有する相手にだけ送ってください。</p>
   </section>
 </main>
-<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<footer class="site">
+  <div class="foot-brand">ねむひつじ道具箱</div>
+  小さな便利ツールを、無料で。
+</footer>
 <script>
 // PURE-START
 // 純粋計算：時間まわりの3モード（テスト可能）
