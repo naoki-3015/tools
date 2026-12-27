@@ -40,47 +40,62 @@
 </head>
 <body>
 <header class="site">
-  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
-  <div class="tag">小さな便利ツールを、無料で。</div>
+  <div class="bar">
+    <a class="brand-link" href="../../">
+      <span class="logo-tile" aria-hidden="true">
+        <svg width="27" height="27" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="14" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="15" r="8.5" fill="#fff"/>
+          <circle cx="34" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="23" r="9.5" fill="#fff"/>
+          <ellipse cx="10.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(-18 10.5 27)"/>
+          <ellipse cx="37.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(18 37.5 27)"/>
+          <ellipse cx="24" cy="28.5" rx="7" ry="6" fill="#33503a"/>
+          <path d="M19.8 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M25 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand">ねむひつじ道具箱<small>nemuhitsuji toolbox</small></span>
+    </a>
+    <span class="count-pill">14ツール公開中</span>
+  </div>
 </header>
 <main>
-  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 西暦・和暦変換</nav>
+  <nav class="crumb"><a href="../../">トップ</a> › <a href="../">日付・暦の計算ツール</a> › 西暦・和暦変換</nav>
   <h1>西暦・和暦変換ツール</h1>
   <p class="lead">西暦と和暦を相互に変換します。改元日の境界は日単位で判定するので、1989年1月7日（昭和64年）と1月8日（平成元年）も正しく変換できます。</p>
 
   <section class="card">
     <h2>西暦 → 和暦</h2>
-    <label for="seireki-date">西暦の日付</label>
-    <input type="date" id="seireki-date" min="1868-09-08" max="2100-12-31">
+    <div class="field"><div class="field"><label for="seireki-date">西暦の日付</label>
+      <input type="date" id="seireki-date" min="1868-09-08" max="2100-12-31"></div>
     <div class="big" id="out-wareki" aria-live="polite">—</div>
     <div id="out-wareki-sub" class="note"></div>
     <button class="btn" type="button" id="copy">結果をコピー</button>
-    <span id="copy-msg" class="note"></span>
+    <span id="copy-msg" class="copy-msg"></span>
   </section>
 
   <section class="card">
     <h2>和暦 → 西暦</h2>
-    <label for="wareki-era">元号</label>
-    <select id="wareki-era"></select>
-    <label for="wareki-year">年（1 = 元年）</label>
-    <input type="number" id="wareki-year" value="8" min="1" max="100" step="1">
-    <label for="wareki-month">月</label>
-    <input type="number" id="wareki-month" value="12" min="1" max="12" step="1">
-    <label for="wareki-day">日</label>
-    <input type="number" id="wareki-day" value="11" min="1" max="31" step="1">
+    <div class="field"><label for="wareki-era">元号</label>
+      <select id="wareki-era"></select></div>
+    <div class="field"><label for="wareki-year">年（1 = 元年）</label>
+      <input type="number" id="wareki-year" value="8" min="1" max="100" step="1"></div>
+    <div class="field"><label for="wareki-month">月</label>
+      <input type="number" id="wareki-month" value="12" min="1" max="12" step="1"></div>
+    <div class="field"><label for="wareki-day">日</label>
+      <input type="number" id="wareki-day" value="11" min="1" max="31" step="1"></div>
     <div class="big" id="out-seireki" aria-live="polite">—</div>
     <div id="out-seireki-sub" class="note"></div>
   </section>
 
   <section class="card">
     <h2>年だけの変換</h2>
-    <label for="year-seireki">西暦（年だけ）</label>
-    <input type="number" id="year-seireki" value="2026" min="1868" max="2100" step="1">
+    <div class="field"><label for="year-seireki">西暦（年だけ）</label>
+      <input type="number" id="year-seireki" value="2026" min="1868" max="2100" step="1"></div>
     <div id="out-year-seireki" class="note" aria-live="polite">—</div>
-    <label for="year-wareki-era">元号</label>
-    <select id="year-wareki-era"></select>
+    <div class="field"><label for="year-wareki-era">元号</label>
+      <select id="year-wareki-era"></select></div>
     <label for="year-wareki-year">年（1 = 元年）</label>
-    <input type="number" id="year-wareki-year" value="8" min="1" max="100" step="1">
+      <input type="number" id="year-wareki-year" value="8" min="1" max="100" step="1"></div>
     <div id="out-year-wareki" class="note" aria-live="polite">—</div>
   </section>
 
@@ -99,23 +114,46 @@
 
   <section class="card">
     <h2>関連ツール</h2>
-    <ul class="tool-list">
-      <li><a href="../days/"><span class="t">日数計算ツール</span></a><span class="badge">公開中</span><div class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</div></li>
-      <li><a href="../business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。</div></li>
-      <li><a href="../age/"><span class="t">年齢計算ツール</span></a><span class="badge">公開中</span><div class="d">生年月日から満年齢・数え年・干支・次の誕生日までの日数を表示します。</div></li>
-      <li><a href="../countdown/"><span class="t">あと何日カウンター</span></a><span class="badge">公開中</span><div class="d">目標日までの残り日数を数えます。URLで共有できます。</div></li>
-    </ul>
+    <div class="mini-list">
+      <a class="mini-card" href="../days/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 15.5h7.5M13.2 13l2.6 2.5-2.6 2.5"/></svg></span>
+        <span class="txt"><span class="t">日数計算ツール</span><span class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../business-days/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 12.8h18"/></svg></span>
+        <span class="txt"><span class="t">営業日計算ツール</span><span class="d">○営業日後の日付や、期間内の営業日数を計算します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../age/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20.5h15M5.5 20.5v-4.8A1.7 1.7 0 0 1 7.2 14h9.6a1.7 1.7 0 0 1 1.7 1.7v4.8M12 10.5V8.2M12 5.4a1.25 1.25 0 1 0 0-.01"/></svg></span>
+        <span class="txt"><span class="t">年齢計算ツール</span><span class="d">生年月日から満年齢・数え年・干支・次の誕生日までの日数を表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../countdown/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5v2.8c0 2.9 8 2.9 8 0V3.5M8 20.5v-2.8c0-2.9 8-2.9 8 0v2.8"/></svg></span>
+        <span class="txt"><span class="t">あと何日カウンター</span><span class="d">目標日までの残り日数を数えます。URLで共有できます。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
   </section>
 
-  <section class="faq card">
+  <section class="card faq">
     <h2>よくある質問</h2>
-    <p><strong>改元日の前後はどう判定しますか？</strong><br>日単位で判定します。例えば1989年1月7日は昭和64年、翌日の1989年1月8日は平成元年です。2019年4月30日は平成31年、2019年5月1日は令和元年です。</p>
-    <p><strong>「元年」とは何ですか？</strong><br>元号の最初の年の呼び方です。令和元年は2019年、平成元年は1989年、昭和元年は1926年です。このツールでは「1年」と入力しても元年として扱います。</p>
-    <p><strong>明治より前の日付も変換できますか？</strong><br>できません。このツールは明治（1868年9月8日）から令和までに対応しています。それより前の日付は「明治以前」と表示します。</p>
-    <p><strong>入力した日付はサーバーに送信されますか？</strong><br>送信されません。計算はすべてお使いのブラウザの中で行われます。</p>
+    <p class="q">改元日の前後はどう判定しますか？</p>
+    <p>日単位で判定します。例えば1989年1月7日は昭和64年、翌日の1989年1月8日は平成元年です。2019年4月30日は平成31年、2019年5月1日は令和元年です。</p>
+    <p class="q">「元年」とは何ですか？</p>
+    <p>元号の最初の年の呼び方です。令和元年は2019年、平成元年は1989年、昭和元年は1926年です。このツールでは「1年」と入力しても元年として扱います。</p>
+    <p class="q">明治より前の日付も変換できますか？</p>
+    <p>できません。このツールは明治（1868年9月8日）から令和までに対応しています。それより前の日付は「明治以前」と表示します。</p>
+    <p class="q">入力した日付はサーバーに送信されますか？</p>
+    <p>送信されません。計算はすべてお使いのブラウザの中で行われます。</p>
   </section>
 </main>
-<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<footer class="site">
+  <div class="foot-brand">ねむひつじ道具箱</div>
+  小さな便利ツールを、無料で。
+</footer>
 <script>
 (function () {
   'use strict';
