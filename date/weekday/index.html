@@ -44,11 +44,26 @@
 </head>
 <body>
 <header class="site">
-  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
-  <div class="tag">小さな便利ツールを、無料で。</div>
+  <div class="bar">
+    <a class="brand-link" href="../../">
+      <span class="logo-tile" aria-hidden="true">
+        <svg width="27" height="27" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="14" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="15" r="8.5" fill="#fff"/>
+          <circle cx="34" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="23" r="9.5" fill="#fff"/>
+          <ellipse cx="10.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(-18 10.5 27)"/>
+          <ellipse cx="37.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(18 37.5 27)"/>
+          <ellipse cx="24" cy="28.5" rx="7" ry="6" fill="#33503a"/>
+          <path d="M19.8 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M25 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand">ねむひつじ道具箱<small>nemuhitsuji toolbox</small></span>
+    </a>
+    <span class="count-pill">14ツール公開中</span>
+  </div>
 </header>
 <main>
-  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 曜日計算</nav>
+  <nav class="crumb"><a href="../../">トップ</a> › <a href="../">日付・暦の計算ツール</a> › 曜日計算</nav>
   <h1>曜日計算ツール</h1>
   <p class="lead">日付から曜日・祝日名・和暦を判定し、「第3月曜日は何日？」という逆算もできます。その月のカレンダーも一緒に表示します。</p>
 
@@ -59,8 +74,8 @@
     </div>
 
     <div id="panel-date">
-      <label for="date">日付</label>
-      <input type="date" id="date">
+      <div class="field"><div class="field"><label for="date">日付</label>
+      <input type="date" id="date"></div>
       <p class="note">よく使う日付：
         <button type="button" class="btn preset" data-preset="today">今日</button>
         <button type="button" class="btn preset" data-preset="tomorrow">明日</button>
@@ -70,38 +85,41 @@
     </div>
 
     <div id="panel-nth" style="display:none;">
-      <label for="nth-year">年</label>
-      <input type="number" id="nth-year" step="1" min="1900" max="2100" inputmode="numeric"
-        style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <div class="field"><label for="nth-year">年</label>
+      <input type="number" id="nth-year" step="1" min="1900" max="2100" inputmode="numeric"></div>
       <label for="nth-month">月</label>
-      <select id="nth-month" style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      <select id="nth-month">
         <option value="1">1月</option><option value="2">2月</option><option value="3">3月</option>
         <option value="4">4月</option><option value="5">5月</option><option value="6">6月</option>
         <option value="7">7月</option><option value="8">8月</option><option value="9">9月</option>
         <option value="10">10月</option><option value="11">11月</option><option value="12">12月</option>
-      </select>
-      <label for="nth-n">第何曜日</label>
-      <select id="nth-n" style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      </select></div>
+      <div class="field"><label for="nth-n">第何曜日</label>
+      <select id="nth-n">
         <option value="1">第1</option><option value="2">第2</option><option value="3">第3</option>
         <option value="4">第4</option><option value="5">第5</option>
-      </select>
-      <label for="nth-weekday">曜日</label>
-      <select id="nth-weekday" style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;">
+      </select></div>
+      <div class="field"><label for="nth-weekday">曜日</label>
+      <select id="nth-weekday">
         <option value="0">日曜日</option><option value="1">月曜日</option><option value="2">火曜日</option>
         <option value="3">水曜日</option><option value="4">木曜日</option><option value="5">金曜日</option>
         <option value="6">土曜日</option>
-      </select>
+      </select></div>
       <p class="note">「毎月第3月曜日に定例会議」「敬老の日（9月の第3月曜日）は何日？」といった確認にどうぞ。第5曜日は、月によっては存在しないことがあります。</p>
     </div>
   </section>
 
   <section class="card result" id="result" aria-live="polite">
-    <div id="out-label" class="note"></div>
-    <div class="big" id="out-main" style="font-size:32px;">—</div>
-    <table class="facts" id="out-facts"></table>
-    <button class="btn" type="button" id="copy">結果をコピー</button>
-    <button class="btn" type="button" id="share">共有リンクをコピー</button>
-    <span id="copy-msg" class="note"></span>
+    <div class="result-hero">
+          <div class="cap" id="out-label"></div>
+          <div class="big text-result" id="out-main">—</div>
+        </div>
+    <div class="result-body">
+      <table class="facts" id="out-facts"></table>
+      <button class="btn" type="button" id="copy">結果をコピー</button>
+      <button class="btn" type="button" id="share">共有リンクをコピー</button>
+      <span id="copy-msg" class="copy-msg"></span>
+    </div>
   </section>
 
   <section class="card">
@@ -119,25 +137,50 @@
 
   <section class="card">
     <h2>関連ツール</h2>
-    <ul class="tool-list">
-      <li><a href="../holidays/"><span class="t">祝日一覧・次の祝日カウンター</span></a><span class="badge">公開中</span><div class="d">次の祝日まであと何日か、その年の祝日・振替休日と3連休以上を一覧表示します。</div></li>
-      <li><a href="../days/"><span class="t">日数計算ツール</span></a><span class="badge">公開中</span><div class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</div></li>
-      <li><a href="../add-days/"><span class="t">日付に日数を足す計算ツール</span></a><span class="badge">公開中</span><div class="d">○日後・○日前の日付と曜日を計算します。「○日目」との違いも表示します。</div></li>
-      <li><a href="../wareki/"><span class="t">西暦・和暦変換ツール</span></a><span class="badge">公開中</span><div class="d">西暦と和暦を相互に変換します。改元日の境界も日単位で判定します。</div></li>
-    </ul>
+    <div class="mini-list">
+      <a class="mini-card" href="../holidays/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21.5v-17M5.5 5.2c3.8-2 6.3 1.8 12-.2v7.8c-5.7 2-8.2-1.8-12 .2"/></svg></span>
+        <span class="txt"><span class="t">祝日一覧・次の祝日カウンター</span><span class="d">次の祝日まであと何日か、その年の祝日・振替休日と3連休以上を一覧表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../days/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 15.5h7.5M13.2 13l2.6 2.5-2.6 2.5"/></svg></span>
+        <span class="txt"><span class="t">日数計算ツール</span><span class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../add-days/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 12.5v6M9 15.5h6"/></svg></span>
+        <span class="txt"><span class="t">日付に日数を足す計算ツール</span><span class="d">○日後・○日前の日付と曜日を計算します。「○日目」との違いも表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../wareki/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h13M13.5 4L17 7.5l-3.5 3.5M20 16.5H7M10.5 13L7 16.5l3.5 3.5"/></svg></span>
+        <span class="txt"><span class="t">西暦・和暦変換ツール</span><span class="d">西暦と和暦を相互に変換します。改元日の境界も日単位で判定します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
   </section>
 
-  <section class="faq card">
+  <section class="card faq">
     <h2>よくある質問</h2>
-    <p><strong>2027年1月1日（元日）は何曜日ですか？</strong><br>金曜日です。日付の欄に2027年1月1日を入れると、曜日とあわせて祝日名「元日」、和暦、今日から何日後かを表示します。</p>
-    <p><strong>「第3月曜日」とはどういう意味ですか？</strong><br>その月で3回目に来る月曜日のことです。例えば2026年9月の月曜日は7日・14日・21日・28日で、第3月曜日は9月21日です。この日は敬老の日（9月の第3月曜日）でもあります。</p>
-    <p><strong>第5曜日がない月はありますか？</strong><br>あります。同じ曜日は1か月に4回か5回現れるため、第5曜日は月によって存在しないことがあります。例えば2026年2月の月曜日は2日・9日・16日・23日の4回だけで、第5月曜日はありません。このツールではその旨を表示します。</p>
-    <p><strong>ハッピーマンデーで決まる祝日はどれですか？</strong><br>成人の日（1月の第2月曜日）、海の日（7月の第3月曜日）、敬老の日（9月の第3月曜日）、スポーツの日（10月の第2月曜日）の4つです。土日とつながって3連休になるよう、月曜日に置かれています。</p>
-    <p><strong>うるう年の2月29日は何曜日ですか？</strong><br>年によって変わります。直近では2024年2月29日が木曜日でした。曜日は7日周期で進むため、翌年の同じ日付の曜日は通常1つ進み、間に2月29日を挟む場合は2つ進みます。</p>
-    <p><strong>過去や未来の日付の曜日も調べられますか？</strong><br>調べられます。例えば2000年1月1日は土曜日でした。祝日名の判定は日本の現在の祝日法に基づくため、昔の日付では当時の祝日と異なる場合があります。和暦は明治（1868年9月8日）以降に対応しています。</p>
+    <p class="q">2027年1月1日（元日）は何曜日ですか？</p>
+    <p>金曜日です。日付の欄に2027年1月1日を入れると、曜日とあわせて祝日名「元日」、和暦、今日から何日後かを表示します。</p>
+    <p class="q">「第3月曜日」とはどういう意味ですか？</p>
+    <p>その月で3回目に来る月曜日のことです。例えば2026年9月の月曜日は7日・14日・21日・28日で、第3月曜日は9月21日です。この日は敬老の日（9月の第3月曜日）でもあります。</p>
+    <p class="q">第5曜日がない月はありますか？</p>
+    <p>あります。同じ曜日は1か月に4回か5回現れるため、第5曜日は月によって存在しないことがあります。例えば2026年2月の月曜日は2日・9日・16日・23日の4回だけで、第5月曜日はありません。このツールではその旨を表示します。</p>
+    <p class="q">ハッピーマンデーで決まる祝日はどれですか？</p>
+    <p>成人の日（1月の第2月曜日）、海の日（7月の第3月曜日）、敬老の日（9月の第3月曜日）、スポーツの日（10月の第2月曜日）の4つです。土日とつながって3連休になるよう、月曜日に置かれています。</p>
+    <p class="q">うるう年の2月29日は何曜日ですか？</p>
+    <p>年によって変わります。直近では2024年2月29日が木曜日でした。曜日は7日周期で進むため、翌年の同じ日付の曜日は通常1つ進み、間に2月29日を挟む場合は2つ進みます。</p>
+    <p class="q">過去や未来の日付の曜日も調べられますか？</p>
+    <p>調べられます。例えば2000年1月1日は土曜日でした。祝日名の判定は日本の現在の祝日法に基づくため、昔の日付では当時の祝日と異なる場合があります。和暦は明治（1868年9月8日）以降に対応しています。</p>
   </section>
 </main>
-<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<footer class="site">
+  <div class="foot-brand">ねむひつじ道具箱</div>
+  小さな便利ツールを、無料で。
+</footer>
 <script src="../../assets/jp-holidays.js"></script>
 <script>
 // PURE-START
