@@ -44,26 +44,45 @@
 </head>
 <body>
 <header class="site">
-  <a href="../../"><span class="brand">ねむひつじ道具箱</span></a>
-  <div class="tag">小さな便利ツールを、無料で。</div>
+  <div class="bar">
+    <a class="brand-link" href="../../">
+      <span class="logo-tile" aria-hidden="true">
+        <svg width="27" height="27" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="14" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="15" r="8.5" fill="#fff"/>
+          <circle cx="34" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="23" r="9.5" fill="#fff"/>
+          <ellipse cx="10.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(-18 10.5 27)"/>
+          <ellipse cx="37.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(18 37.5 27)"/>
+          <ellipse cx="24" cy="28.5" rx="7" ry="6" fill="#33503a"/>
+          <path d="M19.8 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M25 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand">ねむひつじ道具箱<small>nemuhitsuji toolbox</small></span>
+    </a>
+    <span class="count-pill">14ツール公開中</span>
+  </div>
 </header>
 <main>
-  <nav class="crumb"><a href="../../">トップ</a> &gt; <a href="../">日付・暦の計算ツール</a> &gt; 祝日一覧・次の祝日</nav>
+  <nav class="crumb"><a href="../../">トップ</a> › <a href="../">日付・暦の計算ツール</a> › 祝日一覧・次の祝日</nav>
   <h1>祝日一覧・次の祝日カウンター</h1>
   <p class="lead">次の祝日まであと何日かを数え、年ごとの国民の祝日・振替休日・国民の休日を曜日つきで一覧表示します。土日とつながる3連休以上もまとめて確認できます。</p>
 
   <section class="card result show" id="next-card" aria-live="polite">
-    <div id="next-label" class="note"></div>
-    <div class="big" id="next-main" style="font-size:34px;">—</div>
-    <table class="facts" id="next-facts"></table>
-    <button class="btn" type="button" id="copy">結果をコピー</button>
-    <button class="btn" type="button" id="share">共有リンクをコピー</button>
-    <span id="copy-msg" class="note"></span>
+    <div class="result-hero">
+          <div class="cap" id="next-label"></div>
+          <div class="big text-result" id="next-main">—</div>
+        </div>
+    <div class="result-body">
+      <table class="facts" id="next-facts"></table>
+      <button class="btn" type="button" id="copy">結果をコピー</button>
+      <button class="btn" type="button" id="share">共有リンクをコピー</button>
+      <span id="copy-msg" class="copy-msg"></span>
+    </div>
   </section>
 
   <section class="card">
-    <label for="year">一覧を表示する年</label>
-    <select id="year" style="width:100%;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;"></select>
+    <div class="field"><label for="year">一覧を表示する年</label>
+      <select id="year"></select></div>
     <p class="note" id="year-summary"></p>
     <table class="facts" id="holiday-table"></table>
     <p class="note">※「振替休日」は祝日が日曜にあたるときの休日、「国民の休日」は祝日に挟まれた平日の休日です。会社・学校独自の休業日（年末年始休暇など）は含まれません。</p>
@@ -77,25 +96,50 @@
 
   <section class="card">
     <h2>関連ツール</h2>
-    <ul class="tool-list">
-      <li><a href="../business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。祝日は自動で除きます。</div></li>
-      <li><a href="../countdown/"><span class="t">あと何日カウンター</span></a><span class="badge">公開中</span><div class="d">目標日までの残り日数を数えます。URLで共有できます。</div></li>
-      <li><a href="../days/"><span class="t">日数計算ツール</span></a><span class="badge">公開中</span><div class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</div></li>
-      <li><a href="../add-days/"><span class="t">日付に日数を足す計算ツール</span></a><span class="badge">公開中</span><div class="d">○日後・○日前の日付と曜日を計算します。「○日目」との違いも表示します。</div></li>
-    </ul>
+    <div class="mini-list">
+      <a class="mini-card" href="../business-days/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 12.8h18"/></svg></span>
+        <span class="txt"><span class="t">営業日計算ツール</span><span class="d">○営業日後の日付や、期間内の営業日数を計算します。祝日は自動で除きます。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../countdown/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5v2.8c0 2.9 8 2.9 8 0V3.5M8 20.5v-2.8c0-2.9 8-2.9 8 0v2.8"/></svg></span>
+        <span class="txt"><span class="t">あと何日カウンター</span><span class="d">目標日までの残り日数を数えます。URLで共有できます。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../days/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 15.5h7.5M13.2 13l2.6 2.5-2.6 2.5"/></svg></span>
+        <span class="txt"><span class="t">日数計算ツール</span><span class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../add-days/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 12.5v6M9 15.5h6"/></svg></span>
+        <span class="txt"><span class="t">日付に日数を足す計算ツール</span><span class="d">○日後・○日前の日付と曜日を計算します。「○日目」との違いも表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
   </section>
 
-  <section class="faq card">
+  <section class="card faq">
     <h2>よくある質問</h2>
-    <p><strong>2027年の祝日は何日ありますか？</strong><br>2027年は国民の祝日16日に、春分の日（3月21日・日曜）の振替休日である3月22日（月曜）を加えた全17日です。国民の休日はありません。年を選ぶ欄で2027年を指定すると、日付・曜日つきの一覧と連休の一覧を表示します。</p>
-    <p><strong>次の祝日はいつですか？あと何日ですか？</strong><br>このページの一番上に、今日から数えた次の祝日と「あと○日」を表示しています。今日自体が祝日の場合はその旨と、その次の祝日までの日数を表示します。</p>
-    <p><strong>振替休日とは何ですか？</strong><br>国民の祝日が日曜日にあたる場合、その後の最初の平日（祝日でない日）が休日になる制度です。例えば2027年は春分の日が3月21日（日曜）のため、翌3月22日（月曜）が振替休日になります。2026年は憲法記念日（5月3日・日曜）などの関係で5月6日（水曜）が振替休日です。</p>
-    <p><strong>国民の休日とは何ですか？</strong><br>前日と翌日の両方が国民の祝日である平日は、国民の休日として休日になります。2026年は敬老の日（9月21日）と秋分の日（9月23日）に挟まれた9月22日（火曜）が国民の休日で、土日と合わせて9月19日から23日まで5連休になります。2027年には国民の休日はありません。</p>
-    <p><strong>2027年のゴールデンウィークは何連休ですか？</strong><br>土日を含めると、2027年5月1日（土曜）から5月5日（水曜・こどもの日）までの5連休です。憲法記念日5月3日（月曜）・みどりの日5月4日（火曜）・こどもの日5月5日（水曜）が週末に続く並びです。会社独自の休業日は含まれません。</p>
-    <p><strong>春分の日・秋分の日は毎年同じ日ですか？</strong><br>同じではありません。国立天文台が公表する暦要項で決まり、年によって1日程度前後します。例えば春分の日は2026年が3月20日、2027年が3月21日です。このページでは暦要項に基づく標準式で算出しています。</p>
+    <p class="q">2027年の祝日は何日ありますか？</p>
+    <p>2027年は国民の祝日16日に、春分の日（3月21日・日曜）の振替休日である3月22日（月曜）を加えた全17日です。国民の休日はありません。年を選ぶ欄で2027年を指定すると、日付・曜日つきの一覧と連休の一覧を表示します。</p>
+    <p class="q">次の祝日はいつですか？あと何日ですか？</p>
+    <p>このページの一番上に、今日から数えた次の祝日と「あと○日」を表示しています。今日自体が祝日の場合はその旨と、その次の祝日までの日数を表示します。</p>
+    <p class="q">振替休日とは何ですか？</p>
+    <p>国民の祝日が日曜日にあたる場合、その後の最初の平日（祝日でない日）が休日になる制度です。例えば2027年は春分の日が3月21日（日曜）のため、翌3月22日（月曜）が振替休日になります。2026年は憲法記念日（5月3日・日曜）などの関係で5月6日（水曜）が振替休日です。</p>
+    <p class="q">国民の休日とは何ですか？</p>
+    <p>前日と翌日の両方が国民の祝日である平日は、国民の休日として休日になります。2026年は敬老の日（9月21日）と秋分の日（9月23日）に挟まれた9月22日（火曜）が国民の休日で、土日と合わせて9月19日から23日まで5連休になります。2027年には国民の休日はありません。</p>
+    <p class="q">2027年のゴールデンウィークは何連休ですか？</p>
+    <p>土日を含めると、2027年5月1日（土曜）から5月5日（水曜・こどもの日）までの5連休です。憲法記念日5月3日（月曜）・みどりの日5月4日（火曜）・こどもの日5月5日（水曜）が週末に続く並びです。会社独自の休業日は含まれません。</p>
+    <p class="q">春分の日・秋分の日は毎年同じ日ですか？</p>
+    <p>同じではありません。国立天文台が公表する暦要項で決まり、年によって1日程度前後します。例えば春分の日は2026年が3月20日、2027年が3月21日です。このページでは暦要項に基づく標準式で算出しています。</p>
   </section>
 </main>
-<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<footer class="site">
+  <div class="foot-brand">ねむひつじ道具箱</div>
+  小さな便利ツールを、無料で。
+</footer>
 <script src="../../assets/jp-holidays.js"></script>
 <script>
 // PURE-START
