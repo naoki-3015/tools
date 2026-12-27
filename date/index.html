@@ -13,34 +13,110 @@
 </head>
 <body>
 <header class="site">
-  <a href="../"><span class="brand">ねむひつじ道具箱</span></a>
-  <div class="tag">小さな便利ツールを、無料で。</div>
+  <div class="bar">
+    <a class="brand-link" href="../">
+      <span class="logo-tile" aria-hidden="true">
+        <svg width="27" height="27" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="14" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="15" r="8.5" fill="#fff"/>
+          <circle cx="34" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="23" r="9.5" fill="#fff"/>
+          <ellipse cx="10.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(-18 10.5 27)"/>
+          <ellipse cx="37.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(18 37.5 27)"/>
+          <ellipse cx="24" cy="28.5" rx="7" ry="6" fill="#33503a"/>
+          <path d="M19.8 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M25 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand">ねむひつじ道具箱<small>nemuhitsuji toolbox</small></span>
+    </a>
+    <span class="count-pill">14ツール公開中</span>
+  </div>
 </header>
 <main>
-  <nav class="crumb"><a href="../">トップ</a> &gt; 日付・暦の計算ツール</nav>
+  <nav class="crumb"><a href="../">トップ</a> › 日付・暦の計算ツール</nav>
   <h1>日付・暦の計算ツール</h1>
   <p class="lead">日付まわりの「ちょっと計算したい」をまとめたツール集です。祝日は日本の祝日法に沿って判定します。</p>
 
-  <section class="card">
-    <ul class="tool-list">
-      <li><a href="./days/"><span class="t">日数計算ツール</span></a><span class="badge">公開中</span><div class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</div></li>
-      <li><a href="./business-days/"><span class="t">営業日計算ツール</span></a><span class="badge">公開中</span><div class="d">○営業日後の日付や、期間内の営業日数を計算します。支払サイト計算つき。</div></li>
-      <li><a href="./age/"><span class="t">年齢計算ツール</span></a><span class="badge">公開中</span><div class="d">生年月日から満年齢・数え年・干支・次の誕生日までの日数を表示します。</div></li>
-      <li><a href="./wareki/"><span class="t">西暦・和暦変換ツール</span></a><span class="badge">公開中</span><div class="d">西暦と和暦を相互に変換します。改元日の境界も日単位で判定します。</div></li>
-      <li><a href="./countdown/"><span class="t">あと何日カウンター</span></a><span class="badge">公開中</span><div class="d">目標日までの残り日数を数えます。URLで共有できます。</div></li>
-      <li><a href="./add-days/"><span class="t">日付に日数を足す計算ツール</span></a><span class="badge">公開中</span><div class="d">○日後・○日前の日付と曜日を計算します。「○日目」との違いも表示します。</div></li>
-      <li><a href="./add-months/"><span class="t">○ヶ月後・○年前計算ツール</span></a><span class="badge">公開中</span><div class="d">○ヶ月後・○ヶ月前・○年後の日付と曜日を計算します。月末日の繰り下げも表示します。</div></li>
-      <li><a href="./time-calc/"><span class="t">時間計算ツール</span></a><span class="badge">公開中</span><div class="d">○時間後・○時間前の日時、休憩を引いた勤務時間、時間の足し算を計算します。小数換算つき。</div></li>
-      <li><a href="./holidays/"><span class="t">祝日一覧・次の祝日カウンター</span></a><span class="badge">公開中</span><div class="d">次の祝日まであと何日か、その年の祝日・振替休日・国民の休日と3連休以上を一覧表示します。</div></li>
-      <li><a href="./weekday/"><span class="t">曜日計算ツール</span></a><span class="badge">公開中</span><div class="d">日付から曜日・祝日名・和暦を判定し、「第3月曜日は何日？」の逆算と月間カレンダーも表示します。</div></li>
-      <li><a href="./fiscal-year/"><span class="t">年度・四半期計算ツール</span></a><span class="badge">公開中</span><div class="d">日付から年度・四半期・上半期／下半期を判定し、年度末までの残り日数と経過率、四半期一覧を表示します。決算月の切替つき。</div></li>
-      <li><a href="./week-number/"><span class="t">週番号計算ツール</span></a><span class="badge">公開中</span><div class="d">日付からISO週番号（YYYY-Www）と週の月曜〜日曜を判定し、週番号から日付一覧への逆算も表示します。</div></li>
-      <li><a href="./month-end/"><span class="t">月末・月初計算ツール</span></a><span class="badge">公開中</span><div class="d">その月の月初日・月末日と月の日数、月末までの残り日数を判定し、1年分の一覧と○ヶ月後の月末日（支払日）も表示します。土日祝の平日調整つき。</div></li>
-      <li><a href="./elapsed/"><span class="t">経過年月日・勤続年数計算ツール</span></a><span class="badge">公開中</span><div class="d">開始日から終了日までの経過を○年○ヶ月○日・総日数・総週数・総月数で表示し、勤続年数表記・次の周年日・節目の到達日、○年○ヶ月○日後の到達日も計算します。</div></li>
-    </ul>
-  </section>
+  <div class="cat-head">
+    <h2>日付・暦の計算ツール</h2>
+    <span class="cat-sub">14ツール</span>
+  </div>
+  <div class="tool-grid">
+    <a class="tool-card" href="./days/">
+      <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 15.5h7.5M13.2 13l2.6 2.5-2.6 2.5"/></svg></span>
+      <span class="txt"><span class="t">日数計算ツール</span><span class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="tool-card" href="./business-days/">
+      <span class="icon-tile amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 12.8h18"/></svg></span>
+      <span class="txt"><span class="t">営業日計算ツール</span><span class="d">○営業日後の日付や、期間内の営業日数を計算します。支払サイト計算つき。</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="tool-card" href="./age/">
+      <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20.5h15M5.5 20.5v-4.8A1.7 1.7 0 0 1 7.2 14h9.6a1.7 1.7 0 0 1 1.7 1.7v4.8M12 10.5V8.2M12 5.4a1.25 1.25 0 1 0 0-.01"/></svg></span>
+      <span class="txt"><span class="t">年齢計算ツール</span><span class="d">生年月日から満年齢・数え年・干支・次の誕生日までの日数を表示します。</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="tool-card" href="./wareki/">
+      <span class="icon-tile amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h13M13.5 4L17 7.5l-3.5 3.5M20 16.5H7M10.5 13L7 16.5l3.5 3.5"/></svg></span>
+      <span class="txt"><span class="t">西暦・和暦変換ツール</span><span class="d">西暦と和暦を相互に変換します。改元日の境界も日単位で判定します。</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="tool-card" href="./countdown/">
+      <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5v2.8c0 2.9 8 2.9 8 0V3.5M8 20.5v-2.8c0-2.9 8-2.9 8 0v2.8"/></svg></span>
+      <span class="txt"><span class="t">あと何日カウンター</span><span class="d">目標日までの残り日数を数えます。URLで共有できます。</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="tool-card" href="./add-days/">
+      <span class="icon-tile amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 12.5v6M9 15.5h6"/></svg></span>
+      <span class="txt"><span class="t">日付に日数を足す計算ツール</span><span class="d">○日後・○日前の日付と曜日を計算します。「○日目」との違いも表示します。</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="tool-card" href="./add-months/">
+      <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M9.3 12.8l3.2 2.7-3.2 2.7M13.8 12.8l3.2 2.7-3.2 2.7"/></svg></span>
+      <span class="txt"><span class="t">○ヶ月後・○年前計算ツール</span><span class="d">○ヶ月後・○ヶ月前・○年後の日付と曜日を計算します。月末日の繰り下げも表示します。</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="tool-card" href="./time-calc/">
+      <span class="icon-tile amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg></span>
+      <span class="txt"><span class="t">時間計算ツール</span><span class="d">○時間後・○時間前の日時、休憩を引いた勤務時間、時間の足し算を計算します。小数換算つき。</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="tool-card" href="./holidays/">
+      <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21.5v-17M5.5 5.2c3.8-2 6.3 1.8 12-.2v7.8c-5.7 2-8.2-1.8-12 .2"/></svg></span>
+      <span class="txt"><span class="t">祝日一覧・次の祝日カウンター</span><span class="d">次の祝日まであと何日か、その年の祝日・振替休日・国民の休日と3連休以上を一覧表示します。</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="tool-card" href="./weekday/">
+      <span class="icon-tile amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15.2" r="1.7" fill="currentColor" stroke="none"/></svg></span>
+      <span class="txt"><span class="t">曜日計算ツール</span><span class="d">日付から曜日・祝日名・和暦を判定し、「第3月曜日は何日？」の逆算と月間カレンダーも表示します。</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="tool-card" href="./fiscal-year/">
+      <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5h16.5M7.5 20.5v-5.5M12 20.5V8.5M16.5 20.5v-8.5"/></svg></span>
+      <span class="txt"><span class="t">年度・四半期計算ツール</span><span class="d">日付から年度・四半期・上半期／下半期を判定し、年度末までの残り日数と経過率、四半期一覧を表示します。決算月の切替つき。</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="tool-card" href="./week-number/">
+      <span class="icon-tile amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4L7.5 20M16.5 4l-2 16M4.5 9h16M3.8 15h16"/></svg></span>
+      <span class="txt"><span class="t">週番号計算ツール</span><span class="d">日付からISO週番号（YYYY-Www）と週の月曜〜日曜を判定し、週番号から日付一覧への逆算も表示します。</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="tool-card" href="./month-end/">
+      <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 12v5M9.2 14.6L12 17.4l2.8-2.8"/></svg></span>
+      <span class="txt"><span class="t">月末・月初計算ツール</span><span class="d">その月の月初日・月末日と月の日数、月末までの残り日数を判定し、1年分の一覧と○ヶ月後の月末日（支払日）も表示します。土日祝の平日調整つき。</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="tool-card" href="./elapsed/">
+      <span class="icon-tile amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5l5.5-6 3.8 3L20 9.2M14.8 9h5.2v5.2"/></svg></span>
+      <span class="txt"><span class="t">経過年月日・勤続年数計算ツール</span><span class="d">開始日から終了日までの経過を○年○ヶ月○日・総日数・総週数・総月数で表示し、勤続年数表記・次の周年日・節目の到達日、○年○ヶ月○日後の到達日も計算します。</span></span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+  </div>
   <p class="note">すべての計算はお使いのブラウザの中で行われ、入力した日付がサーバーに送信されることはありません。</p>
 </main>
-<footer class="site">ねむひつじ道具箱 — 小さな便利ツールを、無料で。</footer>
+<footer class="site">
+  <div class="foot-brand">ねむひつじ道具箱</div>
+  小さな便利ツールを、無料で。
+</footer>
 </body>
 </html>
