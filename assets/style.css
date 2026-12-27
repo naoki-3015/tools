@@ -180,6 +180,25 @@ input[type="time"]:focus, select:focus {
   background: var(--surface); border-color: var(--green); outline: none;
   box-shadow: 0 0 0 4px var(--green-soft);
 }
+/* iOS Safari の日付欄は標準の外観のままだと内部エディタが box-sizing を無視し、
+   width:100%＋padding 分だけ右へはみ出す（2026-12-27 実機確認）。外観を切って
+   幅の扱いを他の入力欄と揃える。タップで日付ピッカーが開く挙動は変わらない。 */
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  max-width: 100%;
+  min-width: 0;
+  display: block;
+  text-align: left;
+}
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+  margin: 0;
+  padding: 0;
+}
 
 /* ===== ピル型セグメント切替 ===== */
 .switch {
