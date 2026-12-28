@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>結婚記念日計算ツール｜結婚何年目？銀婚式・金婚式までの日数と記念日名称一覧</title>
+<meta name="description" content="結婚日（入籍日）を入れると、今日時点で結婚何年何ヶ月何日か、次の結婚記念日（○周年）の日付・曜日・祝日判定とあと何日か、その記念日の名称（紙婚式・銀婚式・金婚式など）を表示します。1周年〜75周年の記念日名称一覧表つき。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/wedding-anniversary/">
+<meta property="og:title" content="結婚記念日計算ツール｜結婚何年目？銀婚式・金婚式までの日数と記念日名称一覧">
+<meta property="og:description" content="結婚日から結婚何年何ヶ月何日か、次の結婚記念日まであと何日かと、その名称（紙婚式・銀婚式・金婚式など）を表示。1周年〜75周年の名称一覧表つき。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "結婚記念日計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "銀婚式と金婚式は何周年ですか？結婚日から何年何ヶ月かも分かりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "銀婚式は結婚25周年、金婚式は結婚50周年です。このツールでは結婚日を入れると、今日時点で結婚何年何ヶ月何日か（総日数つき）と、次の結婚記念日まであと何日か、その記念日の名称を表示します。例えば結婚日が2020年6月1日なら、2026年12月28日時点では結婚6年6ヶ月27日（総日数2,401日）で、次の記念日は7周年（銅婚式）の2027年6月1日（火）、あと155日です。" } },
+    { "@type": "Question", "name": "「結婚○年目」と「○周年」はどう違いますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "このツールでは、結婚日から満で数えた年数を「○周年」と表示します。結婚日当日は0年0ヶ月0日、1年後の同じ日付でちょうど1周年（紙婚式）です。「結婚○年目」という言い方は、資料や家庭によって、1周年を迎えるまでの1年間を1年目と呼ぶ場合と、1周年を迎えた年を1年目と呼ぶ場合があり、数え方には諸説あります。お祝いの年を間違えたくないときは、満年数である「○周年」で確認するのが確実です。" } },
+    { "@type": "Question", "name": "16周年や18周年のように、名称がない年はどうなりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "一般に流通している結婚記念日の名称は、15周年までは1年ごと、それ以降は5年ごと（20周年・25周年・30周年…）についています。そのため16〜19周年や21〜24周年などには決まった名称がありません。このツールでは、次の記念日に名称がない場合はその旨を表示し、あわせて「次の名称付きの節目」が何周年（何婚式）でいつかを案内します。" } },
+    { "@type": "Question", "name": "2月29日に結婚した場合、うるう年でない年の記念日は何日ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "このツールでは、うるう年でない年は2月28日を結婚記念日として扱います。例えば2024年2月29日に結婚した場合、1周年（紙婚式）は2025年2月28日（金）、4周年はうるう年の2028年2月29日（火）です。3月1日にお祝いする家庭もありますが、計算の統一のため2月28日扱いにしています。実際にお祝いする日は、夫婦で決めた日で問題ありません。" } },
+    { "@type": "Question", "name": "入籍日と結婚式の日、どちらを入れればいいですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "夫婦で「結婚記念日」と決めている日を入れてください。婚姻届を提出した入籍日を記念日にする家庭もあれば、結婚式・披露宴の日を記念日にする家庭もあります。法的に決まった基準はないため、両方の日付で計算して、銀婚式・金婚式などの節目がいつになるかを比べる使い方もできます。入力した日付がサーバーに送信されることはありません。" } },
+    { "@type": "Question", "name": "結婚記念日の名称は、資料によって違うことがありますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "あります。名称や数え方には諸説あり、例えば2周年は綿婚式と藁婚式、4周年は花婚式と書籍婚式、8周年は青銅婚式とゴム婚式、20周年は磁器婚式と陶器婚式（陶婚式）、65周年はブルースターサファイア婚式と碧玉婚式、75周年はダイヤモンド金婚式とダイヤモンド婚式など、資料によって呼び方が揺れる年があります。このツールでは日本で一般に流通している名称を採用しています。25周年の銀婚式と50周年の金婚式は、どの資料でも一致しています。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="brand-link" href="../../">
+      <span class="logo-tile" aria-hidden="true">
+        <svg width="27" height="27" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="14" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="15" r="8.5" fill="#fff"/>
+          <circle cx="34" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="23" r="9.5" fill="#fff"/>
+          <ellipse cx="10.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(-18 10.5 27)"/>
+          <ellipse cx="37.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(18 37.5 27)"/>
+          <ellipse cx="24" cy="28.5" rx="7" ry="6" fill="#33503a"/>
+          <path d="M19.8 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M25 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand">ねむひつじ道具箱<small>nemuhitsuji toolbox</small></span>
+    </a>
+    <span class="count-pill">15ツール公開中</span>
+  </div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> › <a href="../">日付・暦の計算ツール</a> › 結婚記念日計算</nav>
+  <h1>結婚記念日計算ツール</h1>
+  <p class="lead">結婚日（入籍日）を入れると、今日時点で結婚何年何ヶ月何日か、次の結婚記念日まであと何日か、その記念日の名称（紙婚式・銀婚式・金婚式など）が分かります。</p>
+
+  <section class="card">
+    <div class="field"><label for="wedding-date">結婚日（入籍日など、記念日にしている日）</label>
+    <input type="date" id="wedding-date"></div>
+    <p class="note">ためしに入れてみる：
+      <button type="button" class="btn preset" data-years="0">今日</button>
+      <button type="button" class="btn preset" data-years="1">1年前の今日</button>
+      <button type="button" class="btn preset" data-years="10">10年前の今日</button>
+      <button type="button" class="btn preset" data-years="25">25年前の今日</button>
+      <button type="button" class="btn preset" data-years="50">50年前の今日</button>
+    </p>
+    <p class="note">結婚日当日は0年0ヶ月0日、1年後の同じ日付でちょうど1周年です。2月29日に結婚した場合は、うるう年でない年は2月28日を記念日として扱います。未来の日付を入れると、結婚日まであと何日かを表示します。</p>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div class="result-hero">
+          <div class="cap" id="out-label"></div>
+          <div class="big text-result" id="out-main">—</div>
+          <div class="sub" id="out-sub"></div>
+        </div>
+    <div class="result-body">
+      <table class="facts" id="out-facts"></table>
+      <button class="btn" type="button" id="copy">結果をコピー</button>
+      <button class="btn" type="button" id="share">共有リンクをコピー</button>
+      <span id="copy-msg" class="copy-msg"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>結婚記念日の名称一覧（1周年〜75周年）</h2>
+    <div id="anniversary-table"></div>
+    <p class="note">名称は15周年までは1年ごと、それ以降は5年ごとについています。名称や数え方には諸説あり、資料によって呼び方が揺れる年があります（詳しくは下の「よくある質問」）。祝日名は現在の祝日法・計算式による目安で、将来の法改正などで変わることがあります。</p>
+  </section>
+
+  <section class="card">
+    <h2>結婚記念日の名称と数え方</h2>
+    <p>結婚記念日を年ごとに祝う習慣は欧米から伝わったもので、日本では1894年（明治27年）に明治天皇と昭憲皇太后の大婚25年祝典が行われたことをきっかけに、25周年の銀婚式や50周年の金婚式が一般にも広まったとされています。日本で一般に使われる名称はイギリス式を参考にしており、15周年までは1年ごと、それ以降は5年ごとに名前がついています。</p>
+    <p>名称の素材は、1周年の紙婚式のように、はじめは安価で柔らかい日常的なものから始まり、木婚式・錫婚式・水晶婚式・銀婚式・真珠婚式・金婚式と、年を重ねるほど硬く貴重なものへ変わっていきます。夫婦の絆が年月とともに強く、価値あるものになっていく様子を表していると言われ、名称にちなんだ贈り物をする習慣もあります。</p>
+    <p>数え方は、結婚日を起点に満で数えます。結婚日当日は0年0ヶ月0日で、翌年の同じ日付でちょうど1周年です。入籍日と結婚式の日が違う場合は、夫婦で記念日と決めている日を基準にしてください。2月29日に結婚した場合は、うるう年でない年は2月28日を記念日として扱うのがこのツールの統一ルールです。なお「結婚○年目」という言い方は資料や家庭で数え方が揺れるため、お祝いの年は満年数の「○周年」で確認するのが確実です。</p>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <div class="mini-list">
+      <a class="mini-card" href="../elapsed/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5l5.5-6 3.8 3L20 9.2M14.8 9h5.2v5.2"/></svg></span>
+        <span class="txt"><span class="t">経過年月日・勤続年数計算ツール</span><span class="d">開始日から終了日までの経過を○年○ヶ月○日で表示し、次の周年日と節目の到達日も計算します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../countdown/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5v2.8c0 2.9 8 2.9 8 0V3.5M8 20.5v-2.8c0-2.9 8-2.9 8 0v2.8"/></svg></span>
+        <span class="txt"><span class="t">あと何日カウンター</span><span class="d">目標日までの残り日数を数えます。URLで共有できます。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../age/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20.5h15M5.5 20.5v-4.8A1.7 1.7 0 0 1 7.2 14h9.6a1.7 1.7 0 0 1 1.7 1.7v4.8M12 10.5V8.2M12 5.4a1.25 1.25 0 1 0 0-.01"/></svg></span>
+        <span class="txt"><span class="t">年齢計算ツール</span><span class="d">生年月日から満年齢・数え年・干支・次の誕生日までの日数を表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../days/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 15.5h7.5M13.2 13l2.6 2.5-2.6 2.5"/></svg></span>
+        <span class="txt"><span class="t">日数計算ツール</span><span class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card faq">
+    <h2>よくある質問</h2>
+    <p class="q">銀婚式と金婚式は何周年ですか？結婚日から何年何ヶ月かも分かりますか？</p>
+    <p>銀婚式は結婚25周年、金婚式は結婚50周年です。このツールでは結婚日を入れると、今日時点で結婚何年何ヶ月何日か（総日数つき）と、次の結婚記念日まであと何日か、その記念日の名称を表示します。例えば結婚日が2020年6月1日なら、2026年12月28日時点では結婚6年6ヶ月27日（総日数2,401日）で、次の記念日は7周年（銅婚式）の2027年6月1日（火）、あと155日です。</p>
+    <p class="q">「結婚○年目」と「○周年」はどう違いますか？</p>
+    <p>このツールでは、結婚日から満で数えた年数を「○周年」と表示します。結婚日当日は0年0ヶ月0日、1年後の同じ日付でちょうど1周年（紙婚式）です。「結婚○年目」という言い方は、資料や家庭によって、1周年を迎えるまでの1年間を1年目と呼ぶ場合と、1周年を迎えた年を1年目と呼ぶ場合があり、数え方には諸説あります。お祝いの年を間違えたくないときは、満年数である「○周年」で確認するのが確実です。</p>
+    <p class="q">16周年や18周年のように、名称がない年はどうなりますか？</p>
+    <p>一般に流通している結婚記念日の名称は、15周年までは1年ごと、それ以降は5年ごと（20周年・25周年・30周年…）についています。そのため16〜19周年や21〜24周年などには決まった名称がありません。このツールでは、次の記念日に名称がない場合はその旨を表示し、あわせて「次の名称付きの節目」が何周年（何婚式）でいつかを案内します。</p>
+    <p class="q">2月29日に結婚した場合、うるう年でない年の記念日は何日ですか？</p>
+    <p>このツールでは、うるう年でない年は2月28日を結婚記念日として扱います。例えば2024年2月29日に結婚した場合、1周年（紙婚式）は2025年2月28日（金）、4周年はうるう年の2028年2月29日（火）です。3月1日にお祝いする家庭もありますが、計算の統一のため2月28日扱いにしています。実際にお祝いする日は、夫婦で決めた日で問題ありません。</p>
+    <p class="q">入籍日と結婚式の日、どちらを入れればいいですか？</p>
+    <p>夫婦で「結婚記念日」と決めている日を入れてください。婚姻届を提出した入籍日を記念日にする家庭もあれば、結婚式・披露宴の日を記念日にする家庭もあります。法的に決まった基準はないため、両方の日付で計算して、銀婚式・金婚式などの節目がいつになるかを比べる使い方もできます。入力した日付がサーバーに送信されることはありません。</p>
+    <p class="q">結婚記念日の名称は、資料によって違うことがありますか？</p>
+    <p>あります。名称や数え方には諸説あり、例えば2周年は綿婚式と藁婚式、4周年は花婚式と書籍婚式、8周年は青銅婚式とゴム婚式、20周年は磁器婚式と陶器婚式（陶婚式）、65周年はブルースターサファイア婚式と碧玉婚式、75周年はダイヤモンド金婚式とダイヤモンド婚式など、資料によって呼び方が揺れる年があります。このツールでは日本で一般に流通している名称を採用しています。25周年の銀婚式と50周年の金婚式は、どの資料でも一致しています。</p>
+  </section>
+</main>
+<footer class="site">
+  <div class="foot-brand">ねむひつじ道具箱</div>
+  小さな便利ツールを、無料で。
+</footer>
+<script src="../../assets/jp-holidays.js"></script>
+<script>
+// PURE-START
+// 純粋計算：結婚記念日（テスト可能）
+// H は jp-holidays.js のAPI（holidayName を持つオブジェクト）。null なら祝日判定なし。
+// 日付はすべてローカル日付の0時として扱い、日数差はUTC換算で数える。
+// 年月加算は月末繰り下げ：対象月に同じ日付がなければその月の月末日。
+// 例）2024-02-29結婚の周年日は、うるう年でない年は2/28扱いで統一
+// （経過年月日・勤続年数ツール elapsed の周年ルールと整合）。
+// 結婚日当日は0年0ヶ月0日。名称は15周年まで1年ごと、以後5年ごと（75周年まで）。
+// 名称や数え方には諸説があるため、一般に流通している名称を採用している。
+var ANNIVERSARY_NAMES = {
+  1: '紙婚式', 2: '綿婚式', 3: '革婚式', 4: '花婚式', 5: '木婚式',
+  6: '鉄婚式', 7: '銅婚式', 8: '青銅婚式', 9: '陶器婚式', 10: '錫婚式',
+  11: '鋼鉄婚式', 12: '絹婚式', 13: 'レース婚式', 14: '象牙婚式', 15: '水晶婚式',
+  20: '磁器婚式', 25: '銀婚式', 30: '真珠婚式', 35: '珊瑚婚式', 40: 'ルビー婚式',
+  45: 'サファイア婚式', 50: '金婚式', 55: 'エメラルド婚式', 60: 'ダイヤモンド婚式',
+  65: 'ブルースターサファイア婚式', 70: 'プラチナ婚式', 75: 'ダイヤモンド金婚式'
+};
+var NAMED_YEARS = Object.keys(ANNIVERSARY_NAMES).map(Number).sort(function (a, b) { return a - b; });
+function startOfDay(d) {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+function diffDays(from, to) {
+  var a = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+  var b = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
+  return Math.round((b - a) / 86400000);
+}
+function parseISODate(text) {
+  if (typeof text !== 'string') return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!m) return null;
+  var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  var date = new Date(y, mo - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d) return null;
+  return date;
+}
+function daysInMonth(year, month) {
+  return new Date(year, month, 0).getDate();
+}
+// 年月加算（月末繰り下げ）。totalMonths は整数（負も可）。
+function addMonthsClamped(date, totalMonths) {
+  var d = startOfDay(date);
+  var total = d.getFullYear() * 12 + d.getMonth() + totalMonths;
+  var year = Math.floor(total / 12);
+  var month = total - year * 12 + 1;
+  var dim = daysInMonth(year, month);
+  var day = Math.min(d.getDate(), dim);
+  return {
+    date: new Date(year, month - 1, day),
+    clamped: day !== d.getDate(),
+    requestedDay: d.getDate()
+  };
+}
+// 結婚日から years 年後の記念日（2/29結婚は平年2/28）
+function anniversaryDate(wedding, years) {
+  return addMonthsClamped(wedding, years * 12).date;
+}
+function anniversaryName(years) {
+  return Object.prototype.hasOwnProperty.call(ANNIVERSARY_NAMES, years)
+    ? ANNIVERSARY_NAMES[years] : null;
+}
+function holidayNameOf(H, date) {
+  return H ? H.holidayName(date) : null;
+}
+// 名称付き記念日の一覧（1〜15周年と20〜75周年の5年ごと）
+function anniversaryList(H, wedding, today) {
+  var w = startOfDay(wedding);
+  var t = startOfDay(today);
+  return NAMED_YEARS.map(function (years) {
+    var date = anniversaryDate(w, years);
+    var diff = diffDays(t, date);
+    return {
+      years: years,
+      name: anniversaryName(years),
+      date: date,
+      reached: diff <= 0,
+      daysUntil: diff > 0 ? diff : 0,
+      daysSince: diff < 0 ? -diff : 0,
+      isToday: diff === 0,
+      holidayName: holidayNameOf(H, date)
+    };
+  });
+}
+function formatYMD(years, months, days) {
+  return years + '年' + months + 'ヶ月' + days + '日';
+}
+// 結婚日と今日から、経過・次の記念日・次の名称付き節目を計算する。
+// 結婚日が未来の場合は isFuture=true で、結婚日までの日数を返す。
+function weddingInfo(H, wedding, today) {
+  var w = startOfDay(wedding);
+  var t = startOfDay(today);
+  var list = anniversaryList(H, w, t);
+  if (t.getTime() < w.getTime()) {
+    var firstDate = anniversaryDate(w, 1);
+    return {
+      wedding: w,
+      today: t,
+      isFuture: true,
+      daysUntilWedding: diffDays(t, w),
+      weddingHolidayName: holidayNameOf(H, w),
+      firstAnniversary: {
+        years: 1,
+        name: anniversaryName(1),
+        date: firstDate,
+        daysUntil: diffDays(t, firstDate),
+        holidayName: holidayNameOf(H, firstDate)
+      },
+      anniversaries: list
+    };
+  }
+  // 結婚日に年月を加算した日が今日を超えない最大の総月数
+  var totalMonths = (t.getFullYear() - w.getFullYear()) * 12 + (t.getMonth() - w.getMonth());
+  while (addMonthsClamped(w, totalMonths).date.getTime() > t.getTime()) totalMonths--;
+  while (addMonthsClamped(w, totalMonths + 1).date.getTime() <= t.getTime()) totalMonths++;
+  var base = addMonthsClamped(w, totalMonths).date;
+  var years = Math.floor(totalMonths / 12);
+  var months = totalMonths - years * 12;
+  var days = diffDays(base, t);
+  var totalDays = diffDays(w, t);
+  // 次の記念日：今日が記念日当日（結婚日当日を除く）ならその日（あと0日）
+  var isAnniversaryToday = months === 0 && days === 0 && years > 0;
+  var nextYears = isAnniversaryToday ? years : years + 1;
+  var nextDate = anniversaryDate(w, nextYears);
+  // 次の名称付き節目：次の記念日以降で最初に名称がある周年（75周年まで）
+  var nextNamed = null;
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].years >= nextYears) { nextNamed = list[i]; break; }
+  }
+  // 直近に迎えた記念日（結婚1年未満は null）
+  var lastAnniversary = null;
+  if (years >= 1) {
+    var lastYears = isAnniversaryToday ? years - 1 : years;
+    if (lastYears >= 1) {
+      var lastDate = anniversaryDate(w, lastYears);
+      lastAnniversary = {
+        years: lastYears,
+        name: anniversaryName(lastYears),
+        date: lastDate,
+        daysSince: diffDays(lastDate, t),
+        holidayName: holidayNameOf(H, lastDate)
+      };
+    }
+  }
+  return {
+    wedding: w,
+    today: t,
+    isFuture: false,
+    years: years,
+    months: months,
+    days: days,
+    label: formatYMD(years, months, days),
+    totalDays: totalDays,
+    isWeddingToday: totalDays === 0,
+    isAnniversaryToday: isAnniversaryToday,
+    todayName: isAnniversaryToday ? anniversaryName(years) : null,
+    nextAnniversary: {
+      years: nextYears,
+      name: anniversaryName(nextYears),
+      date: nextDate,
+      daysUntil: diffDays(t, nextDate),
+      holidayName: holidayNameOf(H, nextDate)
+    },
+    nextNamed: nextNamed,
+    lastAnniversary: lastAnniversary,
+    anniversaries: list,
+    weddingHolidayName: holidayNameOf(H, w),
+    todayHolidayName: holidayNameOf(H, t)
+  };
+}
+// URL共有パラメータの解析（テスト可能）
+// ?date=YYYY-MM-DD
+function parseShareParams(search) {
+  var out = {};
+  if (!search) return out;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var eq = parts[i].indexOf('=');
+    if (eq < 0) continue;
+    var key, val;
+    try {
+      key = decodeURIComponent(parts[i].slice(0, eq));
+      val = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, ' '));
+    } catch (e) { continue; }
+    if (key === 'date' && parseISODate(val)) out.date = val;
+  }
+  return out;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.weddingInfo = weddingInfo;
+  window.anniversaryList = anniversaryList;
+  window.anniversaryDate = anniversaryDate;
+  window.anniversaryName = anniversaryName;
+  window.addMonthsClamped = addMonthsClamped;
+  window.parseShareParams = parseShareParams;
+  window.parseISODate = parseISODate;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    weddingInfo: weddingInfo,
+    anniversaryList: anniversaryList,
+    anniversaryDate: anniversaryDate,
+    anniversaryName: anniversaryName,
+    addMonthsClamped: addMonthsClamped,
+    formatYMD: formatYMD,
+    parseShareParams: parseShareParams,
+    parseISODate: parseISODate,
+    diffDays: diffDays,
+    ANNIVERSARY_NAMES: ANNIVERSARY_NAMES,
+    NAMED_YEARS: NAMED_YEARS
+  };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDate(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function fmtShort(d) {
+    return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + '（' + WEEKDAYS[d.getDay()] + '）';
+  }
+  function toISODate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function num(n) { return n.toLocaleString('ja-JP'); }
+  function holidaySuffix(name) { return name ? '・' + name : ''; }
+  function nameSuffix(name) { return name ? '（' + name + '）' : '（名称のない年）'; }
+
+  var today = new Date();
+  var params = window.parseShareParams(window.location.search);
+  $('wedding-date').value = params.date || '2020-06-01';
+
+  function setResult(label, main, sub, facts, copyTextValue, shareQuery) {
+    $('result').classList.add('show');
+    $('out-label').textContent = label;
+    $('out-main').textContent = main;
+    $('out-sub').textContent = sub;
+    var html = '';
+    for (var i = 0; i < facts.length; i++) {
+      html += '<tr><th>' + facts[i][0] + '</th><td>' + facts[i][1] + '</td></tr>';
+    }
+    $('out-facts').innerHTML = html;
+    window._copyText = copyTextValue;
+    var shareUrl = window.location.pathname + '?' + shareQuery;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', shareUrl);
+    }
+    window._shareUrl = window.location.origin + shareUrl;
+  }
+
+  function renderTable(info) {
+    // 次の名称付き節目の行を強調する（未来の結婚日なら1周年）
+    var highlightYears = info.isFuture ? 1
+      : (info.nextNamed ? info.nextNamed.years : null);
+    var cell = 'border-bottom:1px solid var(--line);padding:8px 4px;text-align:left;vertical-align:top;';
+    var head = cell + 'color:var(--ink-2);white-space:nowrap;';
+    var html = '<table style="width:100%;border-collapse:collapse;font-size:15px;">' +
+      '<tr><th style="' + head + '">周年</th>' +
+      '<th style="' + head + '">名称</th>' +
+      '<th style="' + head + '">日付</th>' +
+      '<th style="' + head + '">状況</th></tr>';
+    info.anniversaries.forEach(function (a) {
+      var status = a.isToday ? '本日'
+        : a.reached ? '到達済み（' + num(a.daysSince) + '日前）'
+        : 'あと' + num(a.daysUntil) + '日';
+      // 祝日名は今日以降の日付だけに付ける（過去の祝日は当時の法令と異なるため）
+      var holiday = a.reached && !a.isToday ? '' : holidaySuffix(a.holidayName);
+      var rowStyle = a.years === highlightYears ? 'background:var(--green-soft);' : '';
+      html += '<tr style="' + rowStyle + '">' +
+        '<td style="' + cell + 'white-space:nowrap;">' + a.years + '周年</td>' +
+        '<td style="' + cell + '">' + a.name + '</td>' +
+        '<td style="' + cell + '">' + fmtShort(a.date) + holiday + '</td>' +
+        '<td style="' + cell + '">' + status + '</td></tr>';
+    });
+    html += '</table>';
+    $('anniversary-table').innerHTML = html;
+  }
+
+  function render() {
+    var wedding = window.parseISODate($('wedding-date').value);
+    if (!wedding) return;
+    var info = window.weddingInfo(window.JPHolidays, wedding, today);
+    var shareQuery = 'date=' + toISODate(info.wedding);
+    if (info.isFuture) {
+      var first = info.firstAnniversary;
+      setResult(
+        '結婚日 ' + fmtShort(info.wedding) + ' まで',
+        'あと' + num(info.daysUntilWedding) + '日',
+        '1周年（' + first.name + '）は ' + fmtShort(first.date) + ' です',
+        [
+          ['結婚日', fmtDate(info.wedding) + holidaySuffix(info.weddingHolidayName)],
+          ['今日', fmtDate(info.today)],
+          ['結婚日まで', 'あと' + num(info.daysUntilWedding) + '日'],
+          ['1周年（' + first.name + '）', fmtDate(first.date) + holidaySuffix(first.holidayName) +
+            '・あと' + num(first.daysUntil) + '日']
+        ],
+        '結婚日' + fmtDate(info.wedding) + 'まであと' + num(info.daysUntilWedding) +
+          '日です。1周年（' + first.name + '）は' + fmtDate(first.date) + 'です。',
+        shareQuery
+      );
+      renderTable(info);
+      return;
+    }
+    var next = info.nextAnniversary;
+    var sub = info.isAnniversaryToday
+      ? '本日が結婚' + next.years + '周年' + nameSuffix(next.name) + 'です'
+      : info.isWeddingToday
+        ? '本日が結婚日です。1周年（' + next.name + '）は ' + fmtShort(next.date) +
+          '・あと' + num(next.daysUntil) + '日'
+        : '次の記念日は ' + next.years + '周年' + nameSuffix(next.name) + ' ' +
+          fmtShort(next.date) + holidaySuffix(next.holidayName) +
+          '・あと' + num(next.daysUntil) + '日';
+    var facts = [
+      ['結婚日', fmtDate(info.wedding)],
+      ['今日', fmtDate(info.today) + holidaySuffix(info.todayHolidayName)],
+      ['結婚してから', info.label + '（総日数' + num(info.totalDays) + '日）']
+    ];
+    if (info.isAnniversaryToday) {
+      facts.push(['本日の記念日', next.years + '周年' + nameSuffix(next.name) +
+        '・' + fmtDate(next.date) + holidaySuffix(next.holidayName)]);
+    } else {
+      facts.push(['次の結婚記念日', next.years + '周年' + nameSuffix(next.name) +
+        '・' + fmtDate(next.date) + holidaySuffix(next.holidayName) +
+        '・あと' + num(next.daysUntil) + '日']);
+    }
+    if (info.nextNamed && info.nextNamed.years !== next.years) {
+      var named = info.nextNamed;
+      facts.push(['次の名称付きの節目', named.years + '周年（' + named.name + '）・' +
+        fmtDate(named.date) + holidaySuffix(named.holidayName) +
+        '・あと' + num(named.daysUntil) + '日']);
+    } else if (!info.nextNamed) {
+      facts.push(['次の名称付きの節目', '75周年以降の名称はこのツールでは扱っていません']);
+    }
+    if (info.lastAnniversary) {
+      var last = info.lastAnniversary;
+      facts.push(['直近に迎えた記念日', last.years + '周年' + nameSuffix(last.name) +
+        '・' + fmtDate(last.date) + '（' + num(last.daysSince) + '日前）']);
+    }
+    setResult(
+      '結婚 ' + fmtShort(info.wedding) + ' から今日まで',
+      info.label,
+      sub,
+      facts,
+      '結婚日' + fmtDate(info.wedding) + 'から今日（' + fmtDate(info.today) +
+        '）まで、結婚' + info.label + '（総日数' + num(info.totalDays) + '日）です。' +
+        (info.isAnniversaryToday
+          ? '本日が結婚' + next.years + '周年' + nameSuffix(next.name) + 'です。'
+          : '次の結婚記念日は' + next.years + '周年' + nameSuffix(next.name) + 'の' +
+            fmtDate(next.date) + holidaySuffix(next.holidayName) +
+            'で、あと' + num(next.daysUntil) + '日です。'),
+      shareQuery
+    );
+    renderTable(info);
+  }
+
+  var presets = document.querySelectorAll('.preset');
+  for (var p = 0; p < presets.length; p++) {
+    presets[p].addEventListener('click', function () {
+      var years = Number(this.getAttribute('data-years'));
+      var d = window.addMonthsClamped(today, -years * 12).date;
+      $('wedding-date').value = toISODate(d);
+      render();
+    });
+  }
+  $('wedding-date').addEventListener('input', render);
+  $('wedding-date').addEventListener('change', render);
+
+  function copyText(text, okMsg) {
+    var done = function () { $('copy-msg').textContent = okMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      $('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  }
+  $('copy').addEventListener('click', function () {
+    if (window._copyText) copyText(window._copyText, 'コピーしました。');
+  });
+  $('share').addEventListener('click', function () {
+    copyText(window._shareUrl || window.location.href, '共有リンクをコピーしました。');
+  });
+  render();
+})();
+</script>
+</body>
+</html>
