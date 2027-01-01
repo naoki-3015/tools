@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>干支計算ツール｜西暦から干支（十二支）と干支60・年齢・還暦の年を表示</title>
+<meta name="description" content="西暦の年を入れると、その年の干支（十二支）と干支60（十干十二支、例：丁未・ひのとひつじ）、その年生まれの人の今年の満年齢・数え年、還暦を迎える年を表示します。同じ干支の年一覧つき。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/eto/">
+<meta property="og:title" content="干支計算ツール">
+<meta property="og:description" content="西暦から干支（十二支）と干支60（十干十二支）を判定。その年生まれの人の満年齢・数え年、還暦の年、同じ干支の年一覧も表示します。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "干支計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "description": "西暦の年から干支（十二支）と干支60（十干十二支）を判定し、その年生まれの人の今年の年齢と還暦の年、同じ干支の年一覧を表示する無料ツール。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "干支（えと）はどうやって決まりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "十干（甲・乙・丙・丁・戊・己・庚・辛・壬・癸）と十二支（子・丑・寅・卯・辰・巳・午・未・申・酉・戌・亥）を1年ずつ進めて組み合わせます。10と12の最小公倍数60で一巡するため、同じ干支（十干十二支）は60年ごとに繰り返します。西暦4年が最初の甲子（きのえね）とされ、そこから数えて決まります。" }
+    },
+    {
+      "@type": "Question",
+      "name": "2027年の干支は何ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "2027年は丁未（ひのとひつじ）、十二支は未（ひつじ）です。2026年は丙午（ひのえうま）、2028年は戊申（つちのえさる）です。" }
+    },
+    {
+      "@type": "Question",
+      "name": "還暦はなぜ60歳のお祝いなのですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "干支は60年で一巡するため、生まれた年と同じ干支に戻る満60歳（数え年61歳）の年が「暦が還る」還暦とされます。数え年では生まれた年を1歳とするため、還暦は数え年61歳で祝うのが正式とされます。" }
+    },
+    {
+      "@type": "Question",
+      "name": "干支は立春で切り替わりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "占いなどで使われる節切りでは立春（2月4日ごろ）を境に干支が切り替わるとされますが、一般的な年賀状や年齢の話題では1月1日（年の切り替わり）で扱うのが普通です。このツールは西暦の年単位で干支を表示します。" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="brand-link" href="../../">
+      <span class="logo-tile" aria-hidden="true">
+        <svg width="27" height="27" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="14" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="15" r="8.5" fill="#fff"/>
+          <circle cx="34" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="23" r="9.5" fill="#fff"/>
+          <ellipse cx="10.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(-18 10.5 27)"/>
+          <ellipse cx="37.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(18 37.5 27)"/>
+          <ellipse cx="24" cy="28.5" rx="7" ry="6" fill="#33503a"/>
+          <path d="M19.8 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M25 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand">ねむひつじ道具箱<small>nemuhitsuji toolbox</small></span>
+    </a>
+    <span class="count-pill">21ツール公開中</span>
+  </div>
+</header>
+
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> › <a href="../">日付・暦の計算ツール</a> › 干支計算</nav>
+  <h1>干支計算ツール</h1>
+  <p class="lead">西暦の年を入れると、その年の<strong>干支（十二支）と干支60（十干十二支）</strong>を表示します。その年生まれの人の<strong>今年の満年齢・数え年</strong>と、<strong>還暦を迎える年</strong>、同じ干支の年一覧もあわせて分かります。</p>
+
+  <section class="card">
+    <div class="field">
+      <label for="year">調べたい年（西暦）</label>
+      <input type="number" id="year" min="1900" max="2100" step="1" inputmode="numeric">
+      <p class="note">1900〜2100年の範囲で計算します。</p>
+    </div>
+    <p class="note">よく使う年：
+      <button type="button" class="btn preset" data-preset="this-year">今年</button>
+      <button type="button" class="btn preset" data-preset="next-year">来年</button>
+      <button type="button" class="btn preset" data-preset="plus-12">12年後（同じ十二支）</button>
+      <button type="button" class="btn preset" data-preset="minus-60">60年前（還暦の年生まれ）</button>
+    </p>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div class="result-hero">
+      <div class="big text-result" id="out-main">—</div>
+      <div class="sub" id="out-sub"></div>
+    </div>
+    <div class="result-body">
+      <div id="facts"></div>
+      <div id="eto-table" style="overflow-x:auto; margin-top:14px;"></div>
+      <p class="note">一覧は、調べた年と同じ十二支の年を12年ごとに並べたものです。干支60まで同じになるのは60年ごとです。</p>
+      <button class="btn" type="button" id="copy">結果をコピー</button>
+      <button class="btn" type="button" id="share">共有リンクをコピー</button>
+      <span id="copy-msg" class="copy-msg"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>干支の決まり</h2>
+    <p>干支は、十干（じっかん）と十二支（じゅうにし）を組み合わせた、年を数えるための古い暦の仕組みです。十干は甲・乙・丙・丁・戊・己・庚・辛・壬・癸の10種類、十二支は子・丑・寅・卯・辰・巳・午・未・申・酉・戌・亥の12種類で、どちらも1年ごとに1つずつ進みます。10と12の最小公倍数は60のため、組み合わせは60年で一巡します。この60通りの並びを干支（十干十二支、六十干支）と呼び、西暦4年が最初の甲子（きのえね）とされています。</p>
+    <p>十二支には動物が当てはめられ、子はねずみ、丑はうし、寅はとら、卯はうさぎ、辰はたつ、巳はへび、午はうま、未はひつじ、申はさる、酉はとり、戌はいぬ、亥はいのししです。十二支だけなら12年で一巡するため、同じ動物の年は12年ごとに巡ってきます。</p>
+    <p>干支が60年で一巡することから、生まれた年と同じ干支に戻る満60歳（数え年61歳）の年は「暦が還る」還暦として祝われます。このツールでは、調べた年に生まれた人が今年何歳になるかと、還暦を迎える年も表示します。</p>
+    <h2>使い方</h2>
+    <ol class="howto">
+      <li>調べたい年（西暦）を入力します。最初は今年が入っています。</li>
+      <li>その年の干支60（例：丁未）と十二支が大きく表示されます。</li>
+      <li>その年生まれの人の今年の満年齢・数え年、還暦の年が下に表示されます。</li>
+      <li>同じ十二支の年一覧（前後60年分）で、家族や知人の生まれ年も比べられます。</li>
+    </ol>
+    <h2>よくある質問</h2>
+    <div class="faq">
+      <p class="q">干支（えと）はどうやって決まりますか？</p>
+      <p class="a">十干（甲・乙・丙・丁・戊・己・庚・辛・壬・癸）と十二支（子・丑・寅・卯・辰・巳・午・未・申・酉・戌・亥）を1年ずつ進めて組み合わせます。10と12の最小公倍数60で一巡するため、同じ干支（十干十二支）は60年ごとに繰り返します。西暦4年が最初の甲子（きのえね）とされ、そこから数えて決まります。</p>
+      <p class="q">2027年の干支は何ですか？</p>
+      <p class="a">2027年は丁未（ひのとひつじ）、十二支は未（ひつじ）です。2026年は丙午（ひのえうま）、2028年は戊申（つちのえさる）です。</p>
+      <p class="q">還暦はなぜ60歳のお祝いなのですか？</p>
+      <p class="a">干支は60年で一巡するため、生まれた年と同じ干支に戻る満60歳（数え年61歳）の年が「暦が還る」還暦とされます。数え年では生まれた年を1歳とするため、還暦は数え年61歳で祝うのが正式とされます。</p>
+      <p class="q">干支は立春で切り替わりますか？</p>
+      <p class="a">占いなどで使われる節切りでは立春（2月4日ごろ）を境に干支が切り替わるとされますが、一般的な年賀状や年齢の話題では1月1日（年の切り替わり）で扱うのが普通です。このツールは西暦の年単位で干支を表示します。</p>
+    </div>
+    <h2>関連ツール</h2>
+    <div class="mini-list">
+      <a class="mini-card" href="../age/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20.5h15M5.5 20.5v-4.8A1.7 1.7 0 0 1 7.2 14h9.6a1.7 1.7 0 0 1 1.7 1.7v4.8M12 10.5V8.2M12 5.4a1.25 1.25 0 1 0 0-.01"/></svg></span>
+        <span class="txt"><span class="t">年齢計算ツール</span><span class="d">生年月日から満年齢・数え年・干支・星座、次の誕生日までの日数を表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../celebration/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M12 10v10M4 15h16M12 10c-4 0-5.5-1.2-5.5-2.8C6.5 5.4 8 4.5 9.4 5c1.7.6 2.6 2.7 2.6 5zm0 0c4 0 5.5-1.2 5.5-2.8 0-1.8-1.5-2.7-2.9-2.2C13.3 5.6 12 7.7 12 10z"/></svg></span>
+        <span class="txt"><span class="t">長寿祝い計算ツール</span><span class="d">生年月日から、還暦・古希・喜寿・傘寿・米寿・卒寿・白寿・百寿を迎える年と日付、あと何日を一覧表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../wareki/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M8 2.8V6M16 2.8V6"/></svg></span>
+        <span class="txt"><span class="t">西暦和暦変換ツール</span><span class="d">西暦の日付を和暦（令和・平成・昭和・大正・明治）に変換し、曜日と干支も表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../elapsed/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5l5.5-6 3.8 3L20 9.2M14.8 9h5.2v5.2"/></svg></span>
+        <span class="txt"><span class="t">経過年月日・勤続年数計算ツール</span><span class="d">開始日からの経過を○年○ヶ月○日・総日数・総週数で表示し、周年日（1周年・10周年など）の到達日も一覧で確認できます。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="foot-brand">ねむひつじ道具箱</div>
+  小さな便利ツールを、無料で。
+</footer>
+
+<script>
+// PURE-START
+// 純粋計算：干支（十干十二支）計算（テスト可能）
+// 干支60の起点：西暦4年が甲子（index 0）。index = (年 - 4) mod 60。
+var KAN = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+var KAN_YOMI = ['きのえ', 'きのと', 'ひのえ', 'ひのと', 'つちのえ', 'つちのと', 'かのえ', 'かのと', 'みずのえ', 'みずのと'];
+var SHI = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+var SHI_YOMI = ['ね', 'うし', 'とら', 'う', 'たつ', 'み', 'うま', 'ひつじ', 'さる', 'とり', 'いぬ', 'い'];
+var ANIMAL = ['ねずみ', 'うし', 'とら', 'うさぎ', 'たつ', 'へび', 'うま', 'ひつじ', 'さる', 'とり', 'いぬ', 'いのしし'];
+
+function mod60(n) { return ((n % 60) + 60) % 60; }
+
+function etoOfYear(year) {
+  var index = mod60(year - 4);
+  var kan = KAN[index % 10];
+  var shi = SHI[index % 12];
+  return {
+    index: index,
+    kan: kan,
+    shi: shi,
+    name: kan + shi,
+    kanYomi: KAN_YOMI[index % 10],
+    shiYomi: SHI_YOMI[index % 12],
+    animal: ANIMAL[index % 12],
+    cyclePos: index + 1
+  };
+}
+
+function etoInfo(year, currentYear) {
+  var eto = etoOfYear(year);
+  var isFuture = year > currentYear;
+  return {
+    year: year,
+    eto: eto,
+    manAgeThisYear: isFuture ? null : currentYear - year,
+    kazoeThisYear: isFuture ? null : currentYear - year + 1,
+    kanrekiYear: year + 60,
+    nextSameShiYear: year + 12,
+    prevSameShiYear: year - 12
+  };
+}
+
+function sameShiYears(year) {
+  var rows = [];
+  for (var offset = -60; offset <= 60; offset += 12) {
+    rows.push({ year: year + offset, eto: etoOfYear(year + offset), isTarget: offset === 0 });
+  }
+  return rows;
+}
+
+function parseShareParams(search) {
+  var out = {};
+  if (!search) return out;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var eq = parts[i].indexOf('=');
+    if (eq < 0) continue;
+    var key, val;
+    try {
+      key = decodeURIComponent(parts[i].slice(0, eq));
+      val = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, ' '));
+    } catch (e) { continue; }
+    if (key === 'y' && /^\d{4}$/.test(val)) {
+      var y = Number(val);
+      if (y >= 1900 && y <= 2100) out.year = y;
+    }
+  }
+  return out;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.KAN = KAN;
+  window.KAN_YOMI = KAN_YOMI;
+  window.SHI = SHI;
+  window.SHI_YOMI = SHI_YOMI;
+  window.ANIMAL = ANIMAL;
+  window.etoOfYear = etoOfYear;
+  window.etoInfo = etoInfo;
+  window.sameShiYears = sameShiYears;
+  window.parseShareParams = parseShareParams;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    KAN: KAN, KAN_YOMI: KAN_YOMI, SHI: SHI, SHI_YOMI: SHI_YOMI, ANIMAL: ANIMAL,
+    etoOfYear: etoOfYear, etoInfo: etoInfo, sameShiYears: sameShiYears,
+    parseShareParams: parseShareParams
+  };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var currentYear = new Date().getFullYear();
+  var yearEl = $('year');
+
+  var params = window.parseShareParams(window.location.search);
+  yearEl.value = params.year != null ? String(params.year) : String(currentYear);
+
+  function shareUrl() {
+    var y = parseInt(yearEl.value, 10);
+    var url = window.location.origin + window.location.pathname;
+    if (!isNaN(y) && y >= 1900 && y <= 2100) url += '?y=' + y;
+    return url;
+  }
+  function updateShareUrl() {
+    var url = shareUrl();
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', url);
+    }
+    window._shareUrl = url;
+  }
+
+  function row(k, v) {
+    return '<div class="fact"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>';
+  }
+
+  function render() {
+    $('result').classList.add('show');
+    var y = parseInt(yearEl.value, 10);
+    var info = null;
+    if (!isNaN(y) && y >= 1900 && y <= 2100) info = window.etoInfo(y, currentYear);
+    if (!info) {
+      $('out-main').textContent = '—';
+      $('out-sub').textContent = '1900〜2100年の範囲で入力してください';
+      $('facts').innerHTML = '';
+      $('eto-table').innerHTML = '';
+      window._copyText = '';
+      updateShareUrl();
+      return;
+    }
+    var e = info.eto;
+    $('out-main').textContent = e.name;
+    $('out-sub').textContent = e.kanYomi + e.shiYomi + '（' + e.shi + '年・' + e.animal + '）／干支60の' + e.cyclePos + '番目';
+
+    var facts = '';
+    facts += row('十二支', e.shi + '（' + e.shiYomi + '）― ' + e.animal);
+    facts += row('十干', e.kan + '（' + e.kanYomi + '）');
+    facts += row('干支60の順番', e.cyclePos + '番目／60');
+    if (info.manAgeThisYear != null) {
+      facts += row(y + '年生まれの人', '今年で満' + info.manAgeThisYear + '歳・数え年' + info.kazoeThisYear + '歳');
+    } else {
+      facts += row(y + '年生まれの人', 'これから生まれる年です');
+    }
+    facts += row('還暦を迎える年', info.kanrekiYear + '年（' + e.shi + '年）');
+    facts += row('前後の同じ十二支', info.prevSameShiYear + '年 ／ ' + info.nextSameShiYear + '年');
+    $('facts').innerHTML = facts;
+
+    var rows = window.sameShiYears(y).map(function (r) {
+      var ageNote;
+      if (r.year > currentYear) ageNote = '—';
+      else ageNote = '満' + (currentYear - r.year) + '歳';
+      return '<tr' + (r.isTarget ? ' class="today-row"' : '') + '><td>' + r.year + '年</td><td>' +
+        r.eto.name + '（' + r.eto.shi + '年）</td><td>' + ageNote + '</td></tr>';
+    }).join('');
+    $('eto-table').innerHTML =
+      '<table class="milestone"><thead><tr><th>年</th><th>干支</th><th>その年生まれの今年の年齢</th></tr></thead><tbody>' +
+      rows + '</tbody></table>';
+
+    window._copyText =
+      '【干支計算】\n' +
+      y + '年の干支：' + e.name + '（' + e.kanYomi + e.shiYomi + '）\n' +
+      '十二支：' + e.shi + '（' + e.animal + '）／干支60の' + e.cyclePos + '番目\n' +
+      (info.manAgeThisYear != null
+        ? 'その年生まれの人：今年で満' + info.manAgeThisYear + '歳（数え年' + info.kazoeThisYear + '歳）\n'
+        : '') +
+      '還暦を迎える年：' + info.kanrekiYear + '年\n' +
+      'https://naoki-3015.github.io/tools/date/eto/';
+    updateShareUrl();
+  }
+
+  yearEl.addEventListener('input', render);
+  yearEl.addEventListener('change', render);
+  var presetBtns = document.querySelectorAll('.preset');
+  for (var i = 0; i < presetBtns.length; i++) {
+    presetBtns[i].addEventListener('click', function () {
+      var kind = this.getAttribute('data-preset');
+      var y = parseInt(yearEl.value, 10);
+      if (isNaN(y)) y = currentYear;
+      if (kind === 'this-year') y = currentYear;
+      else if (kind === 'next-year') y = currentYear + 1;
+      else if (kind === 'plus-12') y = Math.min(2100, y + 12);
+      else if (kind === 'minus-60') y = Math.max(1900, y - 60);
+      yearEl.value = String(y);
+      render();
+    });
+  }
+
+  function copyText(text, msg) {
+    function done() { $('copy-msg').textContent = msg; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else { done(); }
+  }
+  $('copy').addEventListener('click', function () {
+    if (window._copyText) copyText(window._copyText, '結果をコピーしました');
+  });
+  $('share').addEventListener('click', function () {
+    copyText(window._shareUrl || shareUrl(), '共有リンクをコピーしました');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
