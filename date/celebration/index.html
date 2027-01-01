@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>長寿祝い計算ツール｜還暦・古希・喜寿・傘寿・米寿はいつ？生年月日から一覧表示</title>
+<meta name="description" content="生年月日を入れると、還暦・古希・喜寿・傘寿・米寿・卒寿・白寿・百寿の長寿祝いを迎える年と日付、曜日、あと何日かを一覧表示します。次の長寿祝いがどれかもすぐ分かります。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/celebration/">
+<meta property="og:title" content="長寿祝い計算ツール｜還暦・古希・喜寿・傘寿・米寿はいつ？">
+<meta property="og:description" content="生年月日から、還暦・古希・喜寿・傘寿・米寿・卒寿・白寿・百寿を迎える年・日付・あと何日を一覧表示します。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "長寿祝い計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "還暦は何歳のお祝いですか？満年齢と数え年のどちらで数えますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "還暦は数え年で61歳、満年齢では60歳のお祝いです。干支が60年で一巡して生まれた年と同じ干支に戻ることから「還暦」と呼ばれます。伝統的には長寿祝いは数え年で数えるものとされてきましたが、現在は満年齢でお祝いする家庭も増えています。このツールは数え年を基準に、迎える年と誕生日の日付を表示し、満年齢もあわせて示しています。" } },
+    { "@type": "Question", "name": "古希・喜寿・傘寿・米寿の読み方と意味を教えてください。",
+      "acceptedAnswer": { "@type": "Answer", "text": "古希（こき）は70歳で、「人生七十古来稀なり」という詩の句に由来します。喜寿（きじゅ）は77歳で、「喜」の草書体が七十七と読めることから。傘寿（さんじゅ）は80歳で、「傘」の略字が八十と読めることから。米寿（べいじゅ）は88歳で、「米」の字を分解すると八十八になることから名づけられました。いずれも数え年の年齢です。" } },
+    { "@type": "Question", "name": "長寿祝いの色には決まりがありますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "贈り物やちゃんちゃんこの色には慣習があります。還暦は赤、古希と喜寿は紫、傘寿と卒寿は黄（金茶）、米寿も黄（金茶）が一般的で、白寿と百寿は白とされています。もともと還暦の赤は魔除けの色で、赤ちゃんに還るという意味も込められています。色はあくまで慣習なので、相手の好みを優先しても問題ありません。" } },
+    { "@type": "Question", "name": "卒寿・白寿・百寿は何歳ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "卒寿（そつじゅ）は90歳で、「卒」の略字が九十と読めることから。白寿（はくじゅ）は99歳で、「百」から「一」を引くと「白」になることから。百寿（ひゃくじゅ）は100歳で、そのまま百歳のお祝いです。いずれも数え年の年齢で、このツールでは生年月日からそれぞれを迎える年と日付を計算します。" } },
+    { "@type": "Question", "name": "2月29日生まれの人の長寿祝いはどうなりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "長寿祝いを迎える年に2月29日がない場合（うるう年でない年）、このツールでは2月28日をその年の誕生日として表示しています。これは年齢計算で広く使われる扱いに合わせたものです。実際のお祝いの日は、家族で相談して2月28日か3月1日の都合のよい日にするのが一般的です。" } },
+    { "@type": "Question", "name": "緑寿（ろくじゅ）という祝いもあると聞きました。",
+      "acceptedAnswer": { "@type": "Answer", "text": "緑寿は66歳（数え年）の長寿祝いで、2004年に日本百貨店協会が提唱した比較的新しい祝いです。「緑」は6の語呂と、健康や長寿を象徴する色から来ています。還暦の次の節目として案内されることが増えていますが、このツールの一覧には伝統的な8つの祝い（還暦・古希・喜寿・傘寿・米寿・卒寿・白寿・百寿）を載せています。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="brand-link" href="../../">
+      <span class="logo-tile" aria-hidden="true">
+        <svg width="27" height="27" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="14" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="15" r="8.5" fill="#fff"/>
+          <circle cx="34" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="23" r="9.5" fill="#fff"/>
+          <ellipse cx="10.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(-18 10.5 27)"/>
+          <ellipse cx="37.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(18 37.5 27)"/>
+          <ellipse cx="24" cy="28.5" rx="7" ry="6" fill="#33503a"/>
+          <path d="M19.8 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M25 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand">ねむひつじ道具箱<small>nemuhitsuji toolbox</small></span>
+    </a>
+    <span class="count-pill">21ツール公開中</span>
+  </div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> › <a href="../">日付・暦の計算ツール</a> › 長寿祝い計算</nav>
+  <h1>長寿祝い計算ツール</h1>
+  <p class="lead">生年月日を入れると、還暦・古希・喜寿・傘寿・米寿・卒寿・白寿・百寿の長寿祝いを迎える年と日付、あと何日かを一覧で表示します。家族のお祝いの計画にどうぞ。</p>
+
+  <section class="card">
+    <div class="field"><label for="birth">生年月日</label>
+    <input type="date" id="birth"></div>
+    <p class="note">ためしに入れてみる：
+      <button type="button" class="btn preset" data-preset="today">今日</button>
+      <button type="button" class="btn preset" data-preset="minus-60">60年前の今日</button>
+      <button type="button" class="btn preset" data-preset="minus-70">70年前の今日</button>
+      <button type="button" class="btn preset" data-preset="minus-88">88年前の今日</button>
+    </p>
+    <p class="note">長寿祝いは伝統的な数え年で数えます。各祝いの日付は、その年の誕生日（数え年の年齢に達する年の誕生日）で表示しています。</p>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div class="result-hero">
+          <div class="cap" id="out-label"></div>
+          <div class="big text-result" id="out-main">—</div>
+          <div class="sub" id="out-sub"></div>
+        </div>
+    <div class="result-body">
+      <div id="facts"></div>
+      <div id="milestone-table" style="margin-top:14px;"></div>
+      <p class="note">お祝いの色は慣習です（還暦＝赤、古希・喜寿＝紫、傘寿・卒寿・米寿＝黄（金茶）、白寿・百寿＝白）。2月29日生まれで、その年に2月29日がない場合は2月28日を表示します。</p>
+      <button class="btn" type="button" id="copy">結果をコピー</button>
+      <button class="btn" type="button" id="share">共有リンクをコピー</button>
+      <span id="copy-msg" class="copy-msg"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>長寿祝いの種類と由来</h2>
+    <p>長寿祝いは、一定の年齢に達したことを祝う日本の風習です。もっとも知られている還暦は、干支が60年で一巡し、生まれた年と同じ干支に戻る61歳（数え年）のお祝いです。古希は中国の詩人・杜甫の「人生七十古来稀なり」という句に由来する70歳、喜寿は「喜」の草書体が七十七と読めることからの77歳、傘寿は「傘」の略字が八十と読めることからの80歳、米寿は「米」の字を分解すると八十八になることからの88歳です。さらに卒寿（90歳）、白寿（99歳）、百寿（100歳）と続きます。</p>
+    <p>伝統的には数え年（生まれた年を1歳とし、正月ごとに1歳増える数え方）で祝うものとされてきました。現在は満年齢で祝う家庭も増えていて、どちらが正しいという決まりはありません。このツールは数え年を基準に計算し、各祝いの満年齢も併記しています。贈り物の色には、還暦の赤のように魔除けや縁起に由来する慣習がありますが、相手の好きな色を選ぶのも喜ばれます。</p>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <div class="mini-list">
+      <a class="mini-card" href="../age/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20.5h15M5.5 20.5v-4.8A1.7 1.7 0 0 1 7.2 14h9.6a1.7 1.7 0 0 1 1.7 1.7v4.8M12 10.5V8.2M12 5.4a1.25 1.25 0 1 0 0-.01"/></svg></span>
+        <span class="txt"><span class="t">年齢計算ツール</span><span class="d">生年月日から満年齢・数え年・干支・次の誕生日までの日数を表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../eto/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/></svg></span>
+        <span class="txt"><span class="t">干支計算ツール</span><span class="d">西暦から干支（十二支）と干支60（十干十二支）、還暦の年を調べます。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../wedding-anniversary/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14.5" r="5.2"/><circle cx="15" cy="14.5" r="5.2"/><path d="M12 3.8l1.7 2.1L12 8l-1.7-2.1z"/></svg></span>
+        <span class="txt"><span class="t">結婚記念日計算ツール</span><span class="d">結婚日から次の結婚記念日と名称（銀婚式・金婚式など）を表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../elapsed/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5l5.5-6 3.8 3L20 9.2M14.8 9h5.2v5.2"/></svg></span>
+        <span class="txt"><span class="t">経過年月日・勤続年数計算ツール</span><span class="d">開始日からの経過を○年○ヶ月○日・総日数などで表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card faq">
+    <h2>よくある質問</h2>
+    <p class="q">還暦は何歳のお祝いですか？満年齢と数え年のどちらで数えますか？</p>
+    <p>還暦は数え年で61歳、満年齢では60歳のお祝いです。干支が60年で一巡して生まれた年と同じ干支に戻ることから「還暦」と呼ばれます。伝統的には長寿祝いは数え年で数えるものとされてきましたが、現在は満年齢でお祝いする家庭も増えています。このツールは数え年を基準に、迎える年と誕生日の日付を表示し、満年齢もあわせて示しています。</p>
+    <p class="q">古希・喜寿・傘寿・米寿の読み方と意味を教えてください。</p>
+    <p>古希（こき）は70歳で、「人生七十古来稀なり」という詩の句に由来します。喜寿（きじゅ）は77歳で、「喜」の草書体が七十七と読めることから。傘寿（さんじゅ）は80歳で、「傘」の略字が八十と読めることから。米寿（べいじゅ）は88歳で、「米」の字を分解すると八十八になることから名づけられました。いずれも数え年の年齢です。</p>
+    <p class="q">長寿祝いの色には決まりがありますか？</p>
+    <p>贈り物やちゃんちゃんこの色には慣習があります。還暦は赤、古希と喜寿は紫、傘寿と卒寿は黄（金茶）、米寿も黄（金茶）が一般的で、白寿と百寿は白とされています。もともと還暦の赤は魔除けの色で、赤ちゃんに還るという意味も込められています。色はあくまで慣習なので、相手の好みを優先しても問題ありません。</p>
+    <p class="q">卒寿・白寿・百寿は何歳ですか？</p>
+    <p>卒寿（そつじゅ）は90歳で、「卒」の略字が九十と読めることから。白寿（はくじゅ）は99歳で、「百」から「一」を引くと「白」になることから。百寿（ひゃくじゅ）は100歳で、そのまま百歳のお祝いです。いずれも数え年の年齢で、このツールでは生年月日からそれぞれを迎える年と日付を計算します。</p>
+    <p class="q">2月29日生まれの人の長寿祝いはどうなりますか？</p>
+    <p>長寿祝いを迎える年に2月29日がない場合（うるう年でない年）、このツールでは2月28日をその年の誕生日として表示しています。これは年齢計算で広く使われる扱いに合わせたものです。実際のお祝いの日は、家族で相談して2月28日か3月1日の都合のよい日にするのが一般的です。</p>
+    <p class="q">緑寿（ろくじゅ）という祝いもあると聞きました。</p>
+    <p>緑寿は66歳（数え年）の長寿祝いで、2004年に日本百貨店協会が提唱した比較的新しい祝いです。「緑」は6の語呂と、健康や長寿を象徴する色から来ています。還暦の次の節目として案内されることが増えていますが、このツールの一覧には伝統的な8つの祝い（還暦・古希・喜寿・傘寿・米寿・卒寿・白寿・百寿）を載せています。</p>
+  </section>
+</main>
+<footer class="site">
+  <div class="foot-brand">ねむひつじ道具箱</div>
+  小さな便利ツールを、無料で。
+</footer>
+<script src="../../assets/jp-holidays.js"></script>
+<script>
+// PURE-START
+// 純粋計算：長寿祝い計算（テスト可能）
+// H は jp-holidays.js のAPI（holidayName を持つオブジェクト）。null なら祝日判定なし。
+var CELEBRATIONS = [
+  { name: '還暦', yomi: 'かんれき', kazoe: 61, color: '赤', origin: '干支が60年で一巡し、生まれた年と同じ干支に戻るお祝い' },
+  { name: '古希', yomi: 'こき', kazoe: 70, color: '紫', origin: '「人生七十古来稀なり」の句に由来' },
+  { name: '喜寿', yomi: 'きじゅ', kazoe: 77, color: '紫', origin: '「喜」の草書体が七十七と読めることから' },
+  { name: '傘寿', yomi: 'さんじゅ', kazoe: 80, color: '黄（金茶）', origin: '「傘」の略字が八十と読めることから' },
+  { name: '米寿', yomi: 'べいじゅ', kazoe: 88, color: '黄（金茶）', origin: '「米」の字を分解すると八十八になることから' },
+  { name: '卒寿', yomi: 'そつじゅ', kazoe: 90, color: '黄（金茶）', origin: '「卒」の略字が九十と読めることから' },
+  { name: '白寿', yomi: 'はくじゅ', kazoe: 99, color: '白', origin: '「百」から「一」を引くと「白」になることから' },
+  { name: '百寿', yomi: 'ひゃくじゅ', kazoe: 100, color: '白', origin: '百歳のお祝い' }
+];
+var WEEKDAY_JA = ['日', '月', '火', '水', '木', '金', '土'];
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function toISODate(date) {
+  return date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate());
+}
+function parseISODate(text) {
+  if (typeof text !== 'string') return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!m) return null;
+  var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  var date = new Date(y, mo - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d) return null;
+  return date;
+}
+function diffDays(from, to) {
+  var a = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+  var b = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
+  return Math.round((b - a) / 86400000);
+}
+function formatDateLong(date) {
+  return date.getFullYear() + '年' + (date.getMonth() + 1) + '月' + date.getDate() +
+    '日（' + WEEKDAY_JA[date.getDay()] + '）';
+}
+// 数え年 kazoe の祝いの日付：生まれた年を1歳とし、kazoe 歳になる年の誕生日。
+// 2月29日生まれでその年に2月29日がない場合は2月28日（adjusted=true）。
+function celebrationDate(birth, kazoe) {
+  var year = birth.getFullYear() + kazoe - 1;
+  var month = birth.getMonth(), day = birth.getDate();
+  var date = new Date(year, month, day);
+  var adjusted = false;
+  if (date.getMonth() !== month) { // 2/29 → 3/1 にずれた場合
+    date = new Date(year, month, day - 1); // 2/28
+    adjusted = true;
+  }
+  return { date: date, adjusted: adjusted };
+}
+function celebrationInfo(H, birth, today) {
+  var rows = CELEBRATIONS.map(function (c) {
+    var res = celebrationDate(birth, c.kazoe);
+    var days = diffDays(today, res.date);
+    return {
+      name: c.name,
+      yomi: c.yomi,
+      kazoe: c.kazoe,
+      manAge: c.kazoe - 1,
+      color: c.color,
+      origin: c.origin,
+      date: res.date,
+      adjusted: res.adjusted,
+      weekday: res.date.getDay(),
+      holiday: H ? H.holidayName(res.date) : null,
+      daysUntil: days,
+      status: days < 0 ? 'past' : (days === 0 ? 'today' : 'future')
+    };
+  });
+  var next = null;
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i].daysUntil >= 0) { next = rows[i]; break; }
+  }
+  return { birth: birth, today: today, rows: rows, next: next };
+}
+function statusLabel(row) {
+  if (row.status === 'past') return (-row.daysUntil) + '日前（到達済み）';
+  if (row.status === 'today') return '今日がお祝いの日です';
+  return 'あと' + row.daysUntil + '日';
+}
+function parseShareParams(search) {
+  var out = {};
+  if (!search) return out;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var eq = parts[i].indexOf('=');
+    if (eq < 0) continue;
+    var key, val;
+    try {
+      key = decodeURIComponent(parts[i].slice(0, eq));
+      val = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, ' '));
+    } catch (e) { continue; }
+    if (key === 'date' && parseISODate(val)) out.date = val;
+  }
+  return out;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.CELEBRATIONS = CELEBRATIONS;
+  window.parseISODate = parseISODate;
+  window.toISODate = toISODate;
+  window.diffDays = diffDays;
+  window.formatDateLong = formatDateLong;
+  window.celebrationDate = celebrationDate;
+  window.celebrationInfo = celebrationInfo;
+  window.statusLabel = statusLabel;
+  window.parseShareParams = parseShareParams;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    CELEBRATIONS: CELEBRATIONS,
+    parseISODate: parseISODate,
+    toISODate: toISODate,
+    diffDays: diffDays,
+    formatDateLong: formatDateLong,
+    celebrationDate: celebrationDate,
+    celebrationInfo: celebrationInfo,
+    statusLabel: statusLabel,
+    parseShareParams: parseShareParams
+  };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var fmt = window.formatDateLong;
+
+  var params = window.parseShareParams(window.location.search);
+  if (params.date) {
+    $('birth').value = params.date;
+  } else {
+    var now = new Date();
+    $('birth').value = window.toISODate(new Date(now.getFullYear() - 60, now.getMonth(), now.getDate()));
+  }
+
+  function renderFacts(info) {
+    var next = info.next;
+    var rows = [
+      ['生年月日', fmt(info.birth)],
+      ['次の長寿祝い', next ? next.name + '（' + fmt(next.date) + '）' : '百寿まで全て到達済み'],
+      ['到達済みの祝い', info.rows.filter(function (r) { return r.status === 'past'; }).length + '件 / 8件']
+    ];
+    var html = '<table class="facts">';
+    rows.forEach(function (r) {
+      html += '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>';
+    });
+    html += '</table>';
+    $('facts').innerHTML = html;
+  }
+  function renderTable(info) {
+    var cell = 'border-bottom:1px solid var(--line);padding:8px 4px;text-align:left;vertical-align:top;';
+    var head = cell + 'color:var(--ink-2);';
+    var html = '<table style="width:100%;border-collapse:collapse;font-size:15px;">' +
+      '<tr><th style="' + head + '">祝い</th>' +
+      '<th style="' + head + '">日付</th>' +
+      '<th style="' + head + '">あと何日</th></tr>';
+    info.rows.forEach(function (row) {
+      var isNext = info.next && row.name === info.next.name;
+      var rowStyle = isNext ? 'background:var(--green-soft);' : '';
+      var holiday = row.holiday ? '<span class="badge">' + row.holiday + '</span>' : '';
+      html += '<tr style="' + rowStyle + '">' +
+        '<td style="' + cell + 'font-weight:700;white-space:nowrap;">' + row.name +
+          '<br><span style="color:var(--ink-2);font-size:13px;font-weight:400;">数え' + row.kazoe +
+          '歳・満' + row.manAge + '歳</span></td>' +
+        '<td style="' + cell + '">' + fmt(row.date) + holiday +
+          (row.adjusted ? '<br><span style="color:var(--ink-2);font-size:13px;">※その年に2月29日がないため2月28日</span>' : '') + '</td>' +
+        '<td style="' + cell + '">' + window.statusLabel(row) + '</td></tr>';
+    });
+    html += '</table>';
+    $('milestone-table').innerHTML = html;
+  }
+
+  function render() {
+    var birth = window.parseISODate($('birth').value);
+    if (!birth) return;
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var info = window.celebrationInfo(window.JPHolidays || null, birth, today);
+    var shareUrl = window.location.pathname + '?date=' + encodeURIComponent($('birth').value);
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', shareUrl);
+    }
+    window._shareUrl = window.location.origin + shareUrl;
+
+    $('result').classList.add('show');
+    var next = info.next;
+    if (next) {
+      $('out-label').textContent = '次の長寿祝いは';
+      $('out-main').textContent = next.name + '（' + next.yomi + '）';
+      $('out-sub').textContent = fmt(next.date) + '・数え' + next.kazoe + '歳（満' + next.manAge + '歳）・' +
+        window.statusLabel(next) + '。お祝いの色は' + next.color + 'です';
+    } else {
+      $('out-label').textContent = '長寿祝いは';
+      $('out-main').textContent = '百寿まで到達済み';
+      $('out-sub').textContent = '8つの長寿祝いをすべて迎えています';
+    }
+    renderFacts(info);
+    renderTable(info);
+    var lines = info.rows.map(function (row) {
+      return row.name + '：' + fmt(row.date) + '（数え' + row.kazoe + '歳・満' + row.manAge + '歳、' +
+        window.statusLabel(row) + '）';
+    });
+    window._copyText = fmt(birth) + '生まれの長寿祝い\n' + lines.join('\n');
+  }
+
+  var presets = document.querySelectorAll('.preset');
+  for (var p = 0; p < presets.length; p++) {
+    presets[p].addEventListener('click', function () {
+      var kind = this.getAttribute('data-preset');
+      var now = new Date();
+      var years = kind === 'minus-60' ? 60 : kind === 'minus-70' ? 70 : kind === 'minus-88' ? 88 : 0;
+      $('birth').value = window.toISODate(
+        new Date(now.getFullYear() - years, now.getMonth(), now.getDate()));
+      render();
+    });
+  }
+  $('birth').addEventListener('input', render);
+  $('birth').addEventListener('change', render);
+
+  function copyText(text, okMsg) {
+    var done = function () { $('copy-msg').textContent = okMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      $('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  }
+  $('copy').addEventListener('click', function () {
+    if (window._copyText) copyText(window._copyText, 'コピーしました。');
+  });
+  $('share').addEventListener('click', function () {
+    copyText(window._shareUrl || window.location.href, '共有リンクをコピーしました。');
+  });
+  render();
+})();
+</script>
+</body>
+</html>
