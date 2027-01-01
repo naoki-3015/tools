@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>時差・タイムゾーン変換ツール｜東京の日時を世界の主要都市の時刻に変換（夏時間対応）</title>
+<meta name="description" content="日時と基準都市（デフォルトは東京）を入れると、ソウル・上海・シンガポール・バンコク・デリー・ドバイ・ロンドン・パリ・ニューヨーク・ロサンゼルス・ホノルル・シドニーなど主要16都市の日時・曜日・東京との時差を一覧表示します。夏時間（サマータイム）にも自動対応し、前日・翌日になる都市も明示します。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/timezone/">
+<meta property="og:title" content="時差・タイムゾーン変換ツール｜東京の日時を世界の主要都市の時刻に変換（夏時間対応）">
+<meta property="og:description" content="東京など基準都市の日時を、世界の主要16都市の日時・曜日・東京との時差に変換。夏時間に自動対応し、前日・翌日になる都市も明示します。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "時差・タイムゾーン変換ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "東京の正午は、ニューヨークやロンドンでは何時ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "季節によって変わります。例えば2027年1月1日12:00（東京）なら、ロンドンは同日03:00、ニューヨークは前日（2026年12月31日）22:00です。夏時間中の2027年7月1日12:00（東京）なら、ロンドンは同日04:00、ニューヨークは前日23:00になります。欧米が夏時間の間は、東京との時差が1時間縮まります。このツールでは日時を入れるだけで、夏時間を自動で判定して変換します。" } },
+    { "@type": "Question", "name": "夏時間（サマータイム）とは何ですか？いつからいつまでですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "夏時間は、夏の間だけ時計を1時間進める制度です。アメリカやヨーロッパではおおむね3月から11月頃まで実施され、その間は東京との時差が通常より1時間縮まります。開始日・終了日は国や地域によって異なります。シドニーやオークランドなど南半球では季節が逆のため、夏時間はおおむね10月から4月頃で、北半球の冬の間に時差が広がります。日本・韓国・中国などでは現在実施されていません。このツールは入力した日時に合わせて各都市の夏時間を自動判定し、夏時間中の都市には「夏時間」と表示します。" } },
+    { "@type": "Question", "name": "なぜニューヨークやホノルルは「前日」になるのですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "地球の自転に合わせて、東の地域ほど時刻が進んでいるためです。東京は世界の中でも時刻が進んだ側にあり、太平洋を越えたアメリカやホノルルは日付変更線の向こう側で、東京より日付が1日遅れています。例えば東京が金曜日の正午でも、ニューヨークはまだ木曜日の夜です。逆にシドニーやオークランドは東京より時刻が進んでいるため、東京の深夜にはすでに翌日になっていることがあります。このツールでは基準日と日付がずれる都市に「前日」「翌日」と明示します。" } },
+    { "@type": "Question", "name": "UTCとは何ですか？日本の時刻とどう関係しますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "UTCは協定世界時といい、世界の標準時を決める基準です。各都市の時刻は「UTCから何時間ずれているか」で表され、日本標準時（JST）はUTC+9、つまりUTCより9時間進んでいます。例えば東京の2027年1月1日12:00は、UTCでは同日03:00です。冬のロンドンはUTC+0でUTCと同じ時刻、ニューヨークは冬がUTC-5、夏時間がUTC-4です。海外の会議案内や航空券でUTC表記を見かけたら、このツールで東京の時刻に直して確認できます。" } },
+    { "@type": "Question", "name": "ソウルや上海、デリーとの時差はどれくらいですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "ソウルは東京と時差がなく、同じ時刻です。上海とシンガポールは東京より1時間遅れ、バンコクは2時間遅れ、ドバイは5時間遅れです。デリーは東京より3時間30分遅れで、30分単位の時差がある都市の代表例です。これらの都市は夏時間を実施していないため、時差は一年を通して変わりません。一覧表の「東京との時差」列で、各都市が東京より何時間進んでいるか・遅れているかを確認できます。" } },
+    { "@type": "Question", "name": "夏時間の切り替わりで、存在しない時刻や2回ある時刻はどう扱われますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "夏時間の開始日は時計が1時間進むため、例えばニューヨークでは午前2時台が存在しません。基準都市にその時刻を入れた場合、このツールは夏時間側の時刻に繰り上げて変換し、その旨を表示します。逆に夏時間の終了日は時計が1時間戻るため、午前1時台が2回現れます。その場合は最初に現れる時刻（夏時間側）として変換し、その旨を表示します。会議の約束などで切り替わり前後の時刻を扱うときは、表示された注記を確認してください。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="brand-link" href="../../">
+      <span class="logo-tile" aria-hidden="true">
+        <svg width="27" height="27" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="14" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="15" r="8.5" fill="#fff"/>
+          <circle cx="34" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="23" r="9.5" fill="#fff"/>
+          <ellipse cx="10.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(-18 10.5 27)"/>
+          <ellipse cx="37.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(18 37.5 27)"/>
+          <ellipse cx="24" cy="28.5" rx="7" ry="6" fill="#33503a"/>
+          <path d="M19.8 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M25 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand">ねむひつじ道具箱<small>nemuhitsuji toolbox</small></span>
+    </a>
+    <span class="count-pill">16ツール公開中</span>
+  </div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> › <a href="../">日付・暦の計算ツール</a> › 時差・タイムゾーン変換</nav>
+  <h1>時差・タイムゾーン変換ツール</h1>
+  <p class="lead">日時と基準都市を入れると、世界の主要16都市では何月何日の何時か、東京との時差がどれくらいかを一覧で表示します。夏時間（サマータイム）にも自動で対応します。</p>
+
+  <section class="card">
+    <div class="field"><label for="base-datetime">基準の日時</label>
+    <input type="datetime-local" id="base-datetime"></div>
+    <div class="field"><label for="base-city">基準都市</label>
+    <select id="base-city">
+      <option value="tokyo" selected>東京</option>
+      <option value="seoul">ソウル</option>
+      <option value="shanghai">上海</option>
+      <option value="singapore">シンガポール</option>
+      <option value="bangkok">バンコク</option>
+      <option value="delhi">デリー</option>
+      <option value="dubai">ドバイ</option>
+      <option value="london">ロンドン</option>
+      <option value="paris">パリ</option>
+      <option value="new-york">ニューヨーク</option>
+      <option value="chicago">シカゴ</option>
+      <option value="denver">デンバー</option>
+      <option value="los-angeles">ロサンゼルス</option>
+      <option value="honolulu">ホノルル</option>
+      <option value="sydney">シドニー</option>
+      <option value="auckland">オークランド</option>
+    </select></div>
+    <p class="note">ためしに入れてみる：
+      <button type="button" class="btn preset" data-preset="now">今すぐ</button>
+      <button type="button" class="btn preset" data-preset="today-9">今日の午前9時（東京）</button>
+      <button type="button" class="btn preset" data-preset="today-noon">今日の正午（東京）</button>
+      <button type="button" class="btn preset" data-preset="tomorrow-noon">明日の正午（東京）</button>
+    </p>
+    <p class="note">入力した日時は基準都市の現地時刻として扱います。海外の現地時刻を東京の時刻に直したいときは、基準都市をその都市に変えてください。夏時間の切り替わりで存在しない時刻を入れた場合は、夏時間側の時刻に繰り上げて変換し、その旨を表示します。</p>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div class="result-hero">
+          <div class="cap" id="out-label"></div>
+          <div class="big text-result" id="out-main">—</div>
+          <div class="sub" id="out-sub"></div>
+        </div>
+    <div class="result-body">
+      <div id="timezone-table" style="overflow-x:auto;"></div>
+      <p class="note">「東京との時差」は、その日時の実際の時差です。夏時間中の都市は時差が通常と1時間変わり、「夏時間」と表示します。日付が基準日とずれる都市には「前日」「翌日」と表示します。</p>
+      <button class="btn" type="button" id="copy">結果をコピー</button>
+      <button class="btn" type="button" id="share">共有リンクをコピー</button>
+      <span id="copy-msg" class="copy-msg"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>時差の決まりと夏時間</h2>
+    <p>地球は約24時間で1回転するため、経度15度ごとに太陽の位置が1時間分ずれます。世界各地の標準時はこの考え方を土台に、国や地域ごとに「協定世界時（UTC）から何時間ずらすか」を決めて運用されています。日本標準時（JST）は東経135度を基準とするUTC+9で、東京の正午はUTCでは午前3時です。時差は必ずしも1時間単位ではなく、デリー（UTC+5:30）のように30分単位の地域もあります。</p>
+    <p>夏時間（サマータイム）は、夏の間だけ時計を1時間進める制度で、アメリカやヨーロッパではおおむね3月から11月頃まで実施されます。その間は東京との時差が1時間縮まるため、「ニューヨークは東京より14時間遅れ」という覚え方は冬だけの話で、夏時間中は13時間遅れになります。シドニーやオークランドなど南半球では季節が逆で、夏時間はおおむね10月から4月頃。北半球の冬に時差が広がります。日本・韓国・中国などでは現在実施されていません。</p>
+    <p>太平洋上には日付変更線があり、その西側（日本など）と東側（アメリカなど）では日付が1日ずれます。東京が金曜日の正午でもニューヨークは木曜日の夜、というのはこのためです。逆にオークランドは東京より3時間（夏時間中は4時間）進んでいるため、東京の夜遅くにはすでに翌日になっています。海外との会議や配信の開始時刻を決めるときは、時刻だけでなく日付と曜日まで確認するのが確実です。</p>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <div class="mini-list">
+      <a class="mini-card" href="../time-calc/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg></span>
+        <span class="txt"><span class="t">時間計算ツール</span><span class="d">○時間後・○時間前の日時、休憩を引いた勤務時間、時間の足し算を計算します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../weekday/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15.2" r="1.7" fill="currentColor" stroke="none"/></svg></span>
+        <span class="txt"><span class="t">曜日計算ツール</span><span class="d">日付から曜日・祝日名・和暦を判定し、「第3月曜日は何日？」の逆算も表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../days/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 15.5h7.5M13.2 13l2.6 2.5-2.6 2.5"/></svg></span>
+        <span class="txt"><span class="t">日数計算ツール</span><span class="d">2つの日付の間の日数・曜日・土日数・祝日数を計算します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../countdown/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5v2.8c0 2.9 8 2.9 8 0V3.5M8 20.5v-2.8c0-2.9 8-2.9 8 0v2.8"/></svg></span>
+        <span class="txt"><span class="t">あと何日カウンター</span><span class="d">目標日までの残り日数を数えます。URLで共有できます。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card faq">
+    <h2>よくある質問</h2>
+    <p class="q">東京の正午は、ニューヨークやロンドンでは何時ですか？</p>
+    <p>季節によって変わります。例えば2027年1月1日12:00（東京）なら、ロンドンは同日03:00、ニューヨークは前日（2026年12月31日）22:00です。夏時間中の2027年7月1日12:00（東京）なら、ロンドンは同日04:00、ニューヨークは前日23:00になります。欧米が夏時間の間は、東京との時差が1時間縮まります。このツールでは日時を入れるだけで、夏時間を自動で判定して変換します。</p>
+    <p class="q">夏時間（サマータイム）とは何ですか？いつからいつまでですか？</p>
+    <p>夏時間は、夏の間だけ時計を1時間進める制度です。アメリカやヨーロッパではおおむね3月から11月頃まで実施され、その間は東京との時差が通常より1時間縮まります。開始日・終了日は国や地域によって異なります。シドニーやオークランドなど南半球では季節が逆のため、夏時間はおおむね10月から4月頃で、北半球の冬の間に時差が広がります。日本・韓国・中国などでは現在実施されていません。このツールは入力した日時に合わせて各都市の夏時間を自動判定し、夏時間中の都市には「夏時間」と表示します。</p>
+    <p class="q">なぜニューヨークやホノルルは「前日」になるのですか？</p>
+    <p>地球の自転に合わせて、東の地域ほど時刻が進んでいるためです。東京は世界の中でも時刻が進んだ側にあり、太平洋を越えたアメリカやホノルルは日付変更線の向こう側で、東京より日付が1日遅れています。例えば東京が金曜日の正午でも、ニューヨークはまだ木曜日の夜です。逆にシドニーやオークランドは東京より時刻が進んでいるため、東京の深夜にはすでに翌日になっていることがあります。このツールでは基準日と日付がずれる都市に「前日」「翌日」と明示します。</p>
+    <p class="q">UTCとは何ですか？日本の時刻とどう関係しますか？</p>
+    <p>UTCは協定世界時といい、世界の標準時を決める基準です。各都市の時刻は「UTCから何時間ずれているか」で表され、日本標準時（JST）はUTC+9、つまりUTCより9時間進んでいます。例えば東京の2027年1月1日12:00は、UTCでは同日03:00です。冬のロンドンはUTC+0でUTCと同じ時刻、ニューヨークは冬がUTC-5、夏時間がUTC-4です。海外の会議案内や航空券でUTC表記を見かけたら、このツールで東京の時刻に直して確認できます。</p>
+    <p class="q">ソウルや上海、デリーとの時差はどれくらいですか？</p>
+    <p>ソウルは東京と時差がなく、同じ時刻です。上海とシンガポールは東京より1時間遅れ、バンコクは2時間遅れ、ドバイは5時間遅れです。デリーは東京より3時間30分遅れで、30分単位の時差がある都市の代表例です。これらの都市は夏時間を実施していないため、時差は一年を通して変わりません。一覧表の「東京との時差」列で、各都市が東京より何時間進んでいるか・遅れているかを確認できます。</p>
+    <p class="q">夏時間の切り替わりで、存在しない時刻や2回ある時刻はどう扱われますか？</p>
+    <p>夏時間の開始日は時計が1時間進むため、例えばニューヨークでは午前2時台が存在しません。基準都市にその時刻を入れた場合、このツールは夏時間側の時刻に繰り上げて変換し、その旨を表示します。逆に夏時間の終了日は時計が1時間戻るため、午前1時台が2回現れます。その場合は最初に現れる時刻（夏時間側）として変換し、その旨を表示します。会議の約束などで切り替わり前後の時刻を扱うときは、表示された注記を確認してください。</p>
+  </section>
+</main>
+<footer class="site">
+  <div class="foot-brand">ねむひつじ道具箱</div>
+  小さな便利ツールを、無料で。
+</footer>
+<script>
+// PURE-START
+// 純粋計算：時差・タイムゾーン変換（テスト可能）
+// 変換は Intl.DateTimeFormat の timeZone に任せ、夏時間（DST）を正しく扱う。
+// 固定オフセットはハードコードせず、表示用の時差もその日時の実オフセットから算出する。
+var CITIES = [
+  { id: 'tokyo', name: '東京', tz: 'Asia/Tokyo' },
+  { id: 'seoul', name: 'ソウル', tz: 'Asia/Seoul' },
+  { id: 'shanghai', name: '上海', tz: 'Asia/Shanghai' },
+  { id: 'singapore', name: 'シンガポール', tz: 'Asia/Singapore' },
+  { id: 'bangkok', name: 'バンコク', tz: 'Asia/Bangkok' },
+  { id: 'delhi', name: 'デリー', tz: 'Asia/Kolkata' },
+  { id: 'dubai', name: 'ドバイ', tz: 'Asia/Dubai' },
+  { id: 'london', name: 'ロンドン', tz: 'Europe/London' },
+  { id: 'paris', name: 'パリ', tz: 'Europe/Paris' },
+  { id: 'new-york', name: 'ニューヨーク', tz: 'America/New_York' },
+  { id: 'chicago', name: 'シカゴ', tz: 'America/Chicago' },
+  { id: 'denver', name: 'デンバー', tz: 'America/Denver' },
+  { id: 'los-angeles', name: 'ロサンゼルス', tz: 'America/Los_Angeles' },
+  { id: 'honolulu', name: 'ホノルル', tz: 'Pacific/Honolulu' },
+  { id: 'sydney', name: 'シドニー', tz: 'Australia/Sydney' },
+  { id: 'auckland', name: 'オークランド', tz: 'Pacific/Auckland' }
+];
+var WEEKDAY_JA = ['日', '月', '火', '水', '木', '金', '土'];
+var WEEKDAY_EN = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+function cityById(id) {
+  for (var i = 0; i < CITIES.length; i++) {
+    if (CITIES[i].id === id) return CITIES[i];
+  }
+  return null;
+}
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+// "YYYY-MM-DDTHH:MM"（秒つきも可）を検証して部品に分解する。不正なら null。
+function parseLocalDateTime(text) {
+  if (typeof text !== 'string') return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(text);
+  if (!m) return null;
+  var p = {
+    year: Number(m[1]), month: Number(m[2]), day: Number(m[3]),
+    hour: Number(m[4]), minute: Number(m[5]), second: m[6] ? Number(m[6]) : 0
+  };
+  if (p.month < 1 || p.month > 12 || p.hour > 23 || p.minute > 59 || p.second > 59) return null;
+  var check = new Date(Date.UTC(p.year, p.month - 1, p.day));
+  if (check.getUTCFullYear() !== p.year || check.getUTCMonth() !== p.month - 1 ||
+      check.getUTCDate() !== p.day) return null;
+  return p;
+}
+function partsToUTCms(p) {
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second || 0);
+}
+var formatterCache = {};
+function formatterFor(tz) {
+  if (!formatterCache[tz]) {
+    formatterCache[tz] = new Intl.DateTimeFormat('en-GB', {
+      timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+      hourCycle: 'h23', weekday: 'short'
+    });
+  }
+  return formatterCache[tz];
+}
+// 絶対時刻 date を tz の現地時刻の部品に分解する
+function partsInZone(date, tz) {
+  var raw = formatterFor(tz).formatToParts(date);
+  var p = { second: 0 };
+  for (var i = 0; i < raw.length; i++) {
+    var type = raw[i].type, value = raw[i].value;
+    if (type === 'weekday') p.weekday = WEEKDAY_EN[value];
+    else if (type !== 'literal') p[type] = Number(value);
+  }
+  if (p.hour === 24) p.hour = 0; // h23 でも環境により24時表記になる場合の保険
+  return p;
+}
+// その絶対時刻における tz の UTC からのずれ（分）。夏時間中はその分を含む実オフセット。
+function offsetMinutesAt(date, tz) {
+  var p = partsInZone(date, tz);
+  var asUTC = partsToUTCms(p);
+  var truncated = Math.floor(date.getTime() / 1000) * 1000;
+  return Math.round((asUTC - truncated) / 60000);
+}
+// tz の現地時刻 parts を絶対時刻に変換する。
+// 夏時間開始で存在しない時刻（時計が進む間の時刻）は夏時間側へ繰り上げ、
+// 夏時間終了で2回現れる時刻は最初に現れる側（夏時間側）を採用する。
+function zonedTimeToUtc(parts, tz) {
+  var wall = partsToUTCms(parts);
+  var utc = wall;
+  var prev = null;
+  for (var i = 0; i < 4; i++) {
+    var next = wall - offsetMinutesAt(new Date(utc), tz) * 60000;
+    if (next === utc) break;
+    prev = utc;
+    utc = next;
+  }
+  var date = new Date(utc);
+  var roundTrip = partsInZone(date, tz);
+  var adjusted = null;
+  if (partsToUTCms(roundTrip) !== wall) {
+    // 存在しない時刻：振動する2候補の遅い方（夏時間側へ繰り上げ）を採用
+    var later = Math.max(utc, prev === null ? utc : prev);
+    date = new Date(later);
+    adjusted = 'gap';
+  } else {
+    // 2回現れる時刻か：前後2時間以内に同じ現地時刻で別オフセットの瞬間があるか
+    var offset = offsetMinutesAt(date, tz);
+    var deltas = [-7200000, -3600000, -1800000, 1800000, 3600000, 7200000];
+    for (var j = 0; j < deltas.length; j++) {
+      var other = new Date(date.getTime() + deltas[j]);
+      if (partsToUTCms(partsInZone(other, tz)) === wall &&
+          offsetMinutesAt(other, tz) !== offset) {
+        adjusted = 'ambiguous';
+        break;
+      }
+    }
+  }
+  return { date: date, adjusted: adjusted };
+}
+// 夏時間中かどうか：その年の1月と7月のオフセットの小さい方を標準時とみなし、
+// 現在のオフセットがそれより大きければ夏時間中（南半球でも成立する）。
+function isDSTAt(date, tz) {
+  var year = partsInZone(date, tz).year;
+  var jan = offsetMinutesAt(new Date(Date.UTC(year, 0, 15, 12)), tz);
+  var jul = offsetMinutesAt(new Date(Date.UTC(year, 6, 15, 12)), tz);
+  var standard = Math.min(jan, jul);
+  return offsetMinutesAt(date, tz) > standard;
+}
+function formatOffset(minutes) {
+  var sign = minutes < 0 ? '-' : '+';
+  var abs = Math.abs(minutes);
+  var h = Math.floor(abs / 60), m = abs % 60;
+  return 'UTC' + sign + h + (m ? ':' + pad2(m) : '');
+}
+function formatDiffMinutes(diff) {
+  var abs = Math.abs(diff);
+  var h = Math.floor(abs / 60), m = abs % 60;
+  if (h && m) return h + '時間' + m + '分';
+  if (h) return h + '時間';
+  return m + '分';
+}
+// 東京との時差ラベル（diff = 都市のオフセット − 東京のオフセット、分）
+function diffLabelFromTokyo(diff) {
+  if (diff === 0) return '東京と同じ';
+  if (diff > 0) return '東京より' + formatDiffMinutes(diff) + '進み';
+  return '東京より' + formatDiffMinutes(diff) + '遅れ';
+}
+function dayDiffLabel(dayDiff) {
+  if (dayDiff === 0) return '';
+  if (dayDiff === -1) return '前日';
+  if (dayDiff === 1) return '翌日';
+  return dayDiff < 0 ? (-dayDiff) + '日前' : dayDiff + '日後';
+}
+function formatPartsDate(p) {
+  return p.year + '年' + p.month + '月' + p.day + '日（' + WEEKDAY_JA[p.weekday] + '）';
+}
+function formatPartsShort(p) {
+  return p.month + '/' + p.day + '（' + WEEKDAY_JA[p.weekday] + '）';
+}
+function formatPartsTime(p) {
+  return pad2(p.hour) + ':' + pad2(p.minute);
+}
+function partsToInputValue(p) {
+  return p.year + '-' + pad2(p.month) + '-' + pad2(p.day) + 'T' +
+    pad2(p.hour) + ':' + pad2(p.minute);
+}
+// 基準都市の現地日時 parts を全都市へ変換する
+function convertAll(parts, baseId) {
+  var base = cityById(baseId) || CITIES[0];
+  var resolved = zonedTimeToUtc(parts, base.tz);
+  var instant = resolved.date;
+  var tokyoOffset = offsetMinutesAt(instant, 'Asia/Tokyo');
+  var baseParts = partsInZone(instant, base.tz);
+  var baseDayMs = Date.UTC(baseParts.year, baseParts.month - 1, baseParts.day);
+  var rows = CITIES.map(function (city) {
+    var p = partsInZone(instant, city.tz);
+    var offset = offsetMinutesAt(instant, city.tz);
+    var dayDiff = Math.round(
+      (Date.UTC(p.year, p.month - 1, p.day) - baseDayMs) / 86400000);
+    return {
+      id: city.id,
+      name: city.name,
+      tz: city.tz,
+      parts: p,
+      weekday: p.weekday,
+      offsetMinutes: offset,
+      offsetLabel: formatOffset(offset),
+      diffFromTokyoMinutes: offset - tokyoOffset,
+      diffLabel: diffLabelFromTokyo(offset - tokyoOffset),
+      isDST: isDSTAt(instant, city.tz),
+      isBase: city.id === base.id,
+      dayDiff: dayDiff,
+      dayLabel: dayDiffLabel(dayDiff)
+    };
+  });
+  var utcParts = partsInZone(instant, 'UTC');
+  return {
+    base: base,
+    requestedParts: parts,
+    instant: instant,
+    adjusted: resolved.adjusted,
+    baseParts: baseParts,
+    utcParts: utcParts,
+    utcDayDiff: Math.round(
+      (Date.UTC(utcParts.year, utcParts.month - 1, utcParts.day) - baseDayMs) / 86400000),
+    rows: rows
+  };
+}
+// URL共有パラメータの解析（テスト可能）
+// ?dt=YYYY-MM-DDTHH:MM&city=tokyo
+function parseShareParams(search) {
+  var out = {};
+  if (!search) return out;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var eq = parts[i].indexOf('=');
+    if (eq < 0) continue;
+    var key, val;
+    try {
+      key = decodeURIComponent(parts[i].slice(0, eq));
+      val = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, ' '));
+    } catch (e) { continue; }
+    if (key === 'dt' && parseLocalDateTime(val)) out.dt = val;
+    if (key === 'city' && cityById(val)) out.city = val;
+  }
+  return out;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.convertAll = convertAll;
+  window.zonedTimeToUtc = zonedTimeToUtc;
+  window.partsInZone = partsInZone;
+  window.offsetMinutesAt = offsetMinutesAt;
+  window.isDSTAt = isDSTAt;
+  window.parseLocalDateTime = parseLocalDateTime;
+  window.parseShareParams = parseShareParams;
+  window.partsToInputValue = partsToInputValue;
+  window.CITIES = CITIES;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    CITIES: CITIES,
+    cityById: cityById,
+    parseLocalDateTime: parseLocalDateTime,
+    partsInZone: partsInZone,
+    offsetMinutesAt: offsetMinutesAt,
+    zonedTimeToUtc: zonedTimeToUtc,
+    isDSTAt: isDSTAt,
+    formatOffset: formatOffset,
+    formatDiffMinutes: formatDiffMinutes,
+    diffLabelFromTokyo: diffLabelFromTokyo,
+    dayDiffLabel: dayDiffLabel,
+    formatPartsDate: formatPartsDate,
+    formatPartsShort: formatPartsShort,
+    formatPartsTime: formatPartsTime,
+    partsToInputValue: partsToInputValue,
+    convertAll: convertAll,
+    parseShareParams: parseShareParams
+  };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var fmtDate = function (p) {
+    return p.year + '年' + p.month + '月' + p.day + '日（' +
+      '日月火水木金土'.charAt(p.weekday) + '）';
+  };
+  var fmtShort = function (p) {
+    return p.month + '/' + p.day + '（' + '日月火水木金土'.charAt(p.weekday) + '）';
+  };
+  var fmtTime = function (p) {
+    return (p.hour < 10 ? '0' : '') + p.hour + ':' + (p.minute < 10 ? '0' : '') + p.minute;
+  };
+
+  var params = window.parseShareParams(window.location.search);
+  var initialCity = params.city || 'tokyo';
+  var initialBase = null;
+  window.CITIES.forEach(function (c) { if (c.id === initialCity) initialBase = c; });
+  $('base-city').value = initialCity;
+  $('base-datetime').value = params.dt ||
+    window.partsToInputValue(window.partsInZone(new Date(), initialBase.tz));
+
+  function rowById(info, id) {
+    for (var i = 0; i < info.rows.length; i++) {
+      if (info.rows[i].id === id) return info.rows[i];
+    }
+    return null;
+  }
+  function dayPrefix(row) {
+    return row.dayLabel ? row.dayLabel + ' ' : '';
+  }
+
+  function renderTable(info) {
+    var cell = 'border-bottom:1px solid var(--line);padding:8px 4px;text-align:left;vertical-align:top;';
+    var head = cell + 'color:var(--ink-2);white-space:nowrap;';
+    var html = '<table style="width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed;">' +
+      '<colgroup><col style="width:32%"><col style="width:40%"><col style="width:28%"></colgroup>' +
+      '<tr><th style="' + head + '">都市</th>' +
+      '<th style="' + head + '">日時</th>' +
+      '<th style="' + cell + 'color:var(--ink-2);">東京との時差</th></tr>';
+    info.rows.forEach(function (row) {
+      var badges = '';
+      if (row.isBase) badges += '<span class="badge">基準</span>';
+      if (row.dayLabel) badges += '<span class="badge">' + row.dayLabel + '</span>';
+      if (row.isDST) badges += '<span class="badge">夏時間</span>';
+      var rowStyle = row.isBase ? 'background:var(--green-soft);' : '';
+      // 狭い画面でも3列が収まるよう、時差列は見出し前提の短縮表記にし、
+      // 都市名のバッジは折り返し可、日時は1行＋UTCオフセットを2行目に置く
+      var diffShort = row.diffLabel.replace('東京より', '').replace('東京と同じ', '同じ');
+      html += '<tr style="' + rowStyle + '">' +
+        '<td style="' + cell + 'font-weight:700;"><span style="white-space:nowrap;">' +
+          row.name + '</span>' + badges + '</td>' +
+        '<td style="' + cell + 'font-variant-numeric:tabular-nums;white-space:nowrap;">' +
+          fmtShort(row.parts) + ' ' + fmtTime(row.parts) +
+          '<br><span style="color:var(--ink-2);font-size:13px;">' + row.offsetLabel + '</span></td>' +
+        '<td style="' + cell + '">' + diffShort + '</td></tr>';
+    });
+    html += '</table>';
+    $('timezone-table').innerHTML = html;
+  }
+
+  function render() {
+    var parts = window.parseLocalDateTime($('base-datetime').value);
+    if (!parts) return;
+    var baseId = $('base-city').value;
+    var info = window.convertAll(parts, baseId);
+    var shareQuery = 'dt=' + encodeURIComponent($('base-datetime').value) +
+      '&city=' + encodeURIComponent(baseId);
+    var shareUrl = window.location.pathname + '?' + shareQuery;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', shareUrl);
+    }
+    window._shareUrl = window.location.origin + shareUrl;
+
+    $('result').classList.add('show');
+    $('out-label').textContent = info.base.name + ' ' + fmtDate(info.baseParts) + ' の時刻は';
+    $('out-main').textContent = fmtTime(info.baseParts);
+    var london = rowById(info, 'london');
+    var newYork = rowById(info, 'new-york');
+    var sub = 'UTC ' + (info.utcDayDiff ? (info.utcDayDiff < 0 ? '前日 ' : '翌日 ') : '') +
+      fmtTime(info.utcParts) + '／ロンドン ' + dayPrefix(london) + fmtTime(london.parts) +
+      '／ニューヨーク ' + dayPrefix(newYork) + fmtTime(newYork.parts);
+    if (info.adjusted === 'gap') {
+      sub += '。入力された時刻は夏時間の切り替わりで存在しないため、夏時間側の時刻に繰り上げて変換しています';
+    } else if (info.adjusted === 'ambiguous') {
+      sub += '。入力された時刻は夏時間の切り替わりで2回現れるため、最初に現れる時刻（夏時間側）として変換しています';
+    }
+    $('out-sub').textContent = sub;
+    renderTable(info);
+
+    var lines = info.rows.map(function (row) {
+      return row.name + '：' + fmtDate(row.parts) + ' ' + fmtTime(row.parts) +
+        '（' + row.offsetLabel + (row.isDST ? '・夏時間' : '') + '、' + row.diffLabel + '）';
+    });
+    window._copyText = info.base.name + ' ' + fmtDate(info.baseParts) + ' ' +
+      fmtTime(info.baseParts) + ' の世界各都市の時刻\n' + lines.join('\n');
+  }
+
+  function setTokyoPreset(dayOffset, hour) {
+    var tokyoNow = window.partsInZone(new Date(), 'Asia/Tokyo');
+    var d = new Date(Date.UTC(tokyoNow.year, tokyoNow.month - 1, tokyoNow.day + dayOffset));
+    $('base-city').value = 'tokyo';
+    $('base-datetime').value = window.partsToInputValue({
+      year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(),
+      hour: hour, minute: 0
+    });
+    render();
+  }
+  var presets = document.querySelectorAll('.preset');
+  for (var p = 0; p < presets.length; p++) {
+    presets[p].addEventListener('click', function () {
+      var kind = this.getAttribute('data-preset');
+      if (kind === 'now') {
+        var base = null;
+        var baseId = $('base-city').value;
+        window.CITIES.forEach(function (c) { if (c.id === baseId) base = c; });
+        $('base-datetime').value =
+          window.partsToInputValue(window.partsInZone(new Date(), base.tz));
+        render();
+      } else if (kind === 'today-9') {
+        setTokyoPreset(0, 9);
+      } else if (kind === 'today-noon') {
+        setTokyoPreset(0, 12);
+      } else if (kind === 'tomorrow-noon') {
+        setTokyoPreset(1, 12);
+      }
+    });
+  }
+  $('base-datetime').addEventListener('input', render);
+  $('base-datetime').addEventListener('change', render);
+  $('base-city').addEventListener('input', render);
+  $('base-city').addEventListener('change', render);
+
+  function copyText(text, okMsg) {
+    var done = function () { $('copy-msg').textContent = okMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      $('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  }
+  $('copy').addEventListener('click', function () {
+    if (window._copyText) copyText(window._copyText, 'コピーしました。');
+  });
+  $('share').addEventListener('click', function () {
+    copyText(window._shareUrl || window.location.href, '共有リンクをコピーしました。');
+  });
+  render();
+})();
+</script>
+</body>
+</html>
