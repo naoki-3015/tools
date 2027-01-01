@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>出産予定日計算ツール｜最終月経日から予定日と妊娠週数を計算（逆算も可）</title>
+<meta name="description" content="最終月経開始日を入れると、出産予定日（280日後）、今日の妊娠週数・妊娠月数、安定期に入る日を表示します。出産予定日から最終月経開始日を逆算もできます。月経周期の調整つき。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/due-date/">
+<meta property="og:title" content="出産予定日計算ツール｜予定日と妊娠週数を計算（逆算も可）">
+<meta property="og:description" content="最終月経開始日から出産予定日と今日の妊娠週数を計算。予定日から最終月経開始日の逆算、月経周期の調整にも対応。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "出産予定日計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "出産予定日はどうやって計算しますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "最終月経開始日から280日後（40週0日）が出産予定日です。これはネーゲレ法と呼ばれる計算方法で、月経周期が28日で、最終月経開始日の14日後に排卵・受精したという前提に立っています。例えば最終月経開始日が2026年12月1日なら、出産予定日は2027年9月7日です。実際の予定日は、妊娠初期の超音波検査で赤ちゃんの大きさを見て修正されることがあります。" } },
+    { "@type": "Question", "name": "妊娠週数はどう数えますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "最終月経開始日を妊娠0週0日とし、7日たつごとに1週増える数え方です。妊娠週数は「○週○日」と表し、40週0日が出産予定日にあたります。例えば最終月経開始日から32日目なら妊娠4週4日です。妊娠月数は4週を1ヶ月として数えるため、妊娠10ヶ月（40週）で予定日を迎えます。「十月十日（とつきとおか）」という言い回しはこの数え方から来ています。" } },
+    { "@type": "Question", "name": "月経周期が28日でない場合はどうなりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "月経周期が長い人は排卵が遅れる分だけ予定日も遅くなり、短い人は早くなります。目安として、周期が28日より1日長いごとに予定日は1日遅くなります。例えば周期35日の人なら、最終月経開始日+280日に7日を足した日が予定日の目安です。このツールでも月経周期を入力すると、予定日に差分を反映します。ただし個人差が大きいため、正確な予定日は医療機関で確認してください。" } },
+    { "@type": "Question", "name": "出産予定日ちょうどに生まれることは多いですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "予定日はあくまで目安の日で、予定日ちょうどに生まれる赤ちゃんは少数派です。37週0日から41週6日までの出産は「正期産」と呼ばれ、この範囲内であれば早すぎも遅すぎもしない正常な出産とされます。初産では予定日を過ぎることも珍しくありません。このツールで表示する予定日も目安として捉え、健診で伝えられる情報とあわせて確認してください。" } },
+    { "@type": "Question", "name": "出産予定日から最終月経開始日を逆算できますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "できます。出産予定日から280日を引くと、最終月経開始日の目安が求まります。このツールの「出産予定日から逆算」モードで計算できます。ただし、医療機関で伝えられる予定日は超音波検査の結果で修正されている場合があり、その場合は逆算した最終月経開始日が実際の日付とずれることがあります。" } },
+    { "@type": "Question", "name": "安定期とはいつからですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "一般に妊娠16週（妊娠5ヶ月）に入る頃からを安定期と呼びます。つわりが落ち着き、流産の可能性も下がってくる時期とされます。ただし「安定期」という医学用語があるわけではなく、16週を過ぎても無理は禁物です。このツールでは、最終月経開始日から数えた妊娠16週0日にあたる日付を結果に表示しています。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="brand-link" href="../../">
+      <span class="logo-tile" aria-hidden="true">
+        <svg width="27" height="27" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="14" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="15" r="8.5" fill="#fff"/>
+          <circle cx="34" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="23" r="9.5" fill="#fff"/>
+          <ellipse cx="10.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(-18 10.5 27)"/>
+          <ellipse cx="37.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(18 37.5 27)"/>
+          <ellipse cx="24" cy="28.5" rx="7" ry="6" fill="#33503a"/>
+          <path d="M19.8 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M25 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand">ねむひつじ道具箱<small>nemuhitsuji toolbox</small></span>
+    </a>
+    <span class="count-pill">21ツール公開中</span>
+  </div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> › <a href="../">日付・暦の計算ツール</a> › 出産予定日計算</nav>
+  <h1>出産予定日計算ツール</h1>
+  <p class="lead">最終月経開始日から出産予定日と今日の妊娠週数を計算します。出産予定日から最終月経開始日を逆算するモードもあります。</p>
+
+  <section class="card">
+    <div class="switch" role="group" aria-label="計算モード">
+      <button type="button" id="mode-lmp" aria-pressed="true">最終月経から計算</button>
+      <button type="button" id="mode-edd" aria-pressed="false">出産予定日から逆算</button>
+    </div>
+    <div class="field" id="field-lmp" style="margin-top:18px;"><label for="lmp">最終月経開始日</label>
+    <input type="date" id="lmp"></div>
+    <div class="field" id="field-edd" style="margin-top:18px; display:none;"><label for="edd">出産予定日</label>
+    <input type="date" id="edd"></div>
+    <div class="field"><label for="cycle">月経周期（日）</label>
+    <input type="number" id="cycle" min="21" max="45" step="1" value="28" inputmode="numeric"></div>
+    <p class="note" id="presets-lmp">ためしに入れてみる：
+      <button type="button" class="btn preset" data-preset="lmp-today">今日が最終月経開始日</button>
+      <button type="button" class="btn preset" data-preset="lmp-week">1週間前</button>
+      <button type="button" class="btn preset" data-preset="lmp-month">4週間前</button>
+    </p>
+    <p class="note" id="presets-edd" style="display:none;">ためしに入れてみる：
+      <button type="button" class="btn preset" data-preset="edd-40w">40週後</button>
+      <button type="button" class="btn preset" data-preset="edd-3m">約3ヶ月後</button>
+      <button type="button" class="btn preset" data-preset="edd-6m">約6ヶ月後</button>
+    </p>
+    <p class="note">このツールの計算は目安です。実際の出産予定日は月経周期や超音波検査の結果によって変わるため、医療機関で確認してください。</p>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div class="result-hero">
+          <div class="cap" id="out-label"></div>
+          <div class="big text-result" id="out-main">—</div>
+          <div class="sub" id="out-sub"></div>
+        </div>
+    <div class="result-body">
+      <div id="facts"></div>
+      <div id="milestone-table" style="margin-top:14px;"></div>
+      <p class="note">節目一覧は最終月経開始日から数えた妊娠週数の日付です。37週0日〜41週6日の出産が正期産とされます。</p>
+      <button class="btn" type="button" id="copy">結果をコピー</button>
+      <button class="btn" type="button" id="share">共有リンクをコピー</button>
+      <span id="copy-msg" class="copy-msg"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>出産予定日の計算方法（ネーゲレ法）</h2>
+    <p>出産予定日の計算には、最終月経開始日に280日を足す方法が広く使われています。これはネーゲレ法と呼ばれ、月経周期28日・排卵日は最終月経開始日の14日後という前提で、受精から出産までを266日として積み上げたものです。月経周期が28日より長い人は排卵が遅れる分だけ予定日も遅くなるため、このツールでは周期の差分を予定日に反映しています（周期35日なら7日遅れ）。</p>
+    <p>妊娠週数は最終月経開始日を0週0日として数え、40週0日が予定日にあたります。妊娠月数は4週を1ヶ月とする数え方で、予定日は妊娠10ヶ月のはじまりです。ただし予定日は統計的な目安の日で、実際にその日に生まれる赤ちゃんは少数派です。妊娠初期の超音波検査では、赤ちゃんの頭殿長などから予定日がより正確に決められ、当初の計算と数日ずれることもよくあります。最終的な予定日は健診先の医療機関の判断が優先です。</p>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <div class="mini-list">
+      <a class="mini-card" href="../countdown/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5v2.8c0 2.9 8 2.9 8 0V3.5M8 20.5v-2.8c0-2.9 8-2.9 8 0v2.8"/></svg></span>
+        <span class="txt"><span class="t">あと何日カウンター</span><span class="d">目標日までの残り日数を数えます。URLで共有できます。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../add-days/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 12.5v6M9 15.5h6"/></svg></span>
+        <span class="txt"><span class="t">日付に日数を足す計算ツール</span><span class="d">○日後・○日前の日付と曜日を計算します。「○日目」との違いも表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../age/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20.5h15M5.5 20.5v-4.8A1.7 1.7 0 0 1 7.2 14h9.6a1.7 1.7 0 0 1 1.7 1.7v4.8M12 10.5V8.2M12 5.4a1.25 1.25 0 1 0 0-.01"/></svg></span>
+        <span class="txt"><span class="t">年齢計算ツール</span><span class="d">生年月日から満年齢・数え年・干支・次の誕生日までの日数を表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../elapsed/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5l5.5-6 3.8 3L20 9.2M14.8 9h5.2v5.2"/></svg></span>
+        <span class="txt"><span class="t">経過年月日・勤続年数計算ツール</span><span class="d">開始日からの経過を○年○ヶ月○日・総日数などで表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card faq">
+    <h2>よくある質問</h2>
+    <p class="q">出産予定日はどうやって計算しますか？</p>
+    <p>最終月経開始日から280日後（40週0日）が出産予定日です。これはネーゲレ法と呼ばれる計算方法で、月経周期が28日で、最終月経開始日の14日後に排卵・受精したという前提に立っています。例えば最終月経開始日が2026年12月1日なら、出産予定日は2027年9月7日です。実際の予定日は、妊娠初期の超音波検査で赤ちゃんの大きさを見て修正されることがあります。</p>
+    <p class="q">妊娠週数はどう数えますか？</p>
+    <p>最終月経開始日を妊娠0週0日とし、7日たつごとに1週増える数え方です。妊娠週数は「○週○日」と表し、40週0日が出産予定日にあたります。例えば最終月経開始日から32日目なら妊娠4週4日です。妊娠月数は4週を1ヶ月として数えるため、妊娠10ヶ月（40週）で予定日を迎えます。「十月十日（とつきとおか）」という言い回しはこの数え方から来ています。</p>
+    <p class="q">月経周期が28日でない場合はどうなりますか？</p>
+    <p>月経周期が長い人は排卵が遅れる分だけ予定日も遅くなり、短い人は早くなります。目安として、周期が28日より1日長いごとに予定日は1日遅くなります。例えば周期35日の人なら、最終月経開始日+280日に7日を足した日が予定日の目安です。このツールでも月経周期を入力すると、予定日に差分を反映します。ただし個人差が大きいため、正確な予定日は医療機関で確認してください。</p>
+    <p class="q">出産予定日ちょうどに生まれることは多いですか？</p>
+    <p>予定日はあくまで目安の日で、予定日ちょうどに生まれる赤ちゃんは少数派です。37週0日から41週6日までの出産は「正期産」と呼ばれ、この範囲内であれば早すぎも遅すぎもしない正常な出産とされます。初産では予定日を過ぎることも珍しくありません。このツールで表示する予定日も目安として捉え、健診で伝えられる情報とあわせて確認してください。</p>
+    <p class="q">出産予定日から最終月経開始日を逆算できますか？</p>
+    <p>できます。出産予定日から280日を引くと、最終月経開始日の目安が求まります。このツールの「出産予定日から逆算」モードで計算できます。ただし、医療機関で伝えられる予定日は超音波検査の結果で修正されている場合があり、その場合は逆算した最終月経開始日が実際の日付とずれることがあります。</p>
+    <p class="q">安定期とはいつからですか？</p>
+    <p>一般に妊娠16週（妊娠5ヶ月）に入る頃からを安定期と呼びます。つわりが落ち着き、流産の可能性も下がってくる時期とされます。ただし「安定期」という医学用語があるわけではなく、16週を過ぎても無理は禁物です。このツールでは、最終月経開始日から数えた妊娠16週0日にあたる日付を結果に表示しています。</p>
+  </section>
+</main>
+<footer class="site">
+  <div class="foot-brand">ねむひつじ道具箱</div>
+  小さな便利ツールを、無料で。
+</footer>
+<script src="../../assets/jp-holidays.js"></script>
+<script>
+// PURE-START
+// 純粋計算：出産予定日計算（テスト可能）
+// ネーゲレ法：出産予定日 = 最終月経開始日 + 280日 +（月経周期 - 28）日。
+// H は jp-holidays.js のAPI。null なら祝日判定なし。
+var MILESTONE_WEEKS = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40];
+var WEEKDAY_JA = ['日', '月', '火', '水', '木', '金', '土'];
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function toISODate(date) {
+  return date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate());
+}
+function parseISODate(text) {
+  if (typeof text !== 'string') return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!m) return null;
+  var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  var date = new Date(y, mo - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d) return null;
+  return date;
+}
+function diffDays(from, to) {
+  var a = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+  var b = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
+  return Math.round((b - a) / 86400000);
+}
+function addDays(date, n) {
+  var d = new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
+  return d;
+}
+function formatDateLong(date) {
+  return date.getFullYear() + '年' + (date.getMonth() + 1) + '月' + date.getDate() +
+    '日（' + WEEKDAY_JA[date.getDay()] + '）';
+}
+function normalizeCycle(cycle) {
+  var c = Number(cycle);
+  if (!isFinite(c) || Math.floor(c) !== c || c < 21 || c > 45) return 28;
+  return c;
+}
+// 最終月経開始日 lmp から一式を計算する
+function dueDateInfo(H, lmp, today, cycle) {
+  var cyc = normalizeCycle(cycle);
+  var adjust = cyc - 28;
+  var edd = addDays(lmp, 280 + adjust);
+  var gestDays = diffDays(lmp, today);
+  var weeks = gestDays >= 0 ? Math.floor(gestDays / 7) : null;
+  var remDays = gestDays >= 0 ? gestDays % 7 : null;
+  var month = gestDays >= 0 ? Math.floor(gestDays / 28) + 1 : null;
+  var milestones = MILESTONE_WEEKS.map(function (w) {
+    var d = w === 40 ? edd : addDays(lmp, w * 7);
+    return {
+      week: w,
+      date: d,
+      label: w === 16 ? '安定期の目安' : (w === 40 ? '出産予定日' : ''),
+      isCurrent: gestDays >= w * 7 && gestDays < (w + 4) * 7 && w < 40 ||
+        (w === 40 && gestDays >= 40 * 7)
+    };
+  });
+  return {
+    lmp: lmp,
+    cycle: cyc,
+    adjust: adjust,
+    edd: edd,
+    eddHoliday: H ? H.holidayName(edd) : null,
+    conceptionEst: addDays(lmp, 14 + adjust),
+    stableDate: addDays(lmp, 16 * 7),
+    gestDays: gestDays,
+    weeks: weeks,
+    remDays: remDays,
+    monthApprox: month,
+    remaining: diffDays(today, edd),
+    milestones: milestones
+  };
+}
+// 出産予定日 edd から最終月経開始日を逆算して一式を計算する
+function reverseDueDateInfo(H, edd, today, cycle) {
+  var cyc = normalizeCycle(cycle);
+  var lmp = addDays(edd, -(280 + (cyc - 28)));
+  var info = dueDateInfo(H, lmp, today, cyc);
+  info.inputEdd = edd;
+  return info;
+}
+function parseShareParams(search) {
+  var out = {};
+  if (!search) return out;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var eq = parts[i].indexOf('=');
+    if (eq < 0) continue;
+    var key, val;
+    try {
+      key = decodeURIComponent(parts[i].slice(0, eq));
+      val = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, ' '));
+    } catch (e) { continue; }
+    if (key === 'mode' && (val === 'lmp' || val === 'edd')) out.mode = val;
+    if (key === 'date' && parseISODate(val)) out.date = val;
+    if (key === 'cycle' && /^\d+$/.test(val)) {
+      var c = Number(val);
+      if (c >= 21 && c <= 45) out.cycle = c;
+    }
+  }
+  return out;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.MILESTONE_WEEKS = MILESTONE_WEEKS;
+  window.parseISODate = parseISODate;
+  window.toISODate = toISODate;
+  window.diffDays = diffDays;
+  window.addDays = addDays;
+  window.formatDateLong = formatDateLong;
+  window.normalizeCycle = normalizeCycle;
+  window.dueDateInfo = dueDateInfo;
+  window.reverseDueDateInfo = reverseDueDateInfo;
+  window.parseShareParams = parseShareParams;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    MILESTONE_WEEKS: MILESTONE_WEEKS,
+    parseISODate: parseISODate,
+    toISODate: toISODate,
+    diffDays: diffDays,
+    addDays: addDays,
+    formatDateLong: formatDateLong,
+    normalizeCycle: normalizeCycle,
+    dueDateInfo: dueDateInfo,
+    reverseDueDateInfo: reverseDueDateInfo,
+    parseShareParams: parseShareParams
+  };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var fmt = window.formatDateLong;
+  var mode = 'lmp';
+
+  var params = window.parseShareParams(window.location.search);
+  if (params.mode) mode = params.mode;
+  if (params.cycle) $('cycle').value = params.cycle;
+  var today0 = new Date();
+  today0.setHours(0, 0, 0, 0);
+  $('lmp').value = window.toISODate(today0);
+  $('edd').value = window.toISODate(window.addDays(today0, 280));
+  if (params.date) {
+    if (mode === 'edd') $('edd').value = params.date; else $('lmp').value = params.date;
+  }
+
+  function applyMode() {
+    $('mode-lmp').setAttribute('aria-pressed', mode === 'lmp' ? 'true' : 'false');
+    $('mode-edd').setAttribute('aria-pressed', mode === 'edd' ? 'true' : 'false');
+    $('field-lmp').style.display = mode === 'lmp' ? '' : 'none';
+    $('field-edd').style.display = mode === 'edd' ? '' : 'none';
+    $('presets-lmp').style.display = mode === 'lmp' ? '' : 'none';
+    $('presets-edd').style.display = mode === 'edd' ? '' : 'none';
+  }
+  $('mode-lmp').addEventListener('click', function () { mode = 'lmp'; applyMode(); render(); });
+  $('mode-edd').addEventListener('click', function () { mode = 'edd'; applyMode(); render(); });
+
+  function gestText(info) {
+    if (info.gestDays < 0) return '最終月経開始日は' + (-info.gestDays) + '日後です';
+    return '今日は妊娠' + info.weeks + '週' + info.remDays + '日（妊娠' + info.monthApprox +
+      'ヶ月の目安）・予定日まであと' + info.remaining + '日';
+  }
+  function renderFacts(info) {
+    var rows = [
+      ['最終月経開始日', fmt(info.lmp)],
+      ['出産予定日', fmt(info.edd) + (info.eddHoliday ? '（' + info.eddHoliday + '）' : '')],
+      ['今日の妊娠週数', info.gestDays >= 0 ?
+        '妊娠' + info.weeks + '週' + info.remDays + '日（' + info.gestDays + '日目）' : '開始前'],
+      ['妊娠月数の目安', info.gestDays >= 0 ? '妊娠' + info.monthApprox + 'ヶ月' : '—'],
+      ['安定期（16週0日）の目安', fmt(info.stableDate)],
+      ['推定排卵日', fmt(info.conceptionEst)],
+      ['予定日まで', info.remaining >= 0 ? 'あと' + info.remaining + '日' : (-info.remaining) + '日経過']
+    ];
+    var html = '<table class="facts">';
+    rows.forEach(function (r) {
+      html += '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>';
+    });
+    html += '</table>';
+    $('facts').innerHTML = html;
+  }
+  function renderMilestones(info) {
+    var cell = 'border-bottom:1px solid var(--line);padding:8px 4px;text-align:left;vertical-align:top;';
+    var head = cell + 'color:var(--ink-2);';
+    var html = '<table style="width:100%;border-collapse:collapse;font-size:15px;">' +
+      '<tr><th style="' + head + '">妊娠週数</th>' +
+      '<th style="' + head + '">日付</th>' +
+      '<th style="' + head + '">目安</th></tr>';
+    info.milestones.forEach(function (ms) {
+      var rowStyle = ms.isCurrent ? 'background:var(--green-soft);' : '';
+      html += '<tr style="' + rowStyle + '">' +
+        '<td style="' + cell + 'font-weight:700;white-space:nowrap;">' + ms.week + '週0日</td>' +
+        '<td style="' + cell + '">' + fmt(ms.date) + '</td>' +
+        '<td style="' + cell + '">' + ms.label + '</td></tr>';
+    });
+    html += '</table>';
+    $('milestone-table').innerHTML = html;
+  }
+
+  function render() {
+    var cycle = window.normalizeCycle($('cycle').value);
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var info, inputVal;
+    if (mode === 'edd') {
+      var edd = window.parseISODate($('edd').value);
+      if (!edd) return;
+      info = window.reverseDueDateInfo(window.JPHolidays || null, edd, today, cycle);
+      inputVal = $('edd').value;
+    } else {
+      var lmp = window.parseISODate($('lmp').value);
+      if (!lmp) return;
+      info = window.dueDateInfo(window.JPHolidays || null, lmp, today, cycle);
+      inputVal = $('lmp').value;
+    }
+    var shareUrl = window.location.pathname + '?mode=' + mode + '&date=' +
+      encodeURIComponent(inputVal) + '&cycle=' + cycle;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', shareUrl);
+    }
+    window._shareUrl = window.location.origin + shareUrl;
+
+    $('result').classList.add('show');
+    if (mode === 'edd') {
+      $('out-label').textContent = '推定の最終月経開始日は';
+      $('out-main').textContent = fmt(info.lmp);
+      $('out-sub').textContent = '出産予定日 ' + fmt(info.edd) + ' から逆算。' + gestText(info);
+    } else {
+      $('out-label').textContent = '出産予定日は';
+      $('out-main').textContent = fmt(info.edd);
+      $('out-sub').textContent = gestText(info);
+    }
+    renderFacts(info);
+    renderMilestones(info);
+    window._copyText = '最終月経開始日：' + fmt(info.lmp) + '\n出産予定日：' + fmt(info.edd) +
+      '\n' + gestText(info);
+  }
+
+  var presets = document.querySelectorAll('.preset');
+  for (var p = 0; p < presets.length; p++) {
+    presets[p].addEventListener('click', function () {
+      var kind = this.getAttribute('data-preset');
+      var now = new Date();
+      now.setHours(0, 0, 0, 0);
+      if (kind === 'lmp-today') $('lmp').value = window.toISODate(now);
+      else if (kind === 'lmp-week') $('lmp').value = window.toISODate(window.addDays(now, -7));
+      else if (kind === 'lmp-month') $('lmp').value = window.toISODate(window.addDays(now, -28));
+      else if (kind === 'edd-40w') $('edd').value = window.toISODate(window.addDays(now, 280));
+      else if (kind === 'edd-3m') $('edd').value = window.toISODate(window.addDays(now, 90));
+      else if (kind === 'edd-6m') $('edd').value = window.toISODate(window.addDays(now, 180));
+      render();
+    });
+  }
+  ['lmp', 'edd', 'cycle'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  function copyText(text, okMsg) {
+    var done = function () { $('copy-msg').textContent = okMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      $('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  }
+  $('copy').addEventListener('click', function () {
+    if (window._copyText) copyText(window._copyText, 'コピーしました。');
+  });
+  $('share').addEventListener('click', function () {
+    copyText(window._shareUrl || window.location.href, '共有リンクをコピーしました。');
+  });
+  applyMode();
+  render();
+})();
+</script>
+</body>
+</html>
