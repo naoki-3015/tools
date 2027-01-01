@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月齢・月の満ち欠け計算ツール｜日付から月齢・輝面比・次の満月と新月を表示</title>
+<meta name="description" content="日付を入れると、その日の月齢、月の形（新月・三日月・上弦・満月・下弦など）、輝面比、次の満月と新月の日付を表示します。その年の満月・新月一覧つき。無料・登録不要。">
+<link rel="canonical" href="https://naoki-3015.github.io/tools/date/moon-age/">
+<meta property="og:title" content="月齢・月の満ち欠け計算ツール｜次の満月・新月も表示">
+<meta property="og:description" content="日付から月齢・月の形・輝面比を計算し、次の満月と新月の日付、その年の満月・新月一覧を表示します。無料・登録不要。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "月齢・月の満ち欠け計算ツール",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "月齢とは何ですか？どう数えますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "月齢は、新月からの経過日数を表す数字です。新月の日を0として、1日ごとに1ずつ増え、満月の頃に約14.8、次の新月の直前に約29.5になって、また0に戻ります。暦では、その日の正午時点の月齢を表示するのが慣例で、このツールも正午（日本時間）時点の月齢を表示しています。例えば2027年1月1日の月齢は約22.7で、下弦を過ぎて欠けていく時期です。" } },
+    { "@type": "Question", "name": "次の満月はいつですか？このツールで分かりますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "分かります。日付を入れると、その日以降で最初に来る満月と新月の日付を、あと何日かとあわせて表示します。また結果の下には、その年の満月・新月の一覧も表示されるので、年間の見通しも確認できます。なお計算は月の公転の平均周期（朔望月29.530589日）を使った簡易計算のため、実際の満月・新月の日付と最大で1日程度ずれる場合があります。" } },
+    { "@type": "Question", "name": "十五夜（中秋の名月）は必ず満月ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "必ずしも満月ではありません。十五夜は旧暦8月15日の月のことで、月齢はおおむね13〜15の範囲で年によって変わります。月の軌道が楕円のため新月から満月までの日数が変動し、十五夜の翌日や翌々日が満月になる年も珍しくありません。中秋の名月の日付は年によって9月から10月の間で変わります。" } },
+    { "@type": "Question", "name": "輝面比とは何ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "輝面比は、地球から見た月の円盤のうち、太陽の光が当たって明るく見える部分の割合です。新月では0%、満月では100%、上弦・下弦では50%になります。このツールでは月齢から計算した輝面比をパーセントで表示しています。月の形の名前（新月・三日月・上弦・満月など）とあわせて見ると、満ち欠けの進み具合がイメージしやすくなります。" } },
+    { "@type": "Question", "name": "新月の日に月が見えないのはなぜですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "新月の日は、月が太陽とほぼ同じ方向にあり、太陽の光が当たっている面が地球の反対側を向いているためです。さらに昼間の空に月があるため、明るさに隠れて見えません。新月の1〜2日後の夕方、西の空に細く光る三日月が見えるようになります。日食が起こるのは、月が太陽の真正面を横切る新月の日に限られます。" } },
+    { "@type": "Question", "name": "月の満ち欠けの周期はどれくらいですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "新月から次の新月までの周期（朔望月）は平均29.530589日、約29.5日です。新月から満月まではその半分の約14.8日かかります。ただし月の軌道は楕円で、公転の速さが一定ではないため、実際の周期は約29.2日から29.8日の間で変動します。この変動があるため、簡易計算の満月・新月の日付は実際の日付と最大で1日程度ずれる場合があります。" } }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="brand-link" href="../../">
+      <span class="logo-tile" aria-hidden="true">
+        <svg width="27" height="27" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="14" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="15" r="8.5" fill="#fff"/>
+          <circle cx="34" cy="19" r="7.5" fill="#fff"/><circle cx="24" cy="23" r="9.5" fill="#fff"/>
+          <ellipse cx="10.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(-18 10.5 27)"/>
+          <ellipse cx="37.5" cy="27" rx="3" ry="4.4" fill="#33503a" transform="rotate(18 37.5 27)"/>
+          <ellipse cx="24" cy="28.5" rx="7" ry="6" fill="#33503a"/>
+          <path d="M19.8 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M25 28.2q1.6 1.7 3.2 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand">ねむひつじ道具箱<small>nemuhitsuji toolbox</small></span>
+    </a>
+    <span class="count-pill">21ツール公開中</span>
+  </div>
+</header>
+<main>
+  <nav class="crumb"><a href="../../">トップ</a> › <a href="../">日付・暦の計算ツール</a> › 月齢・月の満ち欠け計算</nav>
+  <h1>月齢・月の満ち欠け計算ツール</h1>
+  <p class="lead">日付を入れると、その日の月齢と月の形、輝面比を表示します。次の満月と新月の日付、その年の満月・新月一覧もあわせて確認できます。</p>
+
+  <section class="card">
+    <div class="field"><label for="date">調べたい日付</label>
+    <input type="date" id="date"></div>
+    <p class="note">ためしに入れてみる：
+      <button type="button" class="btn preset" data-preset="today">今日</button>
+      <button type="button" class="btn preset" data-preset="tomorrow">明日</button>
+      <button type="button" class="btn preset" data-preset="next-full">次の満月の日</button>
+    </p>
+    <p class="note">月齢は、その日の正午（日本時間）時点の値です。満月・新月の日付は平均周期による簡易計算のため、実際と最大で1日程度ずれる場合があります。</p>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <div class="result-hero">
+          <div class="cap" id="out-label"></div>
+          <div class="big text-result" id="out-main">—</div>
+          <div class="sub" id="out-sub"></div>
+        </div>
+    <div class="result-body">
+      <div id="facts"></div>
+      <h3 id="moon-table-title" style="font-size:15px; margin:18px 0 6px;"></h3>
+      <div id="moon-table" style="overflow-x:auto;"></div>
+      <p class="note">満月・新月の日付は、朔望月（新月から次の新月まで）の平均29.530589日で計算した目安です。月の軌道の関係で、実際の日付とは最大で1日程度ずれる場合があります。</p>
+      <button class="btn" type="button" id="copy">結果をコピー</button>
+      <button class="btn" type="button" id="share">共有リンクをコピー</button>
+      <span id="copy-msg" class="copy-msg"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>月齢と満ち欠けの仕組み</h2>
+    <p>月は約29.5日（朔望月）かけて、地球の周りを回りながら太陽に対する位置を変えていきます。太陽の光が当たる面の見え方が変わるため、地球からは新月、三日月、上弦、満月、下弦と形が移り変わって見えます。新月からの経過日数を表したものが月齢で、新月が0、満月の頃が約14.8、下弦の頃が約22.1です。旧暦では月齢がそのまま日付のもとになっていて、十五夜は月齢約15の月を指します。</p>
+    <p>ただし、月の軌道は楕円のため公転の速さは一定ではなく、新月から満月までの日数は13.9日から15.6日ほど変動します。このため十五夜が必ずしも満月にならない年があり、中秋の名月と満月の日付がずれることも珍しくありません。このツールは平均の朔望月を使った簡易計算で月齢と満月・新月の日付を求めているため、実際の天文現象とは最大で1日程度ずれる場合があります。お月見や天体観測の計画では目安としてご利用ください。</p>
+  </section>
+
+  <section class="card">
+    <h2>関連ツール</h2>
+    <div class="mini-list">
+      <a class="mini-card" href="../holidays/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21.5v-17M5.5 5.2c3.8-2 6.3 1.8 12-.2v7.8c-5.7 2-8.2-1.8-12 .2"/></svg></span>
+        <span class="txt"><span class="t">祝日一覧・次の祝日カウンター</span><span class="d">次の祝日まであと何日か、その年の祝日と3連休以上を一覧表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../weekday/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15.2" r="1.7" fill="currentColor" stroke="none"/></svg></span>
+        <span class="txt"><span class="t">曜日計算ツール</span><span class="d">日付から曜日・祝日名・和暦を判定し、第○曜日の逆算も表示します。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../countdown/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5v2.8c0 2.9 8 2.9 8 0V3.5M8 20.5v-2.8c0-2.9 8-2.9 8 0v2.8"/></svg></span>
+        <span class="txt"><span class="t">あと何日カウンター</span><span class="d">目標日までの残り日数を数えます。URLで共有できます。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="mini-card" href="../timezone/">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5s1.2-6.2 3.6-8.5z"/></svg></span>
+        <span class="txt"><span class="t">時差・タイムゾーン変換ツール</span><span class="d">基準都市の日時を世界の主要16都市の時刻に変換します。夏時間対応。</span></span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card faq">
+    <h2>よくある質問</h2>
+    <p class="q">月齢とは何ですか？どう数えますか？</p>
+    <p>月齢は、新月からの経過日数を表す数字です。新月の日を0として、1日ごとに1ずつ増え、満月の頃に約14.8、次の新月の直前に約29.5になって、また0に戻ります。暦では、その日の正午時点の月齢を表示するのが慣例で、このツールも正午（日本時間）時点の月齢を表示しています。例えば2027年1月1日の月齢は約22.7で、下弦を過ぎて欠けていく時期です。</p>
+    <p class="q">次の満月はいつですか？このツールで分かりますか？</p>
+    <p>分かります。日付を入れると、その日以降で最初に来る満月と新月の日付を、あと何日かとあわせて表示します。また結果の下には、その年の満月・新月の一覧も表示されるので、年間の見通しも確認できます。なお計算は月の公転の平均周期（朔望月29.530589日）を使った簡易計算のため、実際の満月・新月の日付と最大で1日程度ずれる場合があります。</p>
+    <p class="q">十五夜（中秋の名月）は必ず満月ですか？</p>
+    <p>必ずしも満月ではありません。十五夜は旧暦8月15日の月のことで、月齢はおおむね13〜15の範囲で年によって変わります。月の軌道が楕円のため新月から満月までの日数が変動し、十五夜の翌日や翌々日が満月になる年も珍しくありません。中秋の名月の日付は年によって9月から10月の間で変わります。</p>
+    <p class="q">輝面比とは何ですか？</p>
+    <p>輝面比は、地球から見た月の円盤のうち、太陽の光が当たって明るく見える部分の割合です。新月では0%、満月では100%、上弦・下弦では50%になります。このツールでは月齢から計算した輝面比をパーセントで表示しています。月の形の名前（新月・三日月・上弦・満月など）とあわせて見ると、満ち欠けの進み具合がイメージしやすくなります。</p>
+    <p class="q">新月の日に月が見えないのはなぜですか？</p>
+    <p>新月の日は、月が太陽とほぼ同じ方向にあり、太陽の光が当たっている面が地球の反対側を向いているためです。さらに昼間の空に月があるため、明るさに隠れて見えません。新月の1〜2日後の夕方、西の空に細く光る三日月が見えるようになります。日食が起こるのは、月が太陽の真正面を横切る新月の日に限られます。</p>
+    <p class="q">月の満ち欠けの周期はどれくらいですか？</p>
+    <p>新月から次の新月までの周期（朔望月）は平均29.530589日、約29.5日です。新月から満月まではその半分の約14.8日かかります。ただし月の軌道は楕円で、公転の速さが一定ではないため、実際の周期は約29.2日から29.8日の間で変動します。この変動があるため、簡易計算の満月・新月の日付は実際の日付と最大で1日程度ずれる場合があります。</p>
+  </section>
+</main>
+<footer class="site">
+  <div class="foot-brand">ねむひつじ道具箱</div>
+  小さな便利ツールを、無料で。
+</footer>
+<script>
+// PURE-START
+// 純粋計算：月齢・月の満ち欠け計算（テスト可能）
+// 平均朔望月（29.530588853日）と既知の新月（2000年1月6日18:14 UTC）から求める簡易計算。
+// 月齢は「その日の正午（日本時間）」時点の値とする（暦の慣例）。
+// 実際の満月・新月とは最大で1日程度ずれる場合がある（月の軌道が楕円のため）。
+var SYNODIC = 29.530588853;
+var EPOCH_MS = Date.UTC(2000, 0, 6, 18, 14); // 新月の瞬間（UTC）
+var DAY_MS = 86400000;
+var PHASES = [
+  { name: '新月', desc: '月が見えない時期' },
+  { name: '三日月', desc: '夕方の西の空に細く光る時期' },
+  { name: '上弦の月', desc: '半月（夕方に見える半月）' },
+  { name: '満ちていく月', desc: '満月に近づいていく時期' },
+  { name: '満月', desc: '月全体が明るく見える時期' },
+  { name: '欠けていく月', desc: '満月を過ぎて欠けていく時期' },
+  { name: '下弦の月', desc: '半月（明け方に見える半月）' },
+  { name: '有明月', desc: '夜明けの空に残る細い月' }
+];
+var WEEKDAY_JA = ['日', '月', '火', '水', '木', '金', '土'];
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function toISODate(date) {
+  return date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate());
+}
+function parseISODate(text) {
+  if (typeof text !== 'string') return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!m) return null;
+  var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  var date = new Date(y, mo - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d) return null;
+  return date;
+}
+function diffDays(from, to) {
+  var a = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+  var b = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
+  return Math.round((b - a) / DAY_MS);
+}
+function formatDateLong(date) {
+  return date.getFullYear() + '年' + (date.getMonth() + 1) + '月' + date.getDate() +
+    '日（' + WEEKDAY_JA[date.getDay()] + '）';
+}
+// 絶対時刻（ms）時点の月齢 [0, SYNODIC)
+function moonAgeAtMs(ms) {
+  var days = (ms - EPOCH_MS) / DAY_MS;
+  var age = days % SYNODIC;
+  if (age < 0) age += SYNODIC;
+  return age;
+}
+// その日の正午（日本時間 = 03:00 UTC）時点の月齢。日付部品から組み立てるためTZ非依存。
+function moonAgeOn(date) {
+  var noonUtcMs = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 3, 0, 0);
+  return moonAgeAtMs(noonUtcMs);
+}
+function illuminationPercent(age) {
+  var ratio = (1 - Math.cos(2 * Math.PI * age / SYNODIC)) / 2;
+  return Math.round(ratio * 100);
+}
+function phaseIndex(age) {
+  return Math.floor((age / SYNODIC) * 8 + 0.5) % 8;
+}
+// k 番目のイベントの瞬間（ms）。kind='new' は新月、'full' は満月（半周期ずらす）。
+function eventMs(kind, k) {
+  var offset = kind === 'full' ? 0.5 : 0;
+  return EPOCH_MS + (k + offset) * SYNODIC * DAY_MS;
+}
+// 絶対時刻を日本時間の日付部品に変換する
+function jstParts(ms) {
+  var d = new Date(ms + 9 * 3600000);
+  return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };
+}
+function partsToLocalDate(p) { return new Date(p.year, p.month - 1, p.day); }
+// date（ローカル日付）以降で最初に来る kind のイベント（日本時間の日付基準）
+function nextMoonEvent(date, kind) {
+  var noonUtcMs = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 3, 0, 0);
+  var offset = kind === 'full' ? 0.5 : 0;
+  var k0 = Math.floor((noonUtcMs - EPOCH_MS) / (SYNODIC * DAY_MS) - offset);
+  var targetMs = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  for (var k = k0 - 1; k <= k0 + 3; k++) {
+    var p = jstParts(eventMs(kind, k));
+    var evMs = Date.UTC(p.year, p.month - 1, p.day);
+    if (evMs >= targetMs) {
+      var evDate = partsToLocalDate(p);
+      return { date: evDate, daysUntil: diffDays(date, evDate), instantMs: eventMs(kind, k) };
+    }
+  }
+  return null;
+}
+// その年の満月・新月一覧（日本時間の日付基準、時系列順）
+function yearMoonCalendar(year) {
+  var out = [];
+  ['new', 'full'].forEach(function (kind) {
+    var startMs = Date.UTC(year, 0, 1, 3, 0, 0);
+    var offset = kind === 'full' ? 0.5 : 0;
+    var k0 = Math.floor((startMs - EPOCH_MS) / (SYNODIC * DAY_MS) - offset) - 1;
+    for (var k = k0; k < k0 + 16; k++) {
+      var p = jstParts(eventMs(kind, k));
+      if (p.year === year) {
+        out.push({ kind: kind, date: partsToLocalDate(p) });
+      }
+    }
+  });
+  out.sort(function (a, b) { return a.date - b.date; });
+  return out;
+}
+function moonInfo(date) {
+  var age = moonAgeOn(date);
+  var idx = phaseIndex(age);
+  return {
+    date: date,
+    age: age,
+    ageText: (Math.round(age * 10) / 10).toFixed(1),
+    illumination: illuminationPercent(age),
+    phaseIndex: idx,
+    phaseName: PHASES[idx].name,
+    phaseDesc: PHASES[idx].desc,
+    nextFull: nextMoonEvent(date, 'full'),
+    nextNew: nextMoonEvent(date, 'new')
+  };
+}
+function parseShareParams(search) {
+  var out = {};
+  if (!search) return out;
+  var q = search.charAt(0) === '?' ? search.slice(1) : search;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var eq = parts[i].indexOf('=');
+    if (eq < 0) continue;
+    var key, val;
+    try {
+      key = decodeURIComponent(parts[i].slice(0, eq));
+      val = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, ' '));
+    } catch (e) { continue; }
+    if (key === 'date' && parseISODate(val)) out.date = val;
+  }
+  return out;
+}
+// PURE-END
+if (typeof window !== 'undefined') {
+  window.SYNODIC = SYNODIC;
+  window.PHASES = PHASES;
+  window.parseISODate = parseISODate;
+  window.toISODate = toISODate;
+  window.diffDays = diffDays;
+  window.formatDateLong = formatDateLong;
+  window.moonAgeAtMs = moonAgeAtMs;
+  window.moonAgeOn = moonAgeOn;
+  window.illuminationPercent = illuminationPercent;
+  window.phaseIndex = phaseIndex;
+  window.nextMoonEvent = nextMoonEvent;
+  window.yearMoonCalendar = yearMoonCalendar;
+  window.moonInfo = moonInfo;
+  window.parseShareParams = parseShareParams;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    SYNODIC: SYNODIC,
+    PHASES: PHASES,
+    parseISODate: parseISODate,
+    toISODate: toISODate,
+    diffDays: diffDays,
+    formatDateLong: formatDateLong,
+    moonAgeAtMs: moonAgeAtMs,
+    moonAgeOn: moonAgeOn,
+    illuminationPercent: illuminationPercent,
+    phaseIndex: phaseIndex,
+    nextMoonEvent: nextMoonEvent,
+    yearMoonCalendar: yearMoonCalendar,
+    moonInfo: moonInfo,
+    parseShareParams: parseShareParams
+  };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var fmt = window.formatDateLong;
+
+  var params = window.parseShareParams(window.location.search);
+  $('date').value = params.date || window.toISODate(new Date());
+
+  function untilLabel(ev) {
+    if (!ev) return '';
+    return ev.daysUntil === 0 ? '今日' : 'あと' + ev.daysUntil + '日';
+  }
+  function renderFacts(info) {
+    var rows = [
+      ['月齢（正午時点）', info.ageText],
+      ['輝面比', info.illumination + '%'],
+      ['次の満月', fmt(info.nextFull.date) + '（' + untilLabel(info.nextFull) + '）'],
+      ['次の新月', fmt(info.nextNew.date) + '（' + untilLabel(info.nextNew) + '）']
+    ];
+    var html = '<table class="facts">';
+    rows.forEach(function (r) {
+      html += '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>';
+    });
+    html += '</table>';
+    $('facts').innerHTML = html;
+  }
+  function renderCalendar(date, info) {
+    var year = date.getFullYear();
+    $('moon-table-title').textContent = year + '年の満月・新月一覧';
+    var cell = 'border-bottom:1px solid var(--line);padding:8px 4px;text-align:left;vertical-align:top;';
+    var head = cell + 'color:var(--ink-2);';
+    var html = '<table style="width:100%;border-collapse:collapse;font-size:15px;">' +
+      '<tr><th style="' + head + '">日付</th>' +
+      '<th style="' + head + '">満月・新月</th>' +
+      '<th style="' + head + '">その日の月齢</th></tr>';
+    window.yearMoonCalendar(year).forEach(function (ev) {
+      var isTarget = window.diffDays(date, ev.date) === 0;
+      var rowStyle = isTarget ? 'background:var(--green-soft);' : '';
+      html += '<tr style="' + rowStyle + '">' +
+        '<td style="' + cell + '">' + fmt(ev.date) + '</td>' +
+        '<td style="' + cell + 'font-weight:700;">' + (ev.kind === 'full' ? '満月' : '新月') + '</td>' +
+        '<td style="' + cell + '">' +
+          (Math.round(window.moonAgeOn(ev.date) * 10) / 10).toFixed(1) + '</td></tr>';
+    });
+    html += '</table>';
+    $('moon-table').innerHTML = html;
+  }
+
+  function render() {
+    var date = window.parseISODate($('date').value);
+    if (!date) return;
+    var info = window.moonInfo(date);
+    var shareUrl = window.location.pathname + '?date=' + encodeURIComponent($('date').value);
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', shareUrl);
+    }
+    window._shareUrl = window.location.origin + shareUrl;
+
+    $('result').classList.add('show');
+    $('out-label').textContent = fmt(date) + ' の月は';
+    $('out-main').textContent = info.phaseName;
+    $('out-sub').textContent = '月齢 ' + info.ageText + '・輝面比 ' + info.illumination + '%（' +
+      info.phaseDesc + '）';
+    renderFacts(info);
+    renderCalendar(date, info);
+    window._copyText = fmt(date) + ' の月齢は ' + info.ageText + '（' + info.phaseName +
+      '、輝面比' + info.illumination + '%）\n次の満月：' + fmt(info.nextFull.date) +
+      '\n次の新月：' + fmt(info.nextNew.date);
+  }
+
+  var presets = document.querySelectorAll('.preset');
+  for (var p = 0; p < presets.length; p++) {
+    presets[p].addEventListener('click', function () {
+      var kind = this.getAttribute('data-preset');
+      var now = new Date();
+      now.setHours(0, 0, 0, 0);
+      if (kind === 'tomorrow') {
+        now.setDate(now.getDate() + 1);
+        $('date').value = window.toISODate(now);
+      } else if (kind === 'next-full') {
+        $('date').value = window.toISODate(window.moonInfo(now).nextFull.date);
+      } else {
+        $('date').value = window.toISODate(now);
+      }
+      render();
+    });
+  }
+  $('date').addEventListener('input', render);
+  $('date').addEventListener('change', render);
+
+  function copyText(text, okMsg) {
+    var done = function () { $('copy-msg').textContent = okMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('copy-msg').textContent = 'コピーできませんでした。';
+      });
+    } else {
+      $('copy-msg').textContent = 'お使いのブラウザではコピーに対応していません。';
+    }
+  }
+  $('copy').addEventListener('click', function () {
+    if (window._copyText) copyText(window._copyText, 'コピーしました。');
+  });
+  $('share').addEventListener('click', function () {
+    copyText(window._shareUrl || window.location.href, '共有リンクをコピーしました。');
+  });
+  render();
+})();
+</script>
+</body>
+</html>
